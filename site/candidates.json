@@ -7621,38 +7621,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2021-21148.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2021-21148",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-787"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.19968,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2021-11-03",
-      "modified": "2021-11-03",
-      "nuclei_template": null,
-      "product": "chrome",
-      "published": "2021-11-03",
-      "score": 78.8,
-      "vendor": "google",
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2023-5217.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -7814,6 +7782,38 @@
       "published": "2021-11-03",
       "score": 78.3,
       "vendor": "microsoft",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2021-21148.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2021-21148",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-787"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.18405,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2021-11-03",
+      "modified": "2021-11-03",
+      "nuclei_template": null,
+      "product": "chrome",
+      "published": "2021-11-03",
+      "score": 78.3,
+      "vendor": "google",
       "vuln_classes": []
     },
     {
@@ -21271,7 +21271,7 @@
         "suggested_template_type": "behavioral"
       },
       "ecosystems": [],
-      "epss": 0.02059,
+      "epss": 0.021,
       "issue_number": null,
       "kev": true,
       "kev_added": "2025-05-19",
@@ -22714,7 +22714,7 @@
       "ecosystems": [
         "web"
       ],
-      "epss": 0.00908,
+      "epss": 0.00924,
       "issue_number": null,
       "kev": true,
       "kev_added": "2025-07-01",
@@ -30282,6 +30282,44 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-102554.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-102554",
+      "cvss_score": 8.2,
+      "cwe": [
+        "CWE-400",
+        "CWE-502",
+        "CWE-770"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "maven"
+      ],
+      "epss": 0.00494,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-10-27T14:27:55Z",
+      "nuclei_template": null,
+      "product": "com.google.guava:guava",
+      "published": "2026-10-27T14:27:53Z",
+      "score": 22.3,
+      "vendor": null,
+      "vuln_classes": [
+        "deserialization"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-118665.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -30391,44 +30429,6 @@
       "vendor": null,
       "vuln_classes": [
         "path-traversal"
-      ]
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2026-102554.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-102554",
-      "cvss_score": 8.2,
-      "cwe": [
-        "CWE-400",
-        "CWE-502",
-        "CWE-770"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "maven"
-      ],
-      "epss": 0.00352,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-10-27T14:27:55Z",
-      "nuclei_template": null,
-      "product": "com.google.guava:guava",
-      "published": "2026-10-27T14:27:53Z",
-      "score": 22.3,
-      "vendor": null,
-      "vuln_classes": [
-        "deserialization"
       ]
     },
     {
@@ -33970,7 +33970,7 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-11-28T07:05:55Z",
+  "generated": "2026-11-28T19:51:30Z",
   "stats": {
     "actively_exploited_appsec": 1335,
     "appsec_cves": 1821,
@@ -33982,6 +33982,6 @@
     "open_gaps": 1000,
     "public_poc": 729,
     "total_cves": 2531,
-    "total_items": 326
+    "total_items": 327
   }
 }
