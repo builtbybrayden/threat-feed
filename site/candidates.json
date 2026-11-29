@@ -2675,7 +2675,7 @@
         "suggested_template_type": "behavioral"
       },
       "ecosystems": [],
-      "epss": 0.99812,
+      "epss": 0.99807,
       "issue_number": 19,
       "kev": true,
       "kev_added": "2022-04-13",
@@ -9820,6 +9820,38 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2022-4262.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2022-4262",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-843"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.07034,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2022-12-05",
+      "modified": "2022-12-05",
+      "nuclei_template": null,
+      "product": "chrome",
+      "published": "2022-12-05",
+      "score": 74.9,
+      "vendor": "google",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2024-4947.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -10276,38 +10308,6 @@
       "published": "2023-09-25",
       "score": 74.6,
       "vendor": "apple",
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2022-4262.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2022-4262",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-843"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.05894,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2022-12-05",
-      "modified": "2022-12-05",
-      "nuclei_template": null,
-      "product": "chrome",
-      "published": "2022-12-05",
-      "score": 74.6,
-      "vendor": "google",
       "vuln_classes": []
     },
     {
@@ -33970,7 +33970,7 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-11-29T06:33:00Z",
+  "generated": "2026-11-29T20:16:12Z",
   "stats": {
     "actively_exploited_appsec": 1335,
     "appsec_cves": 1820,
@@ -33982,6 +33982,6 @@
     "open_gaps": 1000,
     "public_poc": 730,
     "total_cves": 2531,
-    "total_items": 328
+    "total_items": 329
   }
 }
