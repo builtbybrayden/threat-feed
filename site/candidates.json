@@ -26484,43 +26484,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-77367.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-77367",
-      "cvss_score": 9.4,
-      "cwe": [
-        "CWE-20",
-        "CWE-89"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "go"
-      ],
-      "epss": 0.00681,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-11-20T00:13:19Z",
-      "nuclei_template": null,
-      "product": "github.com/daptin/daptin",
-      "published": "2026-11-20T00:13:19Z",
-      "score": 23.6,
-      "vendor": null,
-      "vuln_classes": [
-        "sqli"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-73483.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -33970,18 +33933,18 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-11-29T20:16:12Z",
+  "generated": "2026-11-30T07:13:11Z",
   "stats": {
     "actively_exploited_appsec": 1335,
-    "appsec_cves": 1820,
+    "appsec_cves": 1817,
     "kev_coverage_pct": 32.2,
     "kev_tracked": 1808,
     "kev_with_coverage": 582,
     "newly_exploited": 11,
     "newly_exploited_days": 30,
-    "open_gaps": 1000,
+    "open_gaps": 999,
     "public_poc": 730,
     "total_cves": 2531,
-    "total_items": 329
+    "total_items": 333
   }
 }
