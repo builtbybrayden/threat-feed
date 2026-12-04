@@ -376,6 +376,42 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2022-24816.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 100% >= 30%",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2022-24816",
+      "cvss_score": 10.0,
+      "cwe": [
+        "CWE-94"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.99929,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2024-06-26",
+      "modified": "2024-06-26",
+      "nuclei_template": null,
+      "product": "jai-ext",
+      "published": "2024-06-26",
+      "score": 100,
+      "vendor": "geosolutionsgroup",
+      "vuln_classes": [
+        "rce"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2021-27065.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -4108,6 +4144,39 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-76504.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 64% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-76504",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-177"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.63987,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-09-30",
+      "modified": "2026-09-30",
+      "nuclei_template": null,
+      "product": "catalyst_sd-wan_manager",
+      "published": "2026-09-30",
+      "score": 93.0,
+      "vendor": "cisco",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2013-0422.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -6426,39 +6495,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-76504.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "EPSS 44% >= 30%",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-76504",
-      "cvss_score": 9.8,
-      "cwe": [
-        "CWE-177"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.44067,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2026-09-30",
-      "modified": "2026-09-30",
-      "nuclei_template": null,
-      "product": "catalyst_sd-wan_manager",
-      "published": "2026-09-30",
-      "score": 87.0,
-      "vendor": "cisco",
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2016-7201.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -7402,43 +7438,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2019-1429.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "EPSS 77% >= 30%",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2019-1429",
-      "cvss_score": 7.5,
-      "cwe": [
-        "CWE-416",
-        "CWE-787"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.7729,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2021-11-03",
-      "modified": "2021-11-03",
-      "nuclei_template": null,
-      "product": "internet_explorer",
-      "published": "2021-11-03",
-      "score": 84.7,
-      "vendor": "microsoft",
-      "vuln_classes": [
-        "rce"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2013-6282.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -7541,6 +7540,43 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2019-1429.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 77% >= 30%",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2019-1429",
+      "cvss_score": 7.5,
+      "cwe": [
+        "CWE-416",
+        "CWE-787"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.77137,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2021-11-03",
+      "modified": "2021-11-03",
+      "nuclei_template": null,
+      "product": "internet_explorer",
+      "published": "2021-11-03",
+      "score": 84.6,
+      "vendor": "microsoft",
+      "vuln_classes": [
+        "rce"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2017-6334.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -7607,6 +7643,39 @@
       "vuln_classes": [
         "auth-bypass"
       ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2021-26828.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 39% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2021-26828",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-434"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.39356,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2025-12-03",
+      "modified": "2025-12-03",
+      "nuclei_template": null,
+      "product": "scadabr",
+      "published": "2025-12-03",
+      "score": 84.6,
+      "vendor": "scadabr",
+      "vuln_classes": []
     },
     {
       "appsec": true,
@@ -7715,39 +7784,6 @@
       "vuln_classes": [
         "rce"
       ]
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2021-26828.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "EPSS 39% >= 30%",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2021-26828",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-434"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.39096,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2025-12-03",
-      "modified": "2025-12-03",
-      "nuclei_template": null,
-      "product": "scadabr",
-      "published": "2025-12-03",
-      "score": 84.5,
-      "vendor": "scadabr",
-      "vuln_classes": []
     },
     {
       "appsec": true,
@@ -13752,6 +13788,38 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2021-28664.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2021-28664",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-787"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.05509,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2021-11-03",
+      "modified": "2021-11-03",
+      "nuclei_template": null,
+      "product": "bifrost_gpu_kernel_driver",
+      "published": "2021-11-03",
+      "score": 74.5,
+      "vendor": "arm",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2021-20023.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -13814,38 +13882,6 @@
       "published": "2024-10-08",
       "score": 74.4,
       "vendor": "microsoft",
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2021-28664.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2021-28664",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-787"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.05451,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2021-11-03",
-      "modified": "2021-11-03",
-      "nuclei_template": null,
-      "product": "bifrost_gpu_kernel_driver",
-      "published": "2021-11-03",
-      "score": 74.4,
-      "vendor": "arm",
       "vuln_classes": []
     },
     {
@@ -14379,7 +14415,7 @@
         "suggested_template_type": "behavioral"
       },
       "ecosystems": [],
-      "epss": 0.02473,
+      "epss": 0.02433,
       "issue_number": null,
       "kev": true,
       "kev_added": "2026-06-09",
@@ -14724,6 +14760,39 @@
       "vuln_classes": [
         "deserialization"
       ]
+    },
+    {
+      "appsec": false,
+      "brief": "briefs/CVE-2026-0300.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "in CISA KEV",
+        "EPSS 43% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-0300",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-787"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [],
+      "epss": 0.43259,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-05-06",
+      "modified": "2026-05-06",
+      "nuclei_template": null,
+      "product": "pan-os",
+      "published": "2026-05-06",
+      "score": 72.8,
+      "vendor": "paloaltonetworks",
+      "vuln_classes": []
     },
     {
       "appsec": true,
@@ -15160,39 +15229,6 @@
       "published": "2024-04-30",
       "score": 72.3,
       "vendor": "microsoft",
-      "vuln_classes": []
-    },
-    {
-      "appsec": false,
-      "brief": "briefs/CVE-2026-0300.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "in CISA KEV",
-        "EPSS 42% >= 30%",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-0300",
-      "cvss_score": 9.8,
-      "cwe": [
-        "CWE-787"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [],
-      "epss": 0.41714,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2026-05-06",
-      "modified": "2026-05-06",
-      "nuclei_template": null,
-      "product": "pan-os",
-      "published": "2026-05-06",
-      "score": 72.3,
-      "vendor": "paloaltonetworks",
       "vuln_classes": []
     },
     {
@@ -16791,39 +16827,6 @@
       "vuln_classes": []
     },
     {
-      "appsec": false,
-      "brief": "briefs/CVE-2025-21042.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "in CISA KEV",
-        "EPSS 36% >= 30%",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2025-21042",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-787"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [],
-      "epss": 0.35679,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2025-11-10",
-      "modified": "2025-11-10",
-      "nuclei_template": null,
-      "product": "android",
-      "published": "2025-11-10",
-      "score": 69.5,
-      "vendor": "samsung",
-      "vuln_classes": []
-    },
-    {
       "appsec": true,
       "brief": "briefs/CVE-2017-0210.md",
       "candidate_reasons": [
@@ -17291,6 +17294,39 @@
       "vuln_classes": [
         "deserialization"
       ]
+    },
+    {
+      "appsec": false,
+      "brief": "briefs/CVE-2025-21042.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "in CISA KEV",
+        "EPSS 33% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2025-21042",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-787"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [],
+      "epss": 0.33374,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2025-11-10",
+      "modified": "2025-11-10",
+      "nuclei_template": null,
+      "product": "android",
+      "published": "2025-11-10",
+      "score": 68.8,
+      "vendor": "samsung",
+      "vuln_classes": []
     },
     {
       "appsec": true,
@@ -24231,7 +24267,7 @@
         "suggested_template_type": "version-fingerprint"
       },
       "ecosystems": [],
-      "epss": 0.02089,
+      "epss": 0.02571,
       "issue_number": null,
       "kev": true,
       "kev_added": "2023-12-11",
@@ -24239,7 +24275,7 @@
       "nuclei_template": null,
       "product": "vision1210_firmware",
       "published": "2023-12-11",
-      "score": 50.4,
+      "score": 50.6,
       "vendor": "unitronics",
       "vuln_classes": []
     },
@@ -24565,38 +24601,6 @@
     },
     {
       "appsec": false,
-      "brief": "briefs/CVE-2025-21043.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "in CISA KEV",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2025-21043",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-787"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [],
-      "epss": 0.02216,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2025-10-02",
-      "modified": "2025-10-02",
-      "nuclei_template": null,
-      "product": "android",
-      "published": "2025-10-02",
-      "score": 49.5,
-      "vendor": "samsung",
-      "vuln_classes": []
-    },
-    {
-      "appsec": false,
       "brief": "briefs/CVE-2022-0028.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -24625,6 +24629,38 @@
       "published": "2022-08-22",
       "score": 49.4,
       "vendor": "paloaltonetworks",
+      "vuln_classes": []
+    },
+    {
+      "appsec": false,
+      "brief": "briefs/CVE-2025-21043.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "in CISA KEV",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2025-21043",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-787"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [],
+      "epss": 0.02047,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2025-10-02",
+      "modified": "2025-10-02",
+      "nuclei_template": null,
+      "product": "android",
+      "published": "2025-10-02",
+      "score": 49.4,
+      "vendor": "samsung",
       "vuln_classes": []
     },
     {
@@ -27016,6 +27052,115 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-69179.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-69179",
+      "cvss_score": 9.1,
+      "cwe": [
+        "CWE-434"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "composer"
+      ],
+      "epss": 0.00928,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-11-25T22:24:37Z",
+      "nuclei_template": null,
+      "product": "tastyigniter/tastyigniter",
+      "published": "2026-11-25T22:24:36Z",
+      "score": 23.4,
+      "vendor": null,
+      "vuln_classes": [
+        "rce"
+      ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2026-135389.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-135389",
+      "cvss_score": 9.1,
+      "cwe": [
+        "CWE-287"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "go"
+      ],
+      "epss": 0.00876,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-03T01:50:44Z",
+      "nuclei_template": null,
+      "product": "github.com/pion/dtls/v2",
+      "published": "2026-12-03T01:50:44Z",
+      "score": 23.4,
+      "vendor": null,
+      "vuln_classes": [
+        "auth-bypass"
+      ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2026-69178.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-69178",
+      "cvss_score": 9.1,
+      "cwe": [
+        "CWE-1336"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "composer"
+      ],
+      "epss": 0.00873,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-11-25T22:24:14Z",
+      "nuclei_template": null,
+      "product": "tastyigniter/tastyigniter",
+      "published": "2026-11-25T22:24:13Z",
+      "score": 23.4,
+      "vendor": null,
+      "vuln_classes": [
+        "rce",
+        "ssti"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-79752.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -27437,7 +27582,7 @@
       "issue_number": null,
       "kev": false,
       "kev_added": null,
-      "modified": "2026-11-30T18:03:23Z",
+      "modified": "2026-12-03T15:45:24Z",
       "nuclei_template": null,
       "product": "github.com/tinyauthapp/tinyauth",
       "published": "2026-11-30T18:03:20Z",
@@ -27482,42 +27627,6 @@
       "vendor": null,
       "vuln_classes": [
         "path-traversal"
-      ]
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2026-135389.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-135389",
-      "cvss_score": 9.1,
-      "cwe": [
-        "CWE-287"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "go"
-      ],
-      "epss": 0.00735,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-03T01:50:44Z",
-      "nuclei_template": null,
-      "product": "github.com/pion/dtls/v2",
-      "published": "2026-12-03T01:50:44Z",
-      "score": 23.3,
-      "vendor": null,
-      "vuln_classes": [
-        "auth-bypass"
       ]
     },
     {
@@ -28347,79 +28456,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-69178.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-69178",
-      "cvss_score": 9.1,
-      "cwe": [
-        "CWE-1336"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "composer"
-      ],
-      "epss": null,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-11-25T22:24:14Z",
-      "nuclei_template": null,
-      "product": "tastyigniter/tastyigniter",
-      "published": "2026-11-25T22:24:13Z",
-      "score": 23.1,
-      "vendor": null,
-      "vuln_classes": [
-        "rce",
-        "ssti"
-      ]
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2026-69179.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-69179",
-      "cvss_score": 9.1,
-      "cwe": [
-        "CWE-434"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "composer"
-      ],
-      "epss": null,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-11-25T22:24:37Z",
-      "nuclei_template": null,
-      "product": "tastyigniter/tastyigniter",
-      "published": "2026-11-25T22:24:36Z",
-      "score": 23.1,
-      "vendor": null,
-      "vuln_classes": [
-        "rce"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-72819.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -29107,6 +29143,42 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-63194.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-63194",
+      "cvss_score": 8.7,
+      "cwe": [
+        "CWE-22"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "maven"
+      ],
+      "epss": 0.00555,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-01T17:30:01Z",
+      "nuclei_template": null,
+      "product": "org.bahmni.module:bahmnicore-omod",
+      "published": "2026-12-01T17:30:00Z",
+      "score": 22.9,
+      "vendor": null,
+      "vuln_classes": [
+        "path-traversal"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-84317.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -29396,42 +29468,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-63194.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-63194",
-      "cvss_score": 8.7,
-      "cwe": [
-        "CWE-22"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "maven"
-      ],
-      "epss": 0.00488,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-01T17:30:01Z",
-      "nuclei_template": null,
-      "product": "org.bahmni.module:bahmnicore-omod",
-      "published": "2026-12-01T17:30:00Z",
-      "score": 22.8,
-      "vendor": null,
-      "vuln_classes": [
-        "path-traversal"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-108082.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -29680,6 +29716,42 @@
       "vendor": null,
       "vuln_classes": [
         "xss"
+      ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2026-88991.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-88991",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-1336"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "composer"
+      ],
+      "epss": null,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-03T17:41:06Z",
+      "nuclei_template": null,
+      "product": "silverstripe/userforms",
+      "published": "2026-12-03T17:41:03Z",
+      "score": 22.8,
+      "vendor": null,
+      "vuln_classes": [
+        "ssti"
       ]
     },
     {
@@ -31068,6 +31140,43 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-142551.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-142551",
+      "cvss_score": 8.1,
+      "cwe": [
+        "CWE-287",
+        "CWE-345"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "swift"
+      ],
+      "epss": 0.00449,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-02T21:55:44Z",
+      "nuclei_template": null,
+      "product": "github.com/vapor/jwt-kit",
+      "published": "2026-12-02T21:55:43Z",
+      "score": 22.2,
+      "vendor": null,
+      "vuln_classes": [
+        "auth-bypass"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-107384.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -31393,43 +31502,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-142551.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-142551",
-      "cvss_score": 8.1,
-      "cwe": [
-        "CWE-287",
-        "CWE-345"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "swift"
-      ],
-      "epss": null,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-02T21:55:44Z",
-      "nuclei_template": null,
-      "product": "github.com/vapor/jwt-kit",
-      "published": "2026-12-02T21:55:43Z",
-      "score": 22.1,
-      "vendor": null,
-      "vuln_classes": [
-        "auth-bypass"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-114152.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -31572,6 +31644,40 @@
       "vuln_classes": [
         "rce"
       ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2026-142550.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-142550",
+      "cvss_score": 7.5,
+      "cwe": [
+        "CWE-681"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "swift"
+      ],
+      "epss": 0.01187,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-02T22:08:56Z",
+      "nuclei_template": null,
+      "product": "github.com/vapor/jwt-kit",
+      "published": "2026-12-02T22:08:55Z",
+      "score": 21.9,
+      "vendor": null,
+      "vuln_classes": []
     },
     {
       "appsec": true,
@@ -31829,6 +31935,116 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-61832.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-61832",
+      "cvss_score": 7.5,
+      "cwe": [
+        "CWE-295",
+        "CWE-502"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "composer",
+        "php"
+      ],
+      "epss": 0.00971,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-11-30T19:55:15Z",
+      "nuclei_template": null,
+      "product": "nukeviet/nukeviet",
+      "published": "2026-11-30T19:55:15Z",
+      "score": 21.8,
+      "vendor": null,
+      "vuln_classes": [
+        "rce"
+      ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2026-69181.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-69181",
+      "cvss_score": 7.6,
+      "cwe": [
+        "CWE-23"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "composer"
+      ],
+      "epss": 0.00772,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-11-25T22:54:30Z",
+      "nuclei_template": null,
+      "product": "tastyigniter/tastyigniter",
+      "published": "2026-11-25T22:54:30Z",
+      "score": 21.8,
+      "vendor": null,
+      "vuln_classes": [
+        "path-traversal"
+      ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2026-118513.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-118513",
+      "cvss_score": 7.7,
+      "cwe": [
+        "CWE-290"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "composer",
+        "php",
+        "web"
+      ],
+      "epss": 0.00322,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-01T21:28:48Z",
+      "nuclei_template": null,
+      "product": "symfony/security-http",
+      "published": "2026-12-01T21:28:47Z",
+      "score": 21.8,
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-82416.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -31859,42 +32075,6 @@
       "nuclei_template": null,
       "product": "github.com/dunglas/frankenphp",
       "published": "2026-10-15T20:14:29Z",
-      "score": 21.8,
-      "vendor": null,
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2026-118513.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-118513",
-      "cvss_score": 7.7,
-      "cwe": [
-        "CWE-290"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "composer",
-        "php",
-        "web"
-      ],
-      "epss": 0.0027,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-01T21:28:48Z",
-      "nuclei_template": null,
-      "product": "symfony/security-http",
-      "published": "2026-12-01T21:28:47Z",
       "score": 21.8,
       "vendor": null,
       "vuln_classes": []
@@ -32010,44 +32190,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-61832.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-61832",
-      "cvss_score": 7.5,
-      "cwe": [
-        "CWE-295",
-        "CWE-502"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "composer",
-        "php"
-      ],
-      "epss": 0.0077,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-11-30T19:55:15Z",
-      "nuclei_template": null,
-      "product": "nukeviet/nukeviet",
-      "published": "2026-11-30T19:55:15Z",
-      "score": 21.7,
-      "vendor": null,
-      "vuln_classes": [
-        "rce"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-115887.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -32083,6 +32225,42 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-142610.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-142610",
+      "cvss_score": 7.5,
+      "cwe": [
+        "CWE-770"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "composer",
+        "php",
+        "web"
+      ],
+      "epss": 0.00677,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-04T00:07:20Z",
+      "nuclei_template": null,
+      "product": "laravel/framework",
+      "published": "2026-12-04T00:07:19Z",
+      "score": 21.7,
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-84997.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -32112,6 +32290,42 @@
       "nuclei_template": null,
       "product": "react/http",
       "published": "2026-09-17T20:32:39Z",
+      "score": 21.7,
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2026-142612.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-142612",
+      "cvss_score": 7.5,
+      "cwe": [
+        "CWE-770"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "composer",
+        "php",
+        "web"
+      ],
+      "epss": 0.00643,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-03T00:09:19Z",
+      "nuclei_template": null,
+      "product": "laravel/framework",
+      "published": "2026-12-03T00:09:18Z",
       "score": 21.7,
       "vendor": null,
       "vuln_classes": []
@@ -32689,6 +32903,42 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-142652.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-142652",
+      "cvss_score": 7.7,
+      "cwe": [
+        "CWE-89"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "pypi"
+      ],
+      "epss": null,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-03T17:59:38Z",
+      "nuclei_template": null,
+      "product": "agenta",
+      "published": "2026-12-03T17:59:37Z",
+      "score": 21.7,
+      "vendor": null,
+      "vuln_classes": [
+        "sqli"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-140238.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -33190,42 +33440,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-69181.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-69181",
-      "cvss_score": 7.6,
-      "cwe": [
-        "CWE-23"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "composer"
-      ],
-      "epss": null,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-11-25T22:54:30Z",
-      "nuclei_template": null,
-      "product": "tastyigniter/tastyigniter",
-      "published": "2026-11-25T22:54:30Z",
-      "score": 21.6,
-      "vendor": null,
-      "vuln_classes": [
-        "path-traversal"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-62955.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -33437,76 +33651,6 @@
       "nuclei_template": null,
       "product": "react-router",
       "published": "2026-12-01T02:39:03Z",
-      "score": 21.5,
-      "vendor": null,
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2026-142612.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-142612",
-      "cvss_score": 7.5,
-      "cwe": [
-        "CWE-770"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "composer",
-        "php",
-        "web"
-      ],
-      "epss": null,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-03T00:09:19Z",
-      "nuclei_template": null,
-      "product": "laravel/framework",
-      "published": "2026-12-03T00:09:18Z",
-      "score": 21.5,
-      "vendor": null,
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2026-142550.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-142550",
-      "cvss_score": 7.5,
-      "cwe": [
-        "CWE-681"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "swift"
-      ],
-      "epss": null,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-02T22:08:56Z",
-      "nuclei_template": null,
-      "product": "github.com/vapor/jwt-kit",
-      "published": "2026-12-02T22:08:55Z",
       "score": 21.5,
       "vendor": null,
       "vuln_classes": []
@@ -34066,6 +34210,42 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-63192.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-63192",
+      "cvss_score": 7.1,
+      "cwe": [
+        "CWE-89"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "maven"
+      ],
+      "epss": 0.00407,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-01T17:25:05Z",
+      "nuclei_template": null,
+      "product": "org.bahmni.module:bahmnicore-omod",
+      "published": "2026-12-01T17:22:16Z",
+      "score": 21.2,
+      "vendor": null,
+      "vuln_classes": [
+        "sqli"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-72697.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -34134,42 +34314,6 @@
       "vendor": null,
       "vuln_classes": [
         "ssrf"
-      ]
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2026-63192.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-63192",
-      "cvss_score": 7.1,
-      "cwe": [
-        "CWE-89"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "maven"
-      ],
-      "epss": 0.00351,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-01T17:25:05Z",
-      "nuclei_template": null,
-      "product": "org.bahmni.module:bahmnicore-omod",
-      "published": "2026-12-01T17:22:16Z",
-      "score": 21.2,
-      "vendor": null,
-      "vuln_classes": [
-        "sqli"
       ]
     },
     {
@@ -35040,18 +35184,18 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-03T06:46:08Z",
+  "generated": "2026-12-04T07:45:38Z",
   "stats": {
     "actively_exploited_appsec": 1335,
-    "appsec_cves": 1862,
-    "kev_coverage_pct": 32.8,
-    "kev_tracked": 1810,
-    "kev_with_coverage": 593,
+    "appsec_cves": 1869,
+    "kev_coverage_pct": 32.7,
+    "kev_tracked": 1811,
+    "kev_with_coverage": 592,
     "newly_exploited": 10,
     "newly_exploited_days": 30,
-    "open_gaps": 1026,
-    "public_poc": 730,
-    "total_cves": 2618,
-    "total_items": 350
+    "open_gaps": 1030,
+    "public_poc": 729,
+    "total_cves": 2630,
+    "total_items": 354
   }
 }
