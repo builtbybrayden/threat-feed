@@ -28745,40 +28745,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-77283.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-77283",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-350"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "npm"
-      ],
-      "epss": 0.00606,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-11-19T20:41:20Z",
-      "nuclei_template": null,
-      "product": "obsidian-sync-mcp",
-      "published": "2026-11-19T20:41:18Z",
-      "score": 23.0,
-      "vendor": null,
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-63129.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -32190,40 +32156,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-111765.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-111765",
-      "cvss_score": 7.5,
-      "cwe": [
-        "CWE-522"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "maven"
-      ],
-      "epss": 0.00803,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-10-20T21:08:08Z",
-      "nuclei_template": null,
-      "product": "org.a2aproject.sdk:a2a-java-sdk-http-client-android",
-      "published": "2026-10-20T21:08:06Z",
-      "score": 21.7,
-      "vendor": null,
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-94597.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -33550,6 +33482,43 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-144409.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-144409",
+      "cvss_score": 7.3,
+      "cwe": [
+        "CWE-915",
+        "CWE-1321"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "npm"
+      ],
+      "epss": 0.00618,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-04T21:25:00Z",
+      "nuclei_template": null,
+      "product": "vue-i18n",
+      "published": "2026-12-04T21:24:58Z",
+      "score": 21.5,
+      "vendor": null,
+      "vuln_classes": [
+        "prototype-pollution"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-9086.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -34708,6 +34677,40 @@
     },
     {
       "appsec": false,
+      "brief": "briefs/CVE-2026-77283.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-77283",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-350"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "npm"
+      ],
+      "epss": 0.00606,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-11-19T20:41:20Z",
+      "nuclei_template": null,
+      "product": "obsidian-sync-mcp",
+      "published": "2026-11-19T20:41:18Z",
+      "score": 9.0,
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
+      "appsec": false,
       "brief": "briefs/CVE-2026-75516.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -34942,6 +34945,40 @@
       "product": "pymongo",
       "published": "2026-10-27T15:36:35Z",
       "score": 8.2,
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
+      "appsec": false,
+      "brief": "briefs/CVE-2026-111765.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-111765",
+      "cvss_score": 7.5,
+      "cwe": [
+        "CWE-522"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "maven"
+      ],
+      "epss": 0.00803,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-10-20T21:08:08Z",
+      "nuclei_template": null,
+      "product": "org.a2aproject.sdk:a2a-java-sdk-http-client-android",
+      "published": "2026-10-20T21:08:06Z",
+      "score": 7.7,
       "vendor": null,
       "vuln_classes": []
     },
@@ -35220,18 +35257,18 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-04T20:39:04Z",
+  "generated": "2026-12-05T06:55:24Z",
   "stats": {
     "actively_exploited_appsec": 1335,
-    "appsec_cves": 1869,
+    "appsec_cves": 1877,
     "kev_coverage_pct": 32.6,
     "kev_tracked": 1814,
     "kev_with_coverage": 592,
     "newly_exploited": 10,
     "newly_exploited_days": 30,
-    "open_gaps": 1031,
+    "open_gaps": 1032,
     "public_poc": 729,
-    "total_cves": 2634,
-    "total_items": 355
+    "total_cves": 2656,
+    "total_items": 358
   }
 }
