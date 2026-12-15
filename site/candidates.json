@@ -14633,42 +14633,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2021-20028.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "EPSS 30% >= 30%",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2021-20028",
-      "cvss_score": 9.8,
-      "cwe": [
-        "CWE-89"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [],
-      "epss": 0.30084,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2022-03-28",
-      "modified": "2022-03-28",
-      "nuclei_template": null,
-      "product": "sma_210_firmware",
-      "published": "2022-03-28",
-      "score": 72.8,
-      "vendor": "sonicwall",
-      "vuln_classes": [
-        "sqli"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2008-4128.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -14999,6 +14963,41 @@
       "score": 72.4,
       "vendor": "google",
       "vuln_classes": []
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2021-20028.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2021-20028",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-89"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [],
+      "epss": 0.28593,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2022-03-28",
+      "modified": "2022-03-28",
+      "nuclei_template": null,
+      "product": "sma_210_firmware",
+      "published": "2022-03-28",
+      "score": 72.4,
+      "vendor": "sonicwall",
+      "vuln_classes": [
+        "sqli"
+      ]
     },
     {
       "appsec": false,
@@ -15834,6 +15833,39 @@
       "published": "2025-09-29",
       "score": 70.6,
       "vendor": "cisco",
+      "vuln_classes": []
+    },
+    {
+      "appsec": false,
+      "brief": "briefs/CVE-2025-21042.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "in CISA KEV",
+        "EPSS 39% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2025-21042",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-787"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [],
+      "epss": 0.3937,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2025-11-10",
+      "modified": "2025-11-10",
+      "nuclei_template": null,
+      "product": "android",
+      "published": "2025-11-10",
+      "score": 70.6,
+      "vendor": "samsung",
       "vuln_classes": []
     },
     {
@@ -17159,39 +17191,6 @@
       "published": "2023-11-30",
       "score": 68.9,
       "vendor": "google",
-      "vuln_classes": []
-    },
-    {
-      "appsec": false,
-      "brief": "briefs/CVE-2025-21042.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "in CISA KEV",
-        "EPSS 33% >= 30%",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2025-21042",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-787"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [],
-      "epss": 0.33374,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2025-11-10",
-      "modified": "2025-11-10",
-      "nuclei_template": null,
-      "product": "android",
-      "published": "2025-11-10",
-      "score": 68.8,
-      "vendor": "samsung",
       "vuln_classes": []
     },
     {
@@ -21522,6 +21521,39 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2025-25249.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2025-25249",
+      "cvss_score": 8.1,
+      "cwe": [
+        "CWE-122",
+        "CWE-787"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.04021,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-09-09",
+      "modified": "2026-09-09",
+      "nuclei_template": null,
+      "product": "fortios",
+      "published": "2026-09-09",
+      "score": 63.3,
+      "vendor": "fortinet",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2025-30154.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -21550,39 +21582,6 @@
       "published": "2025-03-24",
       "score": 63.3,
       "vendor": "reviewdog",
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2025-25249.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2025-25249",
-      "cvss_score": 8.1,
-      "cwe": [
-        "CWE-122",
-        "CWE-787"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.03742,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2026-09-09",
-      "modified": "2026-09-09",
-      "nuclei_template": null,
-      "product": "fortios",
-      "published": "2026-09-09",
-      "score": 63.2,
-      "vendor": "fortinet",
       "vuln_classes": []
     },
     {
@@ -22980,39 +22979,6 @@
     },
     {
       "appsec": false,
-      "brief": "briefs/CVE-2024-41710.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "in CISA KEV",
-        "EPSS 42% >= 30%",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2024-41710",
-      "cvss_score": 7.2,
-      "cwe": [
-        "CWE-88"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [],
-      "epss": 0.41646,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2025-02-12",
-      "modified": "2025-02-12",
-      "nuclei_template": null,
-      "product": "6970_firmware",
-      "published": "2025-02-12",
-      "score": 59.7,
-      "vendor": "mitel",
-      "vuln_classes": []
-    },
-    {
-      "appsec": false,
       "brief": "briefs/CVE-2020-5735.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -23075,6 +23041,39 @@
       "published": "2024-07-23",
       "score": 59.7,
       "vendor": "twilio",
+      "vuln_classes": []
+    },
+    {
+      "appsec": false,
+      "brief": "briefs/CVE-2024-41710.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "in CISA KEV",
+        "EPSS 41% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2024-41710",
+      "cvss_score": 7.2,
+      "cwe": [
+        "CWE-88"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [],
+      "epss": 0.41378,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2025-02-12",
+      "modified": "2025-02-12",
+      "nuclei_template": null,
+      "product": "6970_firmware",
+      "published": "2025-02-12",
+      "score": 59.6,
+      "vendor": "mitel",
       "vuln_classes": []
     },
     {
@@ -24516,7 +24515,7 @@
         "suggested_template_type": "version-fingerprint"
       },
       "ecosystems": [],
-      "epss": 0.02047,
+      "epss": 0.02135,
       "issue_number": null,
       "kev": true,
       "kev_added": "2025-10-02",
@@ -30437,7 +30436,7 @@
       "ecosystems": [
         "maven"
       ],
-      "epss": 0.0023,
+      "epss": 0.00232,
       "issue_number": null,
       "kev": false,
       "kev_added": null,
@@ -30472,7 +30471,7 @@
       "ecosystems": [
         "maven"
       ],
-      "epss": 0.00213,
+      "epss": 0.00215,
       "issue_number": null,
       "kev": false,
       "kev_added": null,
@@ -36668,7 +36667,7 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-14T07:38:15Z",
+  "generated": "2026-12-15T09:53:11Z",
   "stats": {
     "actively_exploited_appsec": 1336,
     "appsec_cves": 1935,
@@ -36679,7 +36678,7 @@
     "newly_exploited_days": 30,
     "open_gaps": 1071,
     "public_poc": 731,
-    "total_cves": 2774,
-    "total_items": 399
+    "total_cves": 2776,
+    "total_items": 403
   }
 }
