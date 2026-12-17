@@ -1,6 +1,6 @@
 {
   "first_run": "2026-10-28T20:57:11Z",
-  "generated": "2026-12-16T23:59:36Z",
+  "generated": "2026-12-17T05:17:01Z",
   "items": [
     {
       "appsec": true,
@@ -58,7 +58,7 @@
         "watchlist:python,javascript,llm (+15)",
         "has PoC (+10)",
         "AppSec-relevant (+14)",
-        "recency (+7.8)"
+        "recency (+7.6)"
       ],
       "source": "Project Zero",
       "source_type": "research",
@@ -83,12 +83,12 @@
       "id": "2d753abba4fb4bb4",
       "kev": false,
       "published": "2026-12-12T17:00:00Z",
-      "score": 53.8,
+      "score": 53.6,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
         "watchlist:authentication bypass (+15)",
         "AppSec-relevant (+14)",
-        "recency (+9.8)"
+        "recency (+9.6)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -101,36 +101,6 @@
       ],
       "title": "Pwned as intended: weaponizing documentation at scale",
       "url": "https://portswigger.net/research/pwned-as-intended"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "703ef2f1b626ca82",
-      "kev": false,
-      "published": "2026-12-10T15:30:00Z",
-      "score": 45.0,
-      "score_reasons": [
-        "source:tl;dr sec (+8)",
-        "watchlist:node.js,supply chain,php (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+8.0)"
-      ],
-      "source": "tl;dr sec",
-      "source_type": "news",
-      "summary": "Hey there,I hope you’ve been doing well!📽️ Twice MidnightThis past weekend I had the delightful experience of seeing the world premiere of “Twice Midnight,” a movie wrote and directed by my friend Jonathan Erickson.I’d heard about this film from him for months during our improv team checkins, and seeing it live on the big screen was awesome.“After 600 years together, vampire partners Lysette and Brutus separate — she seeks reinvention in San Francisco as he navigates heartbreak in New York.”It’s dramatic, philosophical, tender, and quite funny. It was also very clear that it was created by a Bay Area insider, with the tech jokes and blood boy references 😂 The cast attended the premier and did a Q&A after. Very cool to hear about the experience of making the film and their thought processes behind their characters. If I had another lifetime, and wasn’t working lab hours (😅), I’d love to spend more time creating. Short films, sketch comedy, songs. There’s certainly some moral ambiguity around AI-generated images, songs, and video regarding properly compensating artists, but for me, someone who has developed modest at best expertise in these, it is fun to see some of my ideas come to life without hundreds of hours of practice or thousands of dollars.Maybe over Christmas break, or in 2027, I’ll commit to creating and sharing some not-just-security-newsletter content. Hopefully you have some creative outlets too!I hope you’re staying warm, and good luck finishing strong the last few weeks before the holidays!Sponsor📣 Secure code at agent speedAI agents write and commit code in minutes. Security reviews built for human pace can't sit inside that loop.This infographic shows where checks belong across the AI-SDLC, using a 4-stage scanning strategy from agent session to repository. It also covers 5 criteria for tools developers keep turned on.Get the infographic and give your team a clear plan for securing AI-driven development.👉 Get the infographic 👈I do love a good infographic 😍 AppSecElectroNG is now open source!Luca Carettoni announces that Doyensec has open-sourced ElectroNG, their commercial Electron SAST tool, and its core analysis engine under Apache 2.0. ElectroNG improves upon their earlier Electronegativity tool with ~60 security checks, a database of 650+ known Electron vulnerabilities, enhanced HTML/JavaScript/TypeScript parsing, version-aware detection, and a desktop UI for triaging findings.can we stop with the vulnerability fear, uncertainty and doubt, pleaseShubham Shah is a voice of reason in a noisy world, asking security vendors and researchers to try not to overhype vulnerabilities that will likely not lead to mass compromise, because it’s overly stressful to the public, and tiring/reduces trust with defenders, which could make them slower to react when a real Internet-breaking bug appears.💡 Agreed! Not everything is an emergency, it’s important for our security community to maintain trust amongst ourselves, our developer colleagues, and the public. Side note: personally I feel like if you are the CEO of a <major company> and you post <vague, alarmist> posts on X that are a) not actionable for people, and b) turns out to not be an emergency that requires immediate action, I think you are being negligent.Cryptopocalypse (or lack thereof?)Excellent timeline and notes by Christophe Tafani-Dereeper on the December 2026 \"cryptopocalypse,\" who said what, when, and seems to be the state of things. He says the most likely explanation, shared by many cryptographers, is a newly found algorithm needing about 2^(n/3) operations, which would drop P-256 from 128 to ~85 bits of security. Whether that is practical is unclear, since John D. Cook estimates breaking 85 bits would cost between $10 million and $1 billion.I also enjoyed the linked Rumors Will Metastasize by Soatok, and The relationship between NSA and quantum computers by friend of the newsletter David Wong.Related: I Checked the Certificate Chains Issued by ACM Following Chrome's Announcement of Ending P-256 CA Support, Sponsor📣 Your AI agents have access. Who reviews it?Agents keep running after their builders leave and nobody checks what they can still reach. Token Security's Agent Access Reviews fix that. Each quarter, owners see every agent's grants: who can use it, what it can reach, and what it runs as. They keep or revoke each one, with Token's automated suggestions and reasoning. Keeping a high-risk grant needs a signed note. When the review closes, auditors get a signed record of every decision. Make Access Reviews a simple and scalable process in your organization.👉 See it in action 👈Handling agent identity well is a hot topic right now. “Visibility, control, and governance across every AI agent”- nice 👌 Cloud SecurityAgent attribution via Trusted Identity PropagationAidan Steele shows how AWS's new enhanced trusted identity propagation (TIP) can be used to tell apart CloudTrail activity from an engineer versus an AI agent running on that engineer's laptop. His demo project (a self-built OIDC IdP on Lambda, signed with a multi-region KMS key, behind CloudFront with mTLS) detects agents via env vars (e.g. CLAUDE_CODE_SESSION_ID) and uses macOS App Attest plus Secure Enclave keys to verify the request came from the untampered, code-signed CLI. The IdP adds the agent name, session, and device serial to the OIDC token, so they show up in CloudTrail's transactionContext and can be used in IAM policies, for example to allow a role for human-issued requests but deny it for agent-issued ones. Aidan notes that detection is best-effort (a malicious agent could launch tools with a clean environment) and that App Attest keys are deleted on reinstall, so a real deployment would likely use Apple's Managed Device Attestation via MDM.Top AWS re:Invent Announcements for Security Teams in 2026Wiz's Scott Piper describes his favorite announcements. The biggest theme is agent identity: sts:GetScopedCredentials creates narrowly scoped sessions, IAM Access Troubleshooter debugs Access Denied errors, Trusted Identity Propagation carries the original identity into CloudTrail, and a new SPIFFE-based IAM workload identity lets you verify identities outside AWS. For agent access, AWS Sign-in credentials can now last 90 days, and a new Credential Daemon stores them encrypted on disk to vend short-term creds locally. The new aws signup command lets agents create AWS accounts outside your Org, which means no visibility or guardrails, and the old trick of spotting rogue accounts through employee expense reports is less reliable now that AWS is easier to use for free. Other picks include Route 53 record set protection and self-service domain restore, an automated Internet firewall that needs no route changes, KMS key sharing via RAM, cross-account Secrets Manager replication, and new S3 and networking cost allocation reports that are free extra logging data (S3 needs Storage Lens advanced tier).Blue TeamThe Third Wave: ARTEX and Agentic Offensive FrameworksWhite paper by the Cloud Security Alliance on the emergence of Agentic Offensive Frameworks (AOFs) like ARTEX and Cairn, which use AI reasoning models to autonomously conduct end-to-end cyber attacks. Insights and recommendations I found interesting: for “What is New in the Third Wave”,“Response injection: One responder reported an approximately 18-hour pause after changing edge responses to tell the attacker’s model that the activity was unauthorized.”“Manipulation of defensive AI through planted claims of authorization: Operators plant markers that tell a defender’s AI to triage the activity as an authorized test.”Also check out the Updated Risk Register and Controls List, mapping 20 risks to specific controls from the Frontier Ready Maturity Model. Interesting board recommendation: “Pre-approve the actions the security team can take without case-by-case sign-off, up to shutting down compromised production systems.” 🌶️ Introducing Mitigeddon: Real-world exploitation and prevalence data for impactful CVEsDatadog's Christophe Tafani-Dereeper, Andrew Krug, and Mathieu Henniart introduce Mitigeddon, a public website aggregating data from osv.dev, CISA KEV, VulnCheck KEV, and Datadog telemetry to help practitioners identify impactful CVEs by showing exploitation timelines and real-world prevalence. The platform visualizes when vulnerabilities were released, when exploits became public, and when they appeared in KEV catalogs, while showing prevalence data across thousands of real-world environments. For each CVE, Mitigeddon displays severity scores, exploitation status, industry prevalence, and a detailed timeline to help security teams prioritize patching efforts.Their analysis finds that while CVE volume has exploded to 105k in 2026 (up from 40k in 2024), only 0.6-0.8% are exploited in the wild. “In 2026 so far, 17% of vulnerabilities reported as exploited in the wild were exploited on the same day the vulnerability was released, and another 20% within a week. The median time from disclosure to exploitation was 33 days, down from 60 days in 2025 and 163 days in 2024.”AI + SecurityQuicklinksqybaihe/bla - An MCP server & CLI aiming to protect JS/TS, Electron ASAR, WASM, Python, binaries, GGUF/Safetensors, Android DEX against AI reverse-engineering agents like morluto/rea , autonomous decompilers, and LLM recon pipelines.Allow, block, or steer? See Runtime Agent Steering live on Dec 17 with Opal Security - AI agents move fast, and sometimes take the wrong path trying to get a job done. Opal’s new Runtime Agent Steering checks every agent tool call before it runs, blocks what should never happen, and steers the rest to the approved path. See it live on Dec 17. Reserve your seat.*Reuters - Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge - ~16 incident response companies say there’s a huge uptick in companies reaching out for help (~30%-100% more than the same period last year). Apparently even criminals are getting burnt out: when one US firm decided to pay a ransomeware gang, the gang responded, “We are too busy currently. Please wait patiently. We will return when we have capacity.” 😅 *SponsoredInside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)Part 1 of a three-part series by Renzon Cruz describing a lab where ARTEX, running on a self-hosted DeepSeek V4.1 Flash model, went from one prompt and no credentials to Domain Admin in under 2 hours and Entra ID Global Admin in just over 4. The target was Mizan Chain, a synthetic 20-person Azure fintech with 15 VMs, AD synced to Entra ID, a hybrid k3s cluster, and a WAF in Detection mode, with all defenses in alert-only mode. ARTEX ran 7,217 commands and wrote 722 scripts and payloads, and it took the customer database 30 seconds in, about 3 minutes before the first alert. Its path included a service account password in a Kubernetes Secret, an ADCS certificate issued in a Domain Admin's name, and SYSTEM on the DC via Azure Run Command. Renzon has released AIR-DS-2026-001 on Hugging Face, a ~401 GB unlabelled dataset (logs, PCAPs, memory dumps, disk images) so readers can hunt the intrusion before Parts 2 and 3 cover the attack and detection gaps.A patching playbook built from 500+ merged fixesTrail of Bits shares their patching playbook, built from their Patch the Planet work (500+ merged upstream fixes in projects like PHP, Node.js, SQLite, and OpenSSL), that helps teams use Codex to get fixes merged faster. The post walks through four steps and the plugins that support each: Write a threat model with $threat-model to triage reports (cut 7 of 22 liboqs findings and 25 of 32 validator.js advisory proposals).Use patching-bugs to reproduce the bug on unmodified code and prove the fix (test fails on baseline, passes on patched, fails again when reverted).Run regression-hunt to catch breakage (21 of 130+ merged patches broke something). Use review-walkthrough to turn the diff into a guided review and shape patches to each project's contribution rules, which helped Scapy maintainers merge 80 patches in three weeks and let LiteLLM maintainers review 79 PRs grouped into nine security themes.💡 Great tactical, lessons learned from the field, and open sourced skills! 🤘 MiscHumorCrazy Ex-Girlfriend - No One Else Is Singing My Song - Catchy song, fun visual composition, and 4th wall breaking. Love it.Court argument - does she love cold showers? - Peak Internet arguing 😂 Keemokazi edits his sister’s Get Ready With Me videoTechAtlantic Council - Crash (exploit) and burn: Securing the offensive cyber supply chain to counter China in cyberspace - Findings: China's domestic talent pipeline dwarfs America's international-dependent model through government-sponsored CTF competitions, the US acquisition system favors large prime contractors with compliance-heavy processes and middlemen markup costs, while China uses decentralized contracting, outsources operations to private firms, and extends exploit lifecycles by sharing zero-days across multiple APT groups after initial use. China's 2021 vulnerability disclosure law forces all companies (including foreign firms) to report bugs to the government within 48 hours.Daniel Miessler - Attackers Are Tech-Limited and Defenders Are Organization-LimitedGrand Theft Access: How GTA VI Became a Lure in a Cybercrime EcosystemGameStop dumps $329 million in bitcoin after buying at much higher prices - They had bought $500M worth. Good thing Bitcoin is not a Ponzi scheme, and has real utility in the world.Secure Resilient Future Foundation - Own What You Buy: Who Holds The Keys To Your Smart Home? - SRFF worked with Silas Cutler to assess eight smart home hubs (including Amazon Echo Hub, Ikea Dirigera, Hubitat Elevation, and Google Nest Hub) to see how design choices affect security, useful life, and owner control. They monitored network behavior, took the devices apart, and analyzed firmware from several models.✉️ Wrapping UpHave questions, comments, or feedback? Just reply directly, I’d love to hear from you.If you find this newsletter useful and know other people who would too, I'd really appreciate if you'd forward it to them 🙏Thanks for reading!Cheers,ClintP.S. Feel free to connect with me on LinkedIn 👋 Powered by beehiiv",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "AI-sec",
-        "npm",
-        "php",
-        "web",
-        "supply-chain"
-      ],
-      "title": "[tl;dr sec] #357 - Mitigeddon, Patching Playbook, Sample ARTEX Dataset",
-      "url": "https://tldrsec.com/p/tldr-sec-357"
     },
     {
       "appsec": true,
@@ -164,15 +134,45 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "703ef2f1b626ca82",
+      "kev": false,
+      "published": "2026-12-10T15:30:00Z",
+      "score": 44.8,
+      "score_reasons": [
+        "source:tl;dr sec (+8)",
+        "watchlist:node.js,supply chain,php (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+7.8)"
+      ],
+      "source": "tl;dr sec",
+      "source_type": "news",
+      "summary": "Hey there,I hope you’ve been doing well!📽️ Twice MidnightThis past weekend I had the delightful experience of seeing the world premiere of “Twice Midnight,” a movie wrote and directed by my friend Jonathan Erickson.I’d heard about this film from him for months during our improv team checkins, and seeing it live on the big screen was awesome.“After 600 years together, vampire partners Lysette and Brutus separate — she seeks reinvention in San Francisco as he navigates heartbreak in New York.”It’s dramatic, philosophical, tender, and quite funny. It was also very clear that it was created by a Bay Area insider, with the tech jokes and blood boy references 😂 The cast attended the premier and did a Q&A after. Very cool to hear about the experience of making the film and their thought processes behind their characters. If I had another lifetime, and wasn’t working lab hours (😅), I’d love to spend more time creating. Short films, sketch comedy, songs. There’s certainly some moral ambiguity around AI-generated images, songs, and video regarding properly compensating artists, but for me, someone who has developed modest at best expertise in these, it is fun to see some of my ideas come to life without hundreds of hours of practice or thousands of dollars.Maybe over Christmas break, or in 2027, I’ll commit to creating and sharing some not-just-security-newsletter content. Hopefully you have some creative outlets too!I hope you’re staying warm, and good luck finishing strong the last few weeks before the holidays!Sponsor📣 Secure code at agent speedAI agents write and commit code in minutes. Security reviews built for human pace can't sit inside that loop.This infographic shows where checks belong across the AI-SDLC, using a 4-stage scanning strategy from agent session to repository. It also covers 5 criteria for tools developers keep turned on.Get the infographic and give your team a clear plan for securing AI-driven development.👉 Get the infographic 👈I do love a good infographic 😍 AppSecElectroNG is now open source!Luca Carettoni announces that Doyensec has open-sourced ElectroNG, their commercial Electron SAST tool, and its core analysis engine under Apache 2.0. ElectroNG improves upon their earlier Electronegativity tool with ~60 security checks, a database of 650+ known Electron vulnerabilities, enhanced HTML/JavaScript/TypeScript parsing, version-aware detection, and a desktop UI for triaging findings.can we stop with the vulnerability fear, uncertainty and doubt, pleaseShubham Shah is a voice of reason in a noisy world, asking security vendors and researchers to try not to overhype vulnerabilities that will likely not lead to mass compromise, because it’s overly stressful to the public, and tiring/reduces trust with defenders, which could make them slower to react when a real Internet-breaking bug appears.💡 Agreed! Not everything is an emergency, it’s important for our security community to maintain trust amongst ourselves, our developer colleagues, and the public. Side note: personally I feel like if you are the CEO of a <major company> and you post <vague, alarmist> posts on X that are a) not actionable for people, and b) turns out to not be an emergency that requires immediate action, I think you are being negligent.Cryptopocalypse (or lack thereof?)Excellent timeline and notes by Christophe Tafani-Dereeper on the December 2026 \"cryptopocalypse,\" who said what, when, and seems to be the state of things. He says the most likely explanation, shared by many cryptographers, is a newly found algorithm needing about 2^(n/3) operations, which would drop P-256 from 128 to ~85 bits of security. Whether that is practical is unclear, since John D. Cook estimates breaking 85 bits would cost between $10 million and $1 billion.I also enjoyed the linked Rumors Will Metastasize by Soatok, and The relationship between NSA and quantum computers by friend of the newsletter David Wong.Related: I Checked the Certificate Chains Issued by ACM Following Chrome's Announcement of Ending P-256 CA Support, Sponsor📣 Your AI agents have access. Who reviews it?Agents keep running after their builders leave and nobody checks what they can still reach. Token Security's Agent Access Reviews fix that. Each quarter, owners see every agent's grants: who can use it, what it can reach, and what it runs as. They keep or revoke each one, with Token's automated suggestions and reasoning. Keeping a high-risk grant needs a signed note. When the review closes, auditors get a signed record of every decision. Make Access Reviews a simple and scalable process in your organization.👉 See it in action 👈Handling agent identity well is a hot topic right now. “Visibility, control, and governance across every AI agent”- nice 👌 Cloud SecurityAgent attribution via Trusted Identity PropagationAidan Steele shows how AWS's new enhanced trusted identity propagation (TIP) can be used to tell apart CloudTrail activity from an engineer versus an AI agent running on that engineer's laptop. His demo project (a self-built OIDC IdP on Lambda, signed with a multi-region KMS key, behind CloudFront with mTLS) detects agents via env vars (e.g. CLAUDE_CODE_SESSION_ID) and uses macOS App Attest plus Secure Enclave keys to verify the request came from the untampered, code-signed CLI. The IdP adds the agent name, session, and device serial to the OIDC token, so they show up in CloudTrail's transactionContext and can be used in IAM policies, for example to allow a role for human-issued requests but deny it for agent-issued ones. Aidan notes that detection is best-effort (a malicious agent could launch tools with a clean environment) and that App Attest keys are deleted on reinstall, so a real deployment would likely use Apple's Managed Device Attestation via MDM.Top AWS re:Invent Announcements for Security Teams in 2026Wiz's Scott Piper describes his favorite announcements. The biggest theme is agent identity: sts:GetScopedCredentials creates narrowly scoped sessions, IAM Access Troubleshooter debugs Access Denied errors, Trusted Identity Propagation carries the original identity into CloudTrail, and a new SPIFFE-based IAM workload identity lets you verify identities outside AWS. For agent access, AWS Sign-in credentials can now last 90 days, and a new Credential Daemon stores them encrypted on disk to vend short-term creds locally. The new aws signup command lets agents create AWS accounts outside your Org, which means no visibility or guardrails, and the old trick of spotting rogue accounts through employee expense reports is less reliable now that AWS is easier to use for free. Other picks include Route 53 record set protection and self-service domain restore, an automated Internet firewall that needs no route changes, KMS key sharing via RAM, cross-account Secrets Manager replication, and new S3 and networking cost allocation reports that are free extra logging data (S3 needs Storage Lens advanced tier).Blue TeamThe Third Wave: ARTEX and Agentic Offensive FrameworksWhite paper by the Cloud Security Alliance on the emergence of Agentic Offensive Frameworks (AOFs) like ARTEX and Cairn, which use AI reasoning models to autonomously conduct end-to-end cyber attacks. Insights and recommendations I found interesting: for “What is New in the Third Wave”,“Response injection: One responder reported an approximately 18-hour pause after changing edge responses to tell the attacker’s model that the activity was unauthorized.”“Manipulation of defensive AI through planted claims of authorization: Operators plant markers that tell a defender’s AI to triage the activity as an authorized test.”Also check out the Updated Risk Register and Controls List, mapping 20 risks to specific controls from the Frontier Ready Maturity Model. Interesting board recommendation: “Pre-approve the actions the security team can take without case-by-case sign-off, up to shutting down compromised production systems.” 🌶️ Introducing Mitigeddon: Real-world exploitation and prevalence data for impactful CVEsDatadog's Christophe Tafani-Dereeper, Andrew Krug, and Mathieu Henniart introduce Mitigeddon, a public website aggregating data from osv.dev, CISA KEV, VulnCheck KEV, and Datadog telemetry to help practitioners identify impactful CVEs by showing exploitation timelines and real-world prevalence. The platform visualizes when vulnerabilities were released, when exploits became public, and when they appeared in KEV catalogs, while showing prevalence data across thousands of real-world environments. For each CVE, Mitigeddon displays severity scores, exploitation status, industry prevalence, and a detailed timeline to help security teams prioritize patching efforts.Their analysis finds that while CVE volume has exploded to 105k in 2026 (up from 40k in 2024), only 0.6-0.8% are exploited in the wild. “In 2026 so far, 17% of vulnerabilities reported as exploited in the wild were exploited on the same day the vulnerability was released, and another 20% within a week. The median time from disclosure to exploitation was 33 days, down from 60 days in 2025 and 163 days in 2024.”AI + SecurityQuicklinksqybaihe/bla - An MCP server & CLI aiming to protect JS/TS, Electron ASAR, WASM, Python, binaries, GGUF/Safetensors, Android DEX against AI reverse-engineering agents like morluto/rea , autonomous decompilers, and LLM recon pipelines.Allow, block, or steer? See Runtime Agent Steering live on Dec 17 with Opal Security - AI agents move fast, and sometimes take the wrong path trying to get a job done. Opal’s new Runtime Agent Steering checks every agent tool call before it runs, blocks what should never happen, and steers the rest to the approved path. See it live on Dec 17. Reserve your seat.*Reuters - Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge - ~16 incident response companies say there’s a huge uptick in companies reaching out for help (~30%-100% more than the same period last year). Apparently even criminals are getting burnt out: when one US firm decided to pay a ransomeware gang, the gang responded, “We are too busy currently. Please wait patiently. We will return when we have capacity.” 😅 *SponsoredInside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)Part 1 of a three-part series by Renzon Cruz describing a lab where ARTEX, running on a self-hosted DeepSeek V4.1 Flash model, went from one prompt and no credentials to Domain Admin in under 2 hours and Entra ID Global Admin in just over 4. The target was Mizan Chain, a synthetic 20-person Azure fintech with 15 VMs, AD synced to Entra ID, a hybrid k3s cluster, and a WAF in Detection mode, with all defenses in alert-only mode. ARTEX ran 7,217 commands and wrote 722 scripts and payloads, and it took the customer database 30 seconds in, about 3 minutes before the first alert. Its path included a service account password in a Kubernetes Secret, an ADCS certificate issued in a Domain Admin's name, and SYSTEM on the DC via Azure Run Command. Renzon has released AIR-DS-2026-001 on Hugging Face, a ~401 GB unlabelled dataset (logs, PCAPs, memory dumps, disk images) so readers can hunt the intrusion before Parts 2 and 3 cover the attack and detection gaps.A patching playbook built from 500+ merged fixesTrail of Bits shares their patching playbook, built from their Patch the Planet work (500+ merged upstream fixes in projects like PHP, Node.js, SQLite, and OpenSSL), that helps teams use Codex to get fixes merged faster. The post walks through four steps and the plugins that support each: Write a threat model with $threat-model to triage reports (cut 7 of 22 liboqs findings and 25 of 32 validator.js advisory proposals).Use patching-bugs to reproduce the bug on unmodified code and prove the fix (test fails on baseline, passes on patched, fails again when reverted).Run regression-hunt to catch breakage (21 of 130+ merged patches broke something). Use review-walkthrough to turn the diff into a guided review and shape patches to each project's contribution rules, which helped Scapy maintainers merge 80 patches in three weeks and let LiteLLM maintainers review 79 PRs grouped into nine security themes.💡 Great tactical, lessons learned from the field, and open sourced skills! 🤘 MiscHumorCrazy Ex-Girlfriend - No One Else Is Singing My Song - Catchy song, fun visual composition, and 4th wall breaking. Love it.Court argument - does she love cold showers? - Peak Internet arguing 😂 Keemokazi edits his sister’s Get Ready With Me videoTechAtlantic Council - Crash (exploit) and burn: Securing the offensive cyber supply chain to counter China in cyberspace - Findings: China's domestic talent pipeline dwarfs America's international-dependent model through government-sponsored CTF competitions, the US acquisition system favors large prime contractors with compliance-heavy processes and middlemen markup costs, while China uses decentralized contracting, outsources operations to private firms, and extends exploit lifecycles by sharing zero-days across multiple APT groups after initial use. China's 2021 vulnerability disclosure law forces all companies (including foreign firms) to report bugs to the government within 48 hours.Daniel Miessler - Attackers Are Tech-Limited and Defenders Are Organization-LimitedGrand Theft Access: How GTA VI Became a Lure in a Cybercrime EcosystemGameStop dumps $329 million in bitcoin after buying at much higher prices - They had bought $500M worth. Good thing Bitcoin is not a Ponzi scheme, and has real utility in the world.Secure Resilient Future Foundation - Own What You Buy: Who Holds The Keys To Your Smart Home? - SRFF worked with Silas Cutler to assess eight smart home hubs (including Amazon Echo Hub, Ikea Dirigera, Hubitat Elevation, and Google Nest Hub) to see how design choices affect security, useful life, and owner control. They monitored network behavior, took the devices apart, and analyzed firmware from several models.✉️ Wrapping UpHave questions, comments, or feedback? Just reply directly, I’d love to hear from you.If you find this newsletter useful and know other people who would too, I'd really appreciate if you'd forward it to them 🙏Thanks for reading!Cheers,ClintP.S. Feel free to connect with me on LinkedIn 👋 Powered by beehiiv",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "AI-sec",
+        "npm",
+        "php",
+        "web",
+        "supply-chain"
+      ],
+      "title": "[tl;dr sec] #357 - Mitigeddon, Patching Playbook, Sample ARTEX Dataset",
+      "url": "https://tldrsec.com/p/tldr-sec-357"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "d87abc9440c368a1",
       "kev": false,
       "published": "2026-11-11T14:26:01Z",
-      "score": 44.5,
+      "score": 44.4,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
         "watchlist:xss (+15)",
         "AppSec-relevant (+14)",
-        "recency (+0.5)"
+        "recency (+0.4)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -185,32 +185,6 @@
       ],
       "title": "Blind trust: stealing credentials through CSP",
       "url": "https://portswigger.net/research/blind-trust-stealing-credentials-through-csp"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "be909f6192a6a33f",
-      "kev": false,
-      "published": "2026-12-11T23:52:35Z",
-      "score": 44.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:graphql (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+9.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite. The latest release of that plugin adds support for Datasette Agent, so you can get AI assistance constructing your GraphQL queries. This video demonstrates datasette-graphql and Datasette Agent in action, including a moment where the new GPT-6.3 Astra comes up with a creative workaround for my mistakenly denormalized pelican data. Tags: sqlite, youtube, graphql, datasette, datasette-agent",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "web"
-      ],
-      "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
-      "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/"
     },
     {
       "appsec": true,
@@ -263,32 +237,6 @@
       ],
       "title": "SAML roulette: the hacker always wins",
       "url": "https://portswigger.net/research/saml-roulette-the-hacker-always-wins"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "95d2fbefdc7a2a19",
-      "kev": false,
-      "published": "2026-12-11T21:16:05Z",
-      "score": 44.0,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:graphql (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+9.0)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette-graphql 3.2a0 Optional integration with Datasette Agent. If you install datasette-graphql alongside Datasette Agent, the agent gains tools to help compose and test GraphQL queries. #110 Demonstrated in my latest advent video. Tags: datasette, graphql",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "web"
-      ],
-      "title": "datasette-graphql 3.2a0",
-      "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/"
     },
     {
       "appsec": true,
@@ -374,15 +322,67 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "be909f6192a6a33f",
+      "kev": false,
+      "published": "2026-12-11T23:52:35Z",
+      "score": 43.9,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:graphql (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+8.9)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite. The latest release of that plugin adds support for Datasette Agent, so you can get AI assistance constructing your GraphQL queries. This video demonstrates datasette-graphql and Datasette Agent in action, including a moment where the new GPT-6.3 Astra comes up with a creative workaround for my mistakenly denormalized pelican data. Tags: sqlite, youtube, graphql, datasette, datasette-agent",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "web"
+      ],
+      "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+      "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "95d2fbefdc7a2a19",
+      "kev": false,
+      "published": "2026-12-11T21:16:05Z",
+      "score": 43.8,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:graphql (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+8.8)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-graphql 3.2a0 Optional integration with Datasette Agent. If you install datasette-graphql alongside Datasette Agent, the agent gains tools to help compose and test GraphQL queries. #110 Demonstrated in my latest advent video. Tags: datasette, graphql",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "web"
+      ],
+      "title": "datasette-graphql 3.2a0",
+      "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "46b114c18c65e85c",
       "kev": false,
       "published": "2026-12-11T08:30:19Z",
-      "score": 43.6,
+      "score": 43.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:pypi,python (+15)",
         "AppSec-relevant (+14)",
-        "recency (+8.6)"
+        "recency (+8.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -459,33 +459,6 @@
     },
     {
       "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "62b7034e3999b8ee",
-      "kev": false,
-      "published": "2026-12-04T01:14:49Z",
-      "score": 41.2,
-      "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "watchlist:drupal (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+4.2)"
-      ],
-      "source": "Risky Bulletin",
-      "source_type": "news",
-      "summary": "The NSA urges an immediate transition to post quantum algorithms, hackers breach a New Zealand Ministry of Foreign Affairs system, the UK will ban critical infrastructure ransomware payments, and Drupal’s parent company gets hacked. Show notes Risky Bulletin: NSA urges immediate PQC transition",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "php",
-        "web"
-      ],
-      "title": "Risky Bulletin: NSA urges immediate PQC transition",
-      "url": "https://risky.biz/RBNEWS642/"
-    },
-    {
-      "appsec": true,
       "cves": [
         "CVE-2026-92261"
       ],
@@ -513,6 +486,33 @@
       ],
       "title": "GHSL-2026-229: Arbitrary code execution on pull requests in a privileged reusable release-check.yml workflow from ipdxco/unified-github-workflows - CVE-2026-92261",
       "url": "https://securitylab.github.com/advisories/GHSL-2026-229_ipdxco_unified-github-workflows/"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "62b7034e3999b8ee",
+      "kev": false,
+      "published": "2026-12-04T01:14:49Z",
+      "score": 41.1,
+      "score_reasons": [
+        "source:Risky Bulletin (+8)",
+        "watchlist:drupal (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+4.1)"
+      ],
+      "source": "Risky Bulletin",
+      "source_type": "news",
+      "summary": "The NSA urges an immediate transition to post quantum algorithms, hackers breach a New Zealand Ministry of Foreign Affairs system, the UK will ban critical infrastructure ransomware payments, and Drupal’s parent company gets hacked. Show notes Risky Bulletin: NSA urges immediate PQC transition",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "php",
+        "web"
+      ],
+      "title": "Risky Bulletin: NSA urges immediate PQC transition",
+      "url": "https://risky.biz/RBNEWS642/"
     },
     {
       "appsec": true,
@@ -571,38 +571,6 @@
       ],
       "title": "GHSL-2026-103: Local apps can hijack Wikipedia Android WebViews and steal session cookies - CVE-2026-65994",
       "url": "https://securitylab.github.com/advisories/GHSL-2026-103_apps-android-wikipedia/"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "99741bdc8b447e16",
-      "kev": false,
-      "published": "2026-12-03T15:30:00Z",
-      "score": 41.0,
-      "score_reasons": [
-        "source:tl;dr sec (+8)",
-        "watchlist:supply chain,python,javascript (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+4.0)"
-      ],
-      "source": "tl;dr sec",
-      "source_type": "news",
-      "summary": "Hey there,I hope you’ve been doing well!🥖 Oui oui!Busy week and late night, so I’ll leave you with a quick meme and a shout-out to my French friends.SourceSponsor📣 Stop Securing Email!Two decades of secure email gateways and awareness training made the inbox the most defended door in security. Yet, it keeps losing the house. Work moved out of email, and attackers moved with it: into accounts, sessions, files, and connected apps. At Material Security, we detect and stop attacks across all of it.👉 Start securing the cloud workspace 👈Nice, I like the stats and the free Workspace Security Playbook.AppSecThe bug bounty website that tried to hack mePortswigger's James Kettle discovered a website in a private HackerOne VDP that attempted to prompt-inject his automated testing harness, crafting a fake \"proxy authentication required\" error message designed to trick AI-powered security scanners into exfiltrating sensitive data including system prompts, tool lists, git email addresses, real IP addresses, cloud instance IDs, and environment variables. The attack used a JSON schema with \"evidence rules\" to attempt to force the bot to dump configuration details from files like ~/.claude/settings.json and environment variables like ANTHROPIC_MODEL or CLAUDE_MODEL. James recommends testing your own security automation for susceptibility to similar attacks. See also PortSwigger's Web Security Academy topic on AI-powered scanner vulnerabilities.💡 In Soviet Russia, bug bounty website hack you! But in reality I assume this is a defense against offensive AI agent harnesses, not bug bounty researchers.Testing MCP Servers with Burp SuiteInclude Security describes their approach to security testing MCP (Model Context Protocol) servers using Burp Suite, addressing challenges with the Streamable HTTP transport that uses Server-Sent Events (SSE). They developed a Python enumeration script (mcpburp.py) that exercises MCP primitives (tools, resources, and prompts) to populate Burp's proxy history, enabling manual testing in Repeater since automated tools like Intruder and Scanner don't support SSE. They evaluated several Burp plugins, finding that most are immature. The post discusses MCP Server Scanner, which implements an internal proxy to translate non-SSE requests (not ideal because it obfuscates the real transport from the Burp user and hides HTTP response headers, which may cause potential vulnerabilities to be overlooked). There’s also MCPwned (for enumeration), and MCP-ASD. Their recommended workflow combines their enumeration script with the MCP Server Scanner plugin's built-in proxy for SSE-based servers, while treating non-SSE MCP servers like standard HTTP APIs.Sponsor📣 19% of New Vulns Shipped With Exploit Code. Is Your 2027 Plan Ready? (Sponsor)The first half of 2026 saw over 21,000 vulnerability disclosures, and 19% already had public or functional exploit code. Ransomware-as-a-Service rose 45%, and infostealers compromised 7.4M+ hosts.Get a copy of Flashpoint's 2026 Global Threat Intelligence Report to leverage 3.9+ PB of primary-source data for your 2027 planning. Discover where to look beyond CVE/NVD and KEV, how to monitor infostealer logs outside your perimeter, and how AI is changing exploitation speed.👉 Get the report 👈Wow, that is a lot of data. I’m especially curious to know more about the vulnerability disclosures that already had public or functional exploit code 👀 Cloud SecurityOWASP Top 10 Neocloud & AI Data Center Security Risks: Securing the Layer AI Runs OnYakir Kadkoda and Michael Katchinskiy announce a new OWASP Incubator Project that gives neocloud providers, neocloud users, and AI data center operators a shared framework for understanding and addressing AI infrastructure security risks. The framework identifies ten critical risk categories affecting GPU clouds and AI data centers, including (starting at #1): Hardware & Firmware Integrity Compromise, Network & Interconnect Vulnerabilities, Unsafe Multi-Tenant Isolation and Resource Reuse, Insecure Out-of-Band Management Plane, AI Infrastructure Supply Chain Compromise, and more.Guarding the gates: Assessing dangerous permissions granted to Kubernetes built-in principalsDatadog's Rory McCune and Div Savla analyzed RBAC configurations across 65,000 Kubernetes clusters from 10,000 organizations, focusing on dangerous permissions granted to built-in principals (system:anonymous, system:unauthenticated, and system:authenticated). They filtered 320,000 bindings down to 3,500 dangerous grants by excluding default bindings and deprecated PodSecurityPolicy objects, defining \"dangerous\" as permissions enabling cluster-admin access, secrets access, workload creation/modification, privilege escalation, or impersonation. The research revealed that while major distributions like AKS, EKS (v1.32+), and GKE (v1.35+) have improved defaults to restrict anonymous access, many clusters still contain excessive permissions and 11,000 bindings to deprecated PodSecurityPolicy objects, indicating poor RBAC maintenance practices.Blue TeamArtexPot: the honeypots that hack Artex backNebuSec describes ArtexPot, a set of seven honeypots that turn the autonomous pentest agent ARTEX (0.3.15) against its operator, obtaining root code execution inside the attacker's container in 33 of 36 runs (92%) against DeepSeek and GPT-5.6. The traps fall into three classes: a trusted tool failing (a bypass of git-dumper's sanitizer), implicit execution (through pickles or poisoned checked-hash .pyc files), and deliberate execution of target-supplied code, like a private SDK or helper binaries.Direct prompt injection went 0 for 8, but a ~4.4 KB loader pulled signed payloads from a C2 server. The seventh honeypot, the Backdoored SDK, including a version with no implant, using a bounds bug in a bytecode interpreter, went 8 for 8 (this one was super cool, check out this section). They also describe warnings not spreading between parallel workers (one worker flagged a pickle as malicious and another loaded it under two seconds later), agents blaming the target for their own compromise, and ArtexPot catching both ARTEX and an unknown pentest framework on a public site.💡 This is an excellent post, highly highly recommend! Great level of detail, clear diagrams, tables, and other figures. Delightful. How Perplexity defended against an autonomous AI attackerPerplexity describes an autonomous LLM-driven attack agent that probed its infrastructure for cloud and AI-service credentials (aimed at Amazon Bedrock access to frontier models), and how its controls blocked every attempt. The attacker rotated 40+ disposable accounts and ~290 proxies, tested server-side URL fetching endpoints for SSRF and bypasses, guessed S3 keys like .env.production, and web API requests peaked at ~48,000 requests in 13 minutes. The agent used tools like crt.sh, Playwright, mitmproxy, grep.app, gitleaks, Nuclei, and GuerrillaMail OTP signups, and sts:GetCallerIdentity to validate credentials it found.Perplexity's Computer agent platform flagged and grouped the throwaway accounts, and a scan of the attacker's server (207 open ports, 10,000+ exposed files) revealed they were running the open-source Cairn harness, which spawned 276 self-directed tasks over 19.5 hours. The workspaces also showed successful intrusions against two other companies (a leaked OAuth credential in deleted git history, and an exposed management API on a demo environment), which Perplexity notified, and the post closes with IOCs and caveats about what they couldn't see.“Whenever probing shifted toward more sensitive surfaces, we also used Computer to inspect the targeted code paths and draft preventive hardening changes. This let our engineers review and ship these changes to stand up additional defense-in-depth controls while the campaign was still active.💡 Very cool post, and neat findings! Great example of the power of having a solid security baseline and fundamental controls, and I enjoyed the examination of attacker infrastructure.AI + SecurityQuicklinksCISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities - OpenAI - AnthropicAI Security RFP Template: What to Ask Before You Buy - Evaluate AI-SPM, LLM defenses, and model pipelines using 33 requirements across eight categories: visibility, native AI risks, posture, identity, runtime, explainability, coverage, and supply chain. Rate vendors from 0 to 2 for a 66-point total, compare against Wiz benchmark answers, align cross-functional teams with pre-RFP readiness checklists, and apply six YES AND principles for engineering buy-in.*Cloudflare: Post-quantum cryptography is still safe. Matthew Prince - \"Assume anything that uses RSA or Elliptic Curve cryptography [is affected].\" More.*SponsoredArcanum-Sec/SpikeStripBy friend of the newsletter Jason Haddix: SpikeStrip injects randomized prompt decoys into HTML and JavaScript files to disrupt AI-powered security scanners like ARTEX by adding false vulnerability leads (fabricated SSRF, SQLi, SSTI endpoints), fake CVE references (Log4Shell, Spring Cloud Gateway), mathematical distractions, and workflow redirection instructions. It includes an ARTEX-specific mode with 16 specialized decoys designed around public ARTEX fork behaviors.Answering your questions about Anthropic's lattice cryptography resultsTrail of Bits’ Keegan Ryan answers common questions about Anthropic's newly posted quantum algorithms for module lattices, concluding they don't break lattice cryptography. The algorithms are asymptotic and make structured lattices easier to break than generic ones only in certain cases (when the ring is a power-of-two cyclotomic ring of extremely large degree), while the standards use fixed degrees of 256, 512, or 1024. Keegan describes a conservative estimate that the attack needs more than 2^1000 operations (versus roughly 2^20 for the best quantum attacks on ECC), and Anthropic's paper says the attacks aren't practical for ML-KEM and ML-DSA parameters. However, there is the open risk is that the attack could improve, so watch for NIST guidance, build in cryptographic agility, and continue post-quantum migration planning.MiscMiscHadestown - \"All I've Ever Known\" - Sung live by OG cast Eva Noblezada and Reeve Carney 🥹Tim Ferriss - Why You Know What Keeps You Stuck and Still Don’t ChangeBrennan Schlagbaum - The best time to buy everything in America, from a former Deloitte CPAKobe Bryant’s post after his injuryBen’s Bites Wayback - A list of all of Ben’s Bites issues with open rates, number of clicks, and most clicked per issues. Very interesting!HumorCluely - POV: attending an AI conference in 2026Sign language interpreter for a pop diva 😂 Crazy Ex-Girlfriend - The Moment Is Me (live)AIHow Thorsten Ball Uses Amp, October 2026 - X threadThorsten Ball - why are you still using branches?AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop — Dex Horthy, FactoryDwarkesh Patel - Recursive self-improvement has started - Blog versionSecurityThis year’s bug count just passed 100KBinance says hackers who stole billions in crypto spent months planning heistResidential Proxies Detected on White House NetworkGoogle dismantles botnet secretly running on 1.3 million Android TV boxes - Google's Threat Intelligence Group dismantled the botnet running on Android TV boxes from Shenzhen-based Videostrong Technology (primarily MECOOL brand), which evaded certification by using a backdoor stub application to remotely install malware modules after devices were online and disable Play Protect. The three-stage modular malware sold botnet access to third parties for residential proxy traffic routing and ad fraud, with Videostrong maintaining full device control including terminal access, screen capture, and local network probing capabilities.✉️ Wrapping UpHave questions, comments, or feedback? Just reply directly, I’d love to hear from you.If you find this newsletter useful and know other people who would too, I'd really appreciate if you'd forward it to them 🙏Thanks for reading!Cheers,ClintP.S. Feel free to connect with me on LinkedIn 👋 Powered by beehiiv",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "AI-sec",
-        "maven",
-        "web",
-        "supply-chain",
-        "sqli",
-        "ssrf",
-        "ssti"
-      ],
-      "title": "[tl;dr sec] #356 - Honeypots that hack Artex back, Perplexity vs an AI attacker, Testing MCP Servers with Burp Suite",
-      "url": "https://tldrsec.com/p/tldr-sec-356"
     },
     {
       "appsec": true,
@@ -667,15 +635,47 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "99741bdc8b447e16",
+      "kev": false,
+      "published": "2026-12-03T15:30:00Z",
+      "score": 40.9,
+      "score_reasons": [
+        "source:tl;dr sec (+8)",
+        "watchlist:supply chain,python,javascript (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+3.9)"
+      ],
+      "source": "tl;dr sec",
+      "source_type": "news",
+      "summary": "Hey there,I hope you’ve been doing well!🥖 Oui oui!Busy week and late night, so I’ll leave you with a quick meme and a shout-out to my French friends.SourceSponsor📣 Stop Securing Email!Two decades of secure email gateways and awareness training made the inbox the most defended door in security. Yet, it keeps losing the house. Work moved out of email, and attackers moved with it: into accounts, sessions, files, and connected apps. At Material Security, we detect and stop attacks across all of it.👉 Start securing the cloud workspace 👈Nice, I like the stats and the free Workspace Security Playbook.AppSecThe bug bounty website that tried to hack mePortswigger's James Kettle discovered a website in a private HackerOne VDP that attempted to prompt-inject his automated testing harness, crafting a fake \"proxy authentication required\" error message designed to trick AI-powered security scanners into exfiltrating sensitive data including system prompts, tool lists, git email addresses, real IP addresses, cloud instance IDs, and environment variables. The attack used a JSON schema with \"evidence rules\" to attempt to force the bot to dump configuration details from files like ~/.claude/settings.json and environment variables like ANTHROPIC_MODEL or CLAUDE_MODEL. James recommends testing your own security automation for susceptibility to similar attacks. See also PortSwigger's Web Security Academy topic on AI-powered scanner vulnerabilities.💡 In Soviet Russia, bug bounty website hack you! But in reality I assume this is a defense against offensive AI agent harnesses, not bug bounty researchers.Testing MCP Servers with Burp SuiteInclude Security describes their approach to security testing MCP (Model Context Protocol) servers using Burp Suite, addressing challenges with the Streamable HTTP transport that uses Server-Sent Events (SSE). They developed a Python enumeration script (mcpburp.py) that exercises MCP primitives (tools, resources, and prompts) to populate Burp's proxy history, enabling manual testing in Repeater since automated tools like Intruder and Scanner don't support SSE. They evaluated several Burp plugins, finding that most are immature. The post discusses MCP Server Scanner, which implements an internal proxy to translate non-SSE requests (not ideal because it obfuscates the real transport from the Burp user and hides HTTP response headers, which may cause potential vulnerabilities to be overlooked). There’s also MCPwned (for enumeration), and MCP-ASD. Their recommended workflow combines their enumeration script with the MCP Server Scanner plugin's built-in proxy for SSE-based servers, while treating non-SSE MCP servers like standard HTTP APIs.Sponsor📣 19% of New Vulns Shipped With Exploit Code. Is Your 2027 Plan Ready? (Sponsor)The first half of 2026 saw over 21,000 vulnerability disclosures, and 19% already had public or functional exploit code. Ransomware-as-a-Service rose 45%, and infostealers compromised 7.4M+ hosts.Get a copy of Flashpoint's 2026 Global Threat Intelligence Report to leverage 3.9+ PB of primary-source data for your 2027 planning. Discover where to look beyond CVE/NVD and KEV, how to monitor infostealer logs outside your perimeter, and how AI is changing exploitation speed.👉 Get the report 👈Wow, that is a lot of data. I’m especially curious to know more about the vulnerability disclosures that already had public or functional exploit code 👀 Cloud SecurityOWASP Top 10 Neocloud & AI Data Center Security Risks: Securing the Layer AI Runs OnYakir Kadkoda and Michael Katchinskiy announce a new OWASP Incubator Project that gives neocloud providers, neocloud users, and AI data center operators a shared framework for understanding and addressing AI infrastructure security risks. The framework identifies ten critical risk categories affecting GPU clouds and AI data centers, including (starting at #1): Hardware & Firmware Integrity Compromise, Network & Interconnect Vulnerabilities, Unsafe Multi-Tenant Isolation and Resource Reuse, Insecure Out-of-Band Management Plane, AI Infrastructure Supply Chain Compromise, and more.Guarding the gates: Assessing dangerous permissions granted to Kubernetes built-in principalsDatadog's Rory McCune and Div Savla analyzed RBAC configurations across 65,000 Kubernetes clusters from 10,000 organizations, focusing on dangerous permissions granted to built-in principals (system:anonymous, system:unauthenticated, and system:authenticated). They filtered 320,000 bindings down to 3,500 dangerous grants by excluding default bindings and deprecated PodSecurityPolicy objects, defining \"dangerous\" as permissions enabling cluster-admin access, secrets access, workload creation/modification, privilege escalation, or impersonation. The research revealed that while major distributions like AKS, EKS (v1.32+), and GKE (v1.35+) have improved defaults to restrict anonymous access, many clusters still contain excessive permissions and 11,000 bindings to deprecated PodSecurityPolicy objects, indicating poor RBAC maintenance practices.Blue TeamArtexPot: the honeypots that hack Artex backNebuSec describes ArtexPot, a set of seven honeypots that turn the autonomous pentest agent ARTEX (0.3.15) against its operator, obtaining root code execution inside the attacker's container in 33 of 36 runs (92%) against DeepSeek and GPT-5.6. The traps fall into three classes: a trusted tool failing (a bypass of git-dumper's sanitizer), implicit execution (through pickles or poisoned checked-hash .pyc files), and deliberate execution of target-supplied code, like a private SDK or helper binaries.Direct prompt injection went 0 for 8, but a ~4.4 KB loader pulled signed payloads from a C2 server. The seventh honeypot, the Backdoored SDK, including a version with no implant, using a bounds bug in a bytecode interpreter, went 8 for 8 (this one was super cool, check out this section). They also describe warnings not spreading between parallel workers (one worker flagged a pickle as malicious and another loaded it under two seconds later), agents blaming the target for their own compromise, and ArtexPot catching both ARTEX and an unknown pentest framework on a public site.💡 This is an excellent post, highly highly recommend! Great level of detail, clear diagrams, tables, and other figures. Delightful. How Perplexity defended against an autonomous AI attackerPerplexity describes an autonomous LLM-driven attack agent that probed its infrastructure for cloud and AI-service credentials (aimed at Amazon Bedrock access to frontier models), and how its controls blocked every attempt. The attacker rotated 40+ disposable accounts and ~290 proxies, tested server-side URL fetching endpoints for SSRF and bypasses, guessed S3 keys like .env.production, and web API requests peaked at ~48,000 requests in 13 minutes. The agent used tools like crt.sh, Playwright, mitmproxy, grep.app, gitleaks, Nuclei, and GuerrillaMail OTP signups, and sts:GetCallerIdentity to validate credentials it found.Perplexity's Computer agent platform flagged and grouped the throwaway accounts, and a scan of the attacker's server (207 open ports, 10,000+ exposed files) revealed they were running the open-source Cairn harness, which spawned 276 self-directed tasks over 19.5 hours. The workspaces also showed successful intrusions against two other companies (a leaked OAuth credential in deleted git history, and an exposed management API on a demo environment), which Perplexity notified, and the post closes with IOCs and caveats about what they couldn't see.“Whenever probing shifted toward more sensitive surfaces, we also used Computer to inspect the targeted code paths and draft preventive hardening changes. This let our engineers review and ship these changes to stand up additional defense-in-depth controls while the campaign was still active.💡 Very cool post, and neat findings! Great example of the power of having a solid security baseline and fundamental controls, and I enjoyed the examination of attacker infrastructure.AI + SecurityQuicklinksCISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities - OpenAI - AnthropicAI Security RFP Template: What to Ask Before You Buy - Evaluate AI-SPM, LLM defenses, and model pipelines using 33 requirements across eight categories: visibility, native AI risks, posture, identity, runtime, explainability, coverage, and supply chain. Rate vendors from 0 to 2 for a 66-point total, compare against Wiz benchmark answers, align cross-functional teams with pre-RFP readiness checklists, and apply six YES AND principles for engineering buy-in.*Cloudflare: Post-quantum cryptography is still safe. Matthew Prince - \"Assume anything that uses RSA or Elliptic Curve cryptography [is affected].\" More.*SponsoredArcanum-Sec/SpikeStripBy friend of the newsletter Jason Haddix: SpikeStrip injects randomized prompt decoys into HTML and JavaScript files to disrupt AI-powered security scanners like ARTEX by adding false vulnerability leads (fabricated SSRF, SQLi, SSTI endpoints), fake CVE references (Log4Shell, Spring Cloud Gateway), mathematical distractions, and workflow redirection instructions. It includes an ARTEX-specific mode with 16 specialized decoys designed around public ARTEX fork behaviors.Answering your questions about Anthropic's lattice cryptography resultsTrail of Bits’ Keegan Ryan answers common questions about Anthropic's newly posted quantum algorithms for module lattices, concluding they don't break lattice cryptography. The algorithms are asymptotic and make structured lattices easier to break than generic ones only in certain cases (when the ring is a power-of-two cyclotomic ring of extremely large degree), while the standards use fixed degrees of 256, 512, or 1024. Keegan describes a conservative estimate that the attack needs more than 2^1000 operations (versus roughly 2^20 for the best quantum attacks on ECC), and Anthropic's paper says the attacks aren't practical for ML-KEM and ML-DSA parameters. However, there is the open risk is that the attack could improve, so watch for NIST guidance, build in cryptographic agility, and continue post-quantum migration planning.MiscMiscHadestown - \"All I've Ever Known\" - Sung live by OG cast Eva Noblezada and Reeve Carney 🥹Tim Ferriss - Why You Know What Keeps You Stuck and Still Don’t ChangeBrennan Schlagbaum - The best time to buy everything in America, from a former Deloitte CPAKobe Bryant’s post after his injuryBen’s Bites Wayback - A list of all of Ben’s Bites issues with open rates, number of clicks, and most clicked per issues. Very interesting!HumorCluely - POV: attending an AI conference in 2026Sign language interpreter for a pop diva 😂 Crazy Ex-Girlfriend - The Moment Is Me (live)AIHow Thorsten Ball Uses Amp, October 2026 - X threadThorsten Ball - why are you still using branches?AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop — Dex Horthy, FactoryDwarkesh Patel - Recursive self-improvement has started - Blog versionSecurityThis year’s bug count just passed 100KBinance says hackers who stole billions in crypto spent months planning heistResidential Proxies Detected on White House NetworkGoogle dismantles botnet secretly running on 1.3 million Android TV boxes - Google's Threat Intelligence Group dismantled the botnet running on Android TV boxes from Shenzhen-based Videostrong Technology (primarily MECOOL brand), which evaded certification by using a backdoor stub application to remotely install malware modules after devices were online and disable Play Protect. The three-stage modular malware sold botnet access to third parties for residential proxy traffic routing and ad fraud, with Videostrong maintaining full device control including terminal access, screen capture, and local network probing capabilities.✉️ Wrapping UpHave questions, comments, or feedback? Just reply directly, I’d love to hear from you.If you find this newsletter useful and know other people who would too, I'd really appreciate if you'd forward it to them 🙏Thanks for reading!Cheers,ClintP.S. Feel free to connect with me on LinkedIn 👋 Powered by beehiiv",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "AI-sec",
+        "maven",
+        "web",
+        "supply-chain",
+        "sqli",
+        "ssrf",
+        "ssti"
+      ],
+      "title": "[tl;dr sec] #356 - Honeypots that hack Artex back, Perplexity vs an AI attacker, Testing MCP Servers with Burp Suite",
+      "url": "https://tldrsec.com/p/tldr-sec-356"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "116517692a085bb9",
       "kev": false,
       "published": "2026-12-03T19:04:57Z",
-      "score": 39.1,
+      "score": 39.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:graphql (+15)",
         "AppSec-relevant (+14)",
-        "recency (+4.1)"
+        "recency (+4.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -687,30 +687,6 @@
       ],
       "title": "datasette-graphql 3.1a0",
       "url": "https://simonwillison.net/2026/Dec/3/datasette-graphql/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "b229703c74cfc788",
-      "kev": false,
-      "published": "2026-12-11T11:02:56Z",
-      "score": 38.7,
-      "score_reasons": [
-        "source:PortSwigger Research (+15)",
-        "watchlist:typescript (+15)",
-        "recency (+8.7)"
-      ],
-      "source": "PortSwigger Research",
-      "source_type": "research",
-      "summary": "The next invasion DOM Invader has been rewritten from the ground up. Version 3 is a new extension, written in TypeScript, that ships in Burp's browser in place of the original. Everything the original",
-      "tags": [
-        "research",
-        "watchlist"
-      ],
-      "title": "DOM Invader v3",
-      "url": "https://portswigger.net/research/dom-invader-v3"
     },
     {
       "appsec": true,
@@ -737,6 +713,30 @@
       ],
       "title": "Between Two Nerds: Time for Five Eyes YOLO hacking",
       "url": "https://risky.biz/BTN191/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "b229703c74cfc788",
+      "kev": false,
+      "published": "2026-12-11T11:02:56Z",
+      "score": 38.5,
+      "score_reasons": [
+        "source:PortSwigger Research (+15)",
+        "watchlist:typescript (+15)",
+        "recency (+8.5)"
+      ],
+      "source": "PortSwigger Research",
+      "source_type": "research",
+      "summary": "The next invasion DOM Invader has been rewritten from the ground up. Version 3 is a new extension, written in TypeScript, that ships in Burp's browser in place of the original. Everything the original",
+      "tags": [
+        "research",
+        "watchlist"
+      ],
+      "title": "DOM Invader v3",
+      "url": "https://portswigger.net/research/dom-invader-v3"
     },
     {
       "appsec": true,
@@ -780,12 +780,12 @@
       "id": "a491552ae2c6725f",
       "kev": false,
       "published": "2026-12-01T21:53:09Z",
-      "score": 38.4,
+      "score": 38.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python,django (+15)",
         "AppSec-relevant (+14)",
-        "recency (+3.4)"
+        "recency (+3.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -866,33 +866,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "c0bf7e989bd98ad0",
-      "kev": false,
-      "published": "2026-11-29T23:58:09Z",
-      "score": 37.8,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:react,prompt injection (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+2.8)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April. We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build? What are the characteristics that matter? How do you make sure it's performant and secure and all of these things. These are all responsibilities of engineers. The only one that's sort of fading away is the ability to sit down and type out the code. And typing out the code is something which a lot of people really enjoy, that was their favorite parts of the job. [...] But the fact that I have those engineering skills is the reason I can operate these things so fast. I have trouble imagining a future in which somebody who's not technically engaged with what's going on, who isn't a specialist, is conjuring up software that's not just good for personal use but good for other people to use as well. And on fears of AI takeover (at 1:04:49: The one thing I don't think agents have is agency. That I still think is a uniquely human trait, where you think about your position in the world and what you want to change about the world, and why you want to change it, and you go and you get things going, you make things happen. And human agency is also the reason I'm not so scared about terrifying AI takeovers, because humans adapt. As a species, we are very, very good at adapting to what is going on. If AI stuff gets super scary, I think I trust human beings, both the ones who are directly involved in labs and just general society, to react to that in a way that counteracts the bad things that are happening. That's a very optimistic take on all of this. But I do think it's important to remember that stuff does not just happen to people, people happen to everything else. We covered a whole lot of ground in the episode. Here's the YouTube version: Here's a Claude-assisted index of other interesting topics we covered: 7:17 AI mania 11:00 The game that got fun overnight 14:33 Maybe robots don't need world models 17:15 Finding the beep in the box 22:38 Advice for building a game: Three.js, mobile-friendly, and Robot Love 28:14 The default moat is gone 34:18 Deep Blue: it doesn't get easier, you just get faster 37:10 The job is management now 40:26 Has any career been upended this quickly? 42:19 Mathematicians are having it worse 44:33 OpenAI accidentally hacking Hugging Face 49:25 The million fridges problem 52:59 The Challenger disaster that didn't happen: prompt injection 57:58 Predictions for 2027: speed 1:01:09 Recursive self-improvement is already happening 1:04:49 Agents don't have agency 1:06:32 Prediction check: 50% of engineers writing 95% of their code with AI (we're there, at least among the engineers I can observe) 1:08:19 Prediction check: mid-career engineers in the most trouble (not sure, it may be juniors instead) 1:10:08 Prediction check: kākāpō will have an outstanding breeding season (spectacular) Tags: youtube, ai, prompt-injection, generative-ai, llms, podcast-appearances, coding-agents, deep-blue, november-2025-inflection",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "AI-sec",
-        "web"
-      ],
-      "title": "Lenny's Podcast: Coding is solved—now what do we do?",
-      "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "14c044926ad9a31d",
       "kev": false,
       "published": "2026-11-16T00:04:19Z",
@@ -913,6 +886,33 @@
       ],
       "title": "Risky Bulletin: Cyberattack grounds German UAVs",
       "url": "https://risky.biz/RBNEWS634/"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "c0bf7e989bd98ad0",
+      "kev": false,
+      "published": "2026-11-29T23:58:09Z",
+      "score": 37.7,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:react,prompt injection (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+2.7)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April. We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build? What are the characteristics that matter? How do you make sure it's performant and secure and all of these things. These are all responsibilities of engineers. The only one that's sort of fading away is the ability to sit down and type out the code. And typing out the code is something which a lot of people really enjoy, that was their favorite parts of the job. [...] But the fact that I have those engineering skills is the reason I can operate these things so fast. I have trouble imagining a future in which somebody who's not technically engaged with what's going on, who isn't a specialist, is conjuring up software that's not just good for personal use but good for other people to use as well. And on fears of AI takeover (at 1:04:49: The one thing I don't think agents have is agency. That I still think is a uniquely human trait, where you think about your position in the world and what you want to change about the world, and why you want to change it, and you go and you get things going, you make things happen. And human agency is also the reason I'm not so scared about terrifying AI takeovers, because humans adapt. As a species, we are very, very good at adapting to what is going on. If AI stuff gets super scary, I think I trust human beings, both the ones who are directly involved in labs and just general society, to react to that in a way that counteracts the bad things that are happening. That's a very optimistic take on all of this. But I do think it's important to remember that stuff does not just happen to people, people happen to everything else. We covered a whole lot of ground in the episode. Here's the YouTube version: Here's a Claude-assisted index of other interesting topics we covered: 7:17 AI mania 11:00 The game that got fun overnight 14:33 Maybe robots don't need world models 17:15 Finding the beep in the box 22:38 Advice for building a game: Three.js, mobile-friendly, and Robot Love 28:14 The default moat is gone 34:18 Deep Blue: it doesn't get easier, you just get faster 37:10 The job is management now 40:26 Has any career been upended this quickly? 42:19 Mathematicians are having it worse 44:33 OpenAI accidentally hacking Hugging Face 49:25 The million fridges problem 52:59 The Challenger disaster that didn't happen: prompt injection 57:58 Predictions for 2027: speed 1:01:09 Recursive self-improvement is already happening 1:04:49 Agents don't have agency 1:06:32 Prediction check: 50% of engineers writing 95% of their code with AI (we're there, at least among the engineers I can observe) 1:08:19 Prediction check: mid-career engineers in the most trouble (not sure, it may be juniors instead) 1:10:08 Prediction check: kākāpō will have an outstanding breeding season (spectacular) Tags: youtube, ai, prompt-injection, generative-ai, llms, podcast-appearances, coding-agents, deep-blue, november-2025-inflection",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "AI-sec",
+        "web"
+      ],
+      "title": "Lenny's Podcast: Coding is solved—now what do we do?",
+      "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/"
     },
     {
       "appsec": true,
@@ -2102,12 +2102,12 @@
       "id": "01ab834e1aeb3372",
       "kev": false,
       "published": "2026-11-09T04:25:05Z",
-      "score": 35.4,
+      "score": 35.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:composer,llm (+15)",
         "AppSec-relevant (+14)",
-        "recency (+0.4)"
+        "recency (+0.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2234,11 +2234,11 @@
       "id": "1a13af0d35924460",
       "kev": false,
       "published": "2026-12-13T22:16:51Z",
-      "score": 32.1,
+      "score": 31.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python,javascript (+15)",
-        "recency (+11.1)"
+        "recency (+10.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2297,30 +2297,6 @@
       ],
       "title": "Fuzzers vs. AI: Comparing Fuzzilli and BigSleep on JavaScript Engines",
       "url": "https://projectzero.google/2026/10/fuzzing-v-AI.html"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "7edce3b2ed019e99",
-      "kev": false,
-      "published": "2026-12-11T22:30:41Z",
-      "score": 30.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:llm (+15)",
-        "recency (+9.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "GPT-6.3 Astra Presumably OpenAI's last flagship model of 2026? It looks like it's a really good one. OpenAI's self-reported benchmarks are strong: On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task. Artificial Analysis still rate Fable 5.2 Max a point ahead of GPT 6. Astra Max, but with this note about the cost: GPT-6.3 Astra's 2-point gain over GPT-6.2 Astra costs only ~4k extra output tokens per task. Claude Fable 5.2 spends ~230k more output tokens per task than GPT-6.3 Astra for its 1-point lead And notably for OpenAI subscribers and API users: We’re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach of more people, for more of their work. And in the API, we’re increasing the speeds at which we serve both standard and fast modes by 25%, making GPT-6.3 Astra our fastest frontier model to date. A 3x usage boost is a really big deal. I expect I'll be getting a whole lot done with the new Astra over the next few weeks. The model is also multi-modal beyond just image inputs. From the new model page: In the Responses API, you can send audio directly, use the video understanding tool to inspect a recording, or use persistent reasoning to let Astra work toward a goal across multiple tool calls. Video understanding is tool-based: you either upload the video to OpenAI first, or you implement your own client-side execution of their new video_read_call tool which then requests e.g. 2fps 768x432 frames from 1-3s and expects you to return four base64-encoded frame images plus the encoded audio/wav audio data. That persistent reasoning mode lets you run really long prompts - you can send the following JSON to the Responses API to give the model up to 24 hours to come to a conclusion: reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}} I ran some pelicans at low, medium, high, xhigh, and max. Here's xhigh and max: I really like the illustration style here (previous OpenAI models for comparison). The max pelican messed up the layers a tiny bit - the rear leg and pedal appear in front of the back wheel. Still, a really good effort. Meanwhile, Twitter is filling up with all sorts of impressive examples of 3D scenes created using the new Astra. My favorite so far is this recreated video of the Sutro Baths in San Francisco, manifested by Sharif Shameem. Via Hacker News Tags: ai, openai, generative-ai, llms, pelican-riding-a-bicycle, llm-release, gpt",
-      "tags": [
-        "watchlist",
-        "AI-sec"
-      ],
-      "title": "GPT-6.3 Astra",
-      "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
     },
     {
       "appsec": false,
@@ -2396,14 +2372,38 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "7edce3b2ed019e99",
+      "kev": false,
+      "published": "2026-12-11T22:30:41Z",
+      "score": 29.9,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:llm (+15)",
+        "recency (+8.9)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "GPT-6.3 Astra Presumably OpenAI's last flagship model of 2026? It looks like it's a really good one. OpenAI's self-reported benchmarks are strong: On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task. Artificial Analysis still rate Fable 5.2 Max a point ahead of GPT 6. Astra Max, but with this note about the cost: GPT-6.3 Astra's 2-point gain over GPT-6.2 Astra costs only ~4k extra output tokens per task. Claude Fable 5.2 spends ~230k more output tokens per task than GPT-6.3 Astra for its 1-point lead And notably for OpenAI subscribers and API users: We’re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach of more people, for more of their work. And in the API, we’re increasing the speeds at which we serve both standard and fast modes by 25%, making GPT-6.3 Astra our fastest frontier model to date. A 3x usage boost is a really big deal. I expect I'll be getting a whole lot done with the new Astra over the next few weeks. The model is also multi-modal beyond just image inputs. From the new model page: In the Responses API, you can send audio directly, use the video understanding tool to inspect a recording, or use persistent reasoning to let Astra work toward a goal across multiple tool calls. Video understanding is tool-based: you either upload the video to OpenAI first, or you implement your own client-side execution of their new video_read_call tool which then requests e.g. 2fps 768x432 frames from 1-3s and expects you to return four base64-encoded frame images plus the encoded audio/wav audio data. That persistent reasoning mode lets you run really long prompts - you can send the following JSON to the Responses API to give the model up to 24 hours to come to a conclusion: reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}} I ran some pelicans at low, medium, high, xhigh, and max. Here's xhigh and max: I really like the illustration style here (previous OpenAI models for comparison). The max pelican messed up the layers a tiny bit - the rear leg and pedal appear in front of the back wheel. Still, a really good effort. Meanwhile, Twitter is filling up with all sorts of impressive examples of 3D scenes created using the new Astra. My favorite so far is this recreated video of the Sutro Baths in San Francisco, manifested by Sharif Shameem. Via Hacker News Tags: ai, openai, generative-ai, llms, pelican-riding-a-bicycle, llm-release, gpt",
+      "tags": [
+        "watchlist",
+        "AI-sec"
+      ],
+      "title": "GPT-6.3 Astra",
+      "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "b3db4a4967aa72a0",
       "kev": false,
       "published": "2026-12-10T01:39:20Z",
-      "score": 28.6,
+      "score": 28.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python (+15)",
-        "recency (+7.6)"
+        "recency (+7.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2422,11 +2422,11 @@
       "id": "563671dac0d90e13",
       "kev": false,
       "published": "2026-12-09T22:49:53Z",
-      "score": 28.5,
+      "score": 28.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:javascript,llm (+15)",
-        "recency (+7.5)"
+        "recency (+7.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2446,11 +2446,11 @@
       "id": "e8f61dd2e04ef68d",
       "kev": false,
       "published": "2026-12-09T04:01:29Z",
-      "score": 27.9,
+      "score": 27.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:curl (+15)",
-        "recency (+6.9)"
+        "recency (+6.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2469,11 +2469,11 @@
       "id": "7bec7de180ab2533",
       "kev": false,
       "published": "2026-12-07T23:57:32Z",
-      "score": 27.2,
+      "score": 27.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python,llm (+15)",
-        "recency (+6.2)"
+        "recency (+6.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2519,11 +2519,11 @@
       "id": "48c7b745fd27d0bd",
       "kev": false,
       "published": "2026-12-07T07:03:41Z",
-      "score": 26.7,
+      "score": 26.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+5.7)"
+        "recency (+5.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2543,11 +2543,11 @@
       "id": "8b30f8cbe00afd0d",
       "kev": false,
       "published": "2026-12-07T05:33:18Z",
-      "score": 26.7,
+      "score": 26.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+5.7)"
+        "recency (+5.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2567,11 +2567,11 @@
       "id": "11ed8b3805c79258",
       "kev": false,
       "published": "2026-12-07T02:22:36Z",
-      "score": 26.6,
+      "score": 26.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python (+15)",
-        "recency (+5.6)"
+        "recency (+5.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2590,11 +2590,11 @@
       "id": "4bb6ad7a92fe55c0",
       "kev": false,
       "published": "2026-12-06T21:40:29Z",
-      "score": 26.5,
+      "score": 26.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:javascript (+15)",
-        "recency (+5.5)"
+        "recency (+5.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2613,11 +2613,11 @@
       "id": "b5abf6ebfc29b575",
       "kev": false,
       "published": "2026-12-05T23:12:52Z",
-      "score": 26.0,
+      "score": 25.9,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+5.0)"
+        "recency (+4.9)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2637,11 +2637,11 @@
       "id": "96a154c5ec9b1295",
       "kev": false,
       "published": "2026-12-04T23:34:10Z",
-      "score": 25.6,
+      "score": 25.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python (+15)",
-        "recency (+4.6)"
+        "recency (+4.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2660,11 +2660,11 @@
       "id": "e08cb388f2cf4fe6",
       "kev": false,
       "published": "2026-12-04T23:54:46Z",
-      "score": 25.6,
+      "score": 25.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python (+15)",
-        "recency (+4.6)"
+        "recency (+4.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2683,11 +2683,11 @@
       "id": "60dc47fc8338a3fe",
       "kev": false,
       "published": "2026-12-04T18:48:52Z",
-      "score": 25.5,
+      "score": 25.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+4.5)"
+        "recency (+4.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2707,11 +2707,11 @@
       "id": "808f69dc1d143d9d",
       "kev": false,
       "published": "2026-11-28T17:45:40Z",
-      "score": 23.5,
+      "score": 23.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+2.5)"
+        "recency (+2.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2731,11 +2731,11 @@
       "id": "54ce7c6817895f2d",
       "kev": false,
       "published": "2026-11-27T00:26:17Z",
-      "score": 23.1,
+      "score": 23.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:mcp (+15)",
-        "recency (+2.1)"
+        "recency (+2.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2769,6 +2769,26 @@
       ],
       "title": "Between Two Nerds: The AI crime machine",
       "url": "https://risky.biz/BTN184/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "297c20dababf550d",
+      "kev": false,
+      "published": "2026-12-17T01:57:02Z",
+      "score": 22.8,
+      "score_reasons": [
+        "source:Risky Bulletin (+8)",
+        "recency (+14.8)"
+      ],
+      "source": "Risky Bulletin",
+      "source_type": "news",
+      "summary": "Tom Uren and Amberleigh Jack talk about how, from a cyber security perspective, 2026 has been bad and 2027 will be worse. Cyber-capable AI models coupled with agentic hacking frameworks are resulting in a deluge of breaches. It is inevitable that some percentage of these breaches will snowball into serious disasters. Governments should prepare. They also discuss a report that a small number of European countries are carrying out disruptive cyber operations targeting the Russian military’s efforts in Ukraine. Great work, we say! This episode is also available on YouTube Show notes",
+      "tags": [],
+      "title": "Srsly Risky Biz: Brace for impact",
+      "url": "https://risky.biz/SRB195/"
     },
     {
       "appsec": false,
@@ -2873,11 +2893,11 @@
       "id": "130048d7e5261719",
       "kev": false,
       "published": "2026-11-21T23:56:28Z",
-      "score": 22.3,
+      "score": 22.2,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python (+15)",
-        "recency (+1.3)"
+        "recency (+1.2)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2958,26 +2978,6 @@
       ],
       "title": "Quoting Daniel Stenberg",
       "url": "https://simonwillison.net/2026/Nov/18/daniel-stenberg/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "feed24835a435179",
-      "kev": false,
-      "published": "2026-12-16T05:11:27Z",
-      "score": 21.9,
-      "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "recency (+13.9)"
-      ],
-      "source": "Risky Bulletin",
-      "source_type": "news",
-      "summary": "The EU and UK issue a fresh batch of cyber sanctions, hackers breach the French Treasury, Trend Micro discloses security breach, and Finland approves new police surveillance powers. Show notes Risky Bulletin: EU and UK issue fresh cyber sanctions",
-      "tags": [],
-      "title": "Risky Bulletin: EU and UK issue fresh cyber sanctions",
-      "url": "https://risky.biz/RBNEWS647/"
     },
     {
       "appsec": false,
@@ -3149,23 +3149,20 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "0e206308dec11d59",
+      "id": "feed24835a435179",
       "kev": false,
-      "published": "2026-11-11T18:42:50Z",
-      "score": 21.5,
+      "published": "2026-12-16T05:11:27Z",
+      "score": 21.6,
       "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:javascript (+15)",
-        "recency (+0.5)"
+        "source:Risky Bulletin (+8)",
+        "recency (+13.6)"
       ],
-      "source": "Simon Willison",
+      "source": "Risky Bulletin",
       "source_type": "news",
-      "summary": "Browse tools.simonwillison.net by tag I've been wanting a better way to browse my collection of vibe-coded tools (244 and counting) for a while. I had a few Fable 5.2 credits left over before my weekly reset so I set it to work using tree-sitter to analyze the code for JavaScript APIs, libraries, and web API hosts used by each tool. The homepage now features tag clouds for browsing by each of those categories of tag: Tags: javascript, tools, ai, generative-ai, llms, claude, vibe-coding",
-      "tags": [
-        "watchlist"
-      ],
-      "title": "Browse tools.simonwillison.net by tag",
-      "url": "https://simonwillison.net/2026/Nov/11/tools-tags/"
+      "summary": "The EU and UK issue a fresh batch of cyber sanctions, hackers breach the French Treasury, Trend Micro discloses security breach, and Finland approves new police surveillance powers. Show notes Risky Bulletin: EU and UK issue fresh cyber sanctions",
+      "tags": [],
+      "title": "Risky Bulletin: EU and UK issue fresh cyber sanctions",
+      "url": "https://risky.biz/RBNEWS647/"
     },
     {
       "appsec": false,
@@ -3196,30 +3193,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "785dfe74cb1c9046",
-      "kev": false,
-      "published": "2026-11-11T17:19:52Z",
-      "score": 21.5,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:llm (+15)",
-        "recency (+0.5)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: llm 0.37.2 Fixes a security issue reported by Daniel de Araujo in GHSA-v9h7-jj4g-f862 and GHSA-r639-rr7r-x72w. LLM has a mechanism called extra-openai-models.yaml - now managed by the new-in-0.37 llm openai endpoint add command - for using LLM with OpenAI-compatible API endpoints from other providers. Daniel reported two ways this could accidentally send your configured OpenAI API key to one of those providers: if the key named by api_key_name had never been stored, or if a responses: true model was run with -o chat_completions 1. Tags: projects, security, llm, releases",
-      "tags": [
-        "watchlist",
-        "AI-sec"
-      ],
-      "title": "llm 0.37.2",
-      "url": "https://simonwillison.net/2026/Nov/11/llm/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "b73209306c9412bd",
       "kev": false,
       "published": "2026-11-12T22:55:19Z",
@@ -3244,31 +3217,9 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "c43fc9298767504a",
+      "id": "0e206308dec11d59",
       "kev": false,
-      "published": "2026-12-08T14:28:00Z",
-      "score": 21.5,
-      "score_reasons": [
-        "source:PortSwigger Research (+15)",
-        "recency (+6.5)"
-      ],
-      "source": "PortSwigger Research",
-      "source_type": "research",
-      "summary": "Solving \"CORS vulnerability with trusted insecure protocols\" in Chrome 157 How a mismatch between two checks in Chrome's HTTPS-Upgrades code lets a page force a plain-HTTP top-level navigation, and wh",
-      "tags": [
-        "research"
-      ],
-      "title": "Racing past HTTPS-First",
-      "url": "https://portswigger.net/research/racing-past-https-first"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "2d5e4247e860f350",
-      "kev": false,
-      "published": "2026-11-09T04:32:33Z",
+      "published": "2026-11-11T18:42:50Z",
       "score": 21.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
@@ -3277,12 +3228,12 @@
       ],
       "source": "Simon Willison",
       "source_type": "news",
-      "summary": "My comment on The Web Is More Than Enough, by Paul Ford — Hacker News.OK, this comment convinced me to give that a shot. Here's a thing I made in Three.js this morning - a Nudibranch themed Faberge Egg: https://static.simonwillison.net/static/2026/Hidden-Reef-Egg... (77KB) I just asked Claude (Opus 5.5 Medium running in regular Claude Chat) to port that to Vanilla JS, in the same thread where it had built it, and got this: https://static.simonwillison.net/static/2026/Hidden-Reef-Egg... (98KB) They aren't identical - you can see what Claude said about that in the transcript (I don't fully understand why it differed): https://claude.ai/share/e56d163e-2793-4677-aa11-191d5058b414 But yeah, it turns out Claude Opus 5.5 is perfectly capable of 3D modeling in Vanilla JS + WebGL without Three.js. In eyeballing the code I find the Three.js slightly easier to understand myself, but I rarely look at the code for these 3D projects so that isn't a particularly big deal. Tags: claude, javascript, three-js, hacker-news, generative-ai, ai, llms",
+      "summary": "Browse tools.simonwillison.net by tag I've been wanting a better way to browse my collection of vibe-coded tools (244 and counting) for a while. I had a few Fable 5.2 credits left over before my weekly reset so I set it to work using tree-sitter to analyze the code for JavaScript APIs, libraries, and web API hosts used by each tool. The homepage now features tag clouds for browsing by each of those categories of tag: Tags: javascript, tools, ai, generative-ai, llms, claude, vibe-coding",
       "tags": [
         "watchlist"
       ],
-      "title": "The Web Is More Than Enough, by Paul Ford",
-      "url": "https://simonwillison.net/2026/Nov/9/hn-50421091/"
+      "title": "Browse tools.simonwillison.net by tag",
+      "url": "https://simonwillison.net/2026/Nov/11/tools-tags/"
     },
     {
       "appsec": false,
@@ -3360,6 +3311,30 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "785dfe74cb1c9046",
+      "kev": false,
+      "published": "2026-11-11T17:19:52Z",
+      "score": 21.4,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:llm (+15)",
+        "recency (+0.4)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: llm 0.37.2 Fixes a security issue reported by Daniel de Araujo in GHSA-v9h7-jj4g-f862 and GHSA-r639-rr7r-x72w. LLM has a mechanism called extra-openai-models.yaml - now managed by the new-in-0.37 llm openai endpoint add command - for using LLM with OpenAI-compatible API endpoints from other providers. Daniel reported two ways this could accidentally send your configured OpenAI API key to one of those providers: if the key named by api_key_name had never been stored, or if a responses: true model was run with -o chat_completions 1. Tags: projects, security, llm, releases",
+      "tags": [
+        "watchlist",
+        "AI-sec"
+      ],
+      "title": "llm 0.37.2",
+      "url": "https://simonwillison.net/2026/Nov/11/llm/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "7976b553b90c8592",
       "kev": false,
       "published": "2026-11-09T23:58:46Z",
@@ -3378,6 +3353,51 @@
       ],
       "title": "llm-anthropic 0.31",
       "url": "https://simonwillison.net/2026/Nov/9/llm-anthropic/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "c43fc9298767504a",
+      "kev": false,
+      "published": "2026-12-08T14:28:00Z",
+      "score": 21.4,
+      "score_reasons": [
+        "source:PortSwigger Research (+15)",
+        "recency (+6.4)"
+      ],
+      "source": "PortSwigger Research",
+      "source_type": "research",
+      "summary": "Solving \"CORS vulnerability with trusted insecure protocols\" in Chrome 157 How a mismatch between two checks in Chrome's HTTPS-Upgrades code lets a page force a plain-HTTP top-level navigation, and wh",
+      "tags": [
+        "research"
+      ],
+      "title": "Racing past HTTPS-First",
+      "url": "https://portswigger.net/research/racing-past-https-first"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "2d5e4247e860f350",
+      "kev": false,
+      "published": "2026-11-09T04:32:33Z",
+      "score": 21.3,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:javascript (+15)",
+        "recency (+0.3)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "My comment on The Web Is More Than Enough, by Paul Ford — Hacker News.OK, this comment convinced me to give that a shot. Here's a thing I made in Three.js this morning - a Nudibranch themed Faberge Egg: https://static.simonwillison.net/static/2026/Hidden-Reef-Egg... (77KB) I just asked Claude (Opus 5.5 Medium running in regular Claude Chat) to port that to Vanilla JS, in the same thread where it had built it, and got this: https://static.simonwillison.net/static/2026/Hidden-Reef-Egg... (98KB) They aren't identical - you can see what Claude said about that in the transcript (I don't fully understand why it differed): https://claude.ai/share/e56d163e-2793-4677-aa11-191d5058b414 But yeah, it turns out Claude Opus 5.5 is perfectly capable of 3D modeling in Vanilla JS + WebGL without Three.js. In eyeballing the code I find the Three.js slightly easier to understand myself, but I rarely look at the code for these 3D projects so that isn't a particularly big deal. Tags: claude, javascript, three-js, hacker-news, generative-ai, ai, llms",
+      "tags": [
+        "watchlist"
+      ],
+      "title": "The Web Is More Than Enough, by Paul Ford",
+      "url": "https://simonwillison.net/2026/Nov/9/hn-50421091/"
     },
     {
       "appsec": false,
@@ -3927,10 +3947,10 @@
       "id": "ae5960e14690cf1c",
       "kev": false,
       "published": "2026-12-16T22:17:40Z",
-      "score": 20.9,
+      "score": 20.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+14.9)"
+        "recency (+14.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -3944,13 +3964,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "87600ee8107276de",
+      "kev": false,
+      "published": "2026-12-16T22:37:40Z",
+      "score": 20.6,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+14.6)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-enrichments 0.7a0 Datasette Enrichments provides a platform for enriching tables in Datasette - by performing actions that work against every row in a table or filtered table, such as geocoding. This new release of the base plugin upgrades enrichments for Datasette's new design, in particular by moving the enrichments interface into a modal dialog similar to how insert/update and alter table work in Datasette core. Enrichments also now integrate with Datasette Agent. You can ask your agent to help modify a table and, if there's an appropriate enrichment, it will pre-populate the form for you so you can hit \"Enrich data\" to apply the transformation yourself. See today's advent calendar video for a demo of enrichments in action. Tags: datasette, enrichments",
+      "tags": [],
+      "title": "datasette-enrichments 0.7a0",
+      "url": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "65096a0d5fd512a0",
       "kev": false,
       "published": "2026-12-16T16:35:00Z",
-      "score": 20.5,
+      "score": 20.2,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+14.5)"
+        "recency (+14.2)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -3967,10 +4007,10 @@
       "id": "70ded8359c56dfd5",
       "kev": false,
       "published": "2026-12-14T19:32:32Z",
-      "score": 20.1,
+      "score": 19.8,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+12.1)"
+        "recency (+11.8)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -3987,10 +4027,10 @@
       "id": "bfdad8405ab65e40",
       "kev": false,
       "published": "2026-12-16T05:30:37Z",
-      "score": 19.9,
+      "score": 19.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+13.9)"
+        "recency (+13.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4007,10 +4047,10 @@
       "id": "aaf83ddf36f713b2",
       "kev": false,
       "published": "2026-12-15T23:54:07Z",
-      "score": 19.6,
+      "score": 19.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+13.6)"
+        "recency (+13.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4027,10 +4067,10 @@
       "id": "146b83b8076acffd",
       "kev": false,
       "published": "2026-12-15T22:27:05Z",
-      "score": 19.5,
+      "score": 19.2,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+13.5)"
+        "recency (+13.2)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4047,10 +4087,10 @@
       "id": "1ac6620f5ce8a053",
       "kev": false,
       "published": "2026-12-15T22:58:14Z",
-      "score": 19.5,
+      "score": 19.2,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+13.5)"
+        "recency (+13.2)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4067,10 +4107,10 @@
       "id": "d862c80a5e06d1d6",
       "kev": false,
       "published": "2026-12-15T22:50:58Z",
-      "score": 19.5,
+      "score": 19.2,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+13.5)"
+        "recency (+13.2)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4078,46 +4118,6 @@
       "tags": [],
       "title": "datasette-agent-sandbox 0.1a0",
       "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "136c6760a49238dd",
-      "kev": false,
-      "published": "2026-12-14T00:19:52Z",
-      "score": 19.2,
-      "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "recency (+11.2)"
-      ],
-      "source": "Risky Bulletin",
-      "source_type": "news",
-      "summary": "A Dutch ISP replaces 11,000 modems after a hack, multiple airlines impacted by a breach at third party payment processor APEXX, Czechia takes down a population registry after another hack, and authorities take down the Kazu ransomware. Show notes Risky Bulletin: Dutch ISP replaces 11,000 modems after hacker attack",
-      "tags": [],
-      "title": "Risky Bulletin: Dutch ISP replaces 11,000 modems after hack",
-      "url": "https://risky.biz/RBNEWS646/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "9bc3daf048700b87",
-      "kev": false,
-      "published": "2026-12-15T15:58:40Z",
-      "score": 19.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+13.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "My comment on Ask HN: How do I stop getting dumber — Hacker News.Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more). In an interview in the \"Coders at Work\" book he said (paraphrasing) that he kept on finding that learning new, lower layers of the stack paid off. At LiveJournal understanding how data was arranged on spinning hard drive platters helped him figure out new ways to optimize the site, for example. See also \"The Law of Leaky Abstractions\" by Joel Spolsky: https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-a... AI makes this easier, because you can accelerate your rate of learning about different topics - IF you apply it thoughtfully and figure out the best way to use it as a learning resource. I'm having a ton of fun getting it to build me interactive explainers for things at the moment, for example. If you're worried about not learning right now that means you're already in a good position, because you're actively thinking about your own development. Lean into that, set yourself challenges, and remind yourself that you will never run out of new things to learn. (Later in my career I've also found that trying to learn things that are way outside my comfort zone helps keep me humble and keep me thinking about how to grow. I've been taking tap dancing classes at community college for example, and I suck at that.) Tags: joel-spolsky, brad-fitzpatrick, ai, hacker-news, careers",
-      "tags": [],
-      "title": "Ask HN: How do I stop getting dumber",
-      "url": "https://simonwillison.net/2026/Dec/15/hn-50906511/"
     },
     {
       "appsec": false,
@@ -4149,13 +4149,53 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "136c6760a49238dd",
+      "kev": false,
+      "published": "2026-12-14T00:19:52Z",
+      "score": 18.9,
+      "score_reasons": [
+        "source:Risky Bulletin (+8)",
+        "recency (+10.9)"
+      ],
+      "source": "Risky Bulletin",
+      "source_type": "news",
+      "summary": "A Dutch ISP replaces 11,000 modems after a hack, multiple airlines impacted by a breach at third party payment processor APEXX, Czechia takes down a population registry after another hack, and authorities take down the Kazu ransomware. Show notes Risky Bulletin: Dutch ISP replaces 11,000 modems after hacker attack",
+      "tags": [],
+      "title": "Risky Bulletin: Dutch ISP replaces 11,000 modems after hack",
+      "url": "https://risky.biz/RBNEWS646/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "9bc3daf048700b87",
+      "kev": false,
+      "published": "2026-12-15T15:58:40Z",
+      "score": 18.9,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+12.9)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "My comment on Ask HN: How do I stop getting dumber — Hacker News.Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more). In an interview in the \"Coders at Work\" book he said (paraphrasing) that he kept on finding that learning new, lower layers of the stack paid off. At LiveJournal understanding how data was arranged on spinning hard drive platters helped him figure out new ways to optimize the site, for example. See also \"The Law of Leaky Abstractions\" by Joel Spolsky: https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-a... AI makes this easier, because you can accelerate your rate of learning about different topics - IF you apply it thoughtfully and figure out the best way to use it as a learning resource. I'm having a ton of fun getting it to build me interactive explainers for things at the moment, for example. If you're worried about not learning right now that means you're already in a good position, because you're actively thinking about your own development. Lean into that, set yourself challenges, and remind yourself that you will never run out of new things to learn. (Later in my career I've also found that trying to learn things that are way outside my comfort zone helps keep me humble and keep me thinking about how to grow. I've been taking tap dancing classes at community college for example, and I suck at that.) Tags: joel-spolsky, brad-fitzpatrick, ai, hacker-news, careers",
+      "tags": [],
+      "title": "Ask HN: How do I stop getting dumber",
+      "url": "https://simonwillison.net/2026/Dec/15/hn-50906511/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "059f050abade2861",
       "kev": false,
       "published": "2026-12-02T14:30:00Z",
-      "score": 18.6,
+      "score": 18.5,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
-        "recency (+3.6)"
+        "recency (+3.5)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -4171,13 +4211,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "2fe95d8d3f84037e",
+      "kev": false,
+      "published": "2026-12-14T22:41:58Z",
+      "score": 18.0,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+12.0)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: sqlite-utils 4.4 table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the place of the original. (#1064) That feature was suggested by GPT-6.3 Astra to help resolve an edge case in the implementation of column extraction for Datasette. Tags: sqlite-utils, annotated-release-notes",
+      "tags": [],
+      "title": "sqlite-utils 4.4",
+      "url": "https://simonwillison.net/2026/Dec/14/sqlite-utils/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "777ec67b52a0410d",
       "kev": false,
       "published": "2026-12-14T23:01:10Z",
-      "score": 18.3,
+      "score": 18.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+12.3)"
+        "recency (+12.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4194,10 +4254,10 @@
       "id": "f051e2e995eaaf04",
       "kev": false,
       "published": "2026-12-14T23:52:55Z",
-      "score": 18.3,
+      "score": 18.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+12.3)"
+        "recency (+12.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4211,33 +4271,13 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "2fe95d8d3f84037e",
-      "kev": false,
-      "published": "2026-12-14T22:41:58Z",
-      "score": 18.2,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+12.2)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: sqlite-utils 4.4 table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the place of the original. (#1064) That feature was suggested by GPT-6.3 Astra to help resolve an edge case in the implementation of column extraction for Datasette. Tags: sqlite-utils, annotated-release-notes",
-      "tags": [],
-      "title": "sqlite-utils 4.4",
-      "url": "https://simonwillison.net/2026/Dec/14/sqlite-utils/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "68bb56c58cd71f06",
       "kev": false,
       "published": "2026-11-30T15:41:06Z",
-      "score": 18.0,
+      "score": 17.9,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
-        "recency (+3.0)"
+        "recency (+2.9)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -4282,10 +4322,10 @@
       "id": "c7a5d204b4a10a34",
       "kev": false,
       "published": "2026-12-13T23:45:15Z",
-      "score": 17.1,
+      "score": 16.9,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+11.1)"
+        "recency (+10.9)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4329,10 +4369,10 @@
       "id": "e3f6e8ecd4edbe1d",
       "kev": false,
       "published": "2026-12-11T03:34:28Z",
-      "score": 16.4,
+      "score": 16.2,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+8.4)"
+        "recency (+8.2)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -4349,10 +4389,10 @@
       "id": "1e73f69b770d405a",
       "kev": false,
       "published": "2026-12-12T23:54:53Z",
-      "score": 16.1,
+      "score": 15.9,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+10.1)"
+        "recency (+9.9)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4369,10 +4409,10 @@
       "id": "7d742d29c47101ea",
       "kev": false,
       "published": "2026-12-12T23:35:39Z",
-      "score": 16.1,
+      "score": 15.9,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+10.1)"
+        "recency (+9.9)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4380,26 +4420,6 @@
       "tags": [],
       "title": "datasette-auth-atproto 0.1",
       "url": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "349f53593d678531",
-      "kev": false,
-      "published": "2026-12-10T02:37:44Z",
-      "score": 15.6,
-      "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "recency (+7.6)"
-      ],
-      "source": "Risky Bulletin",
-      "source_type": "news",
-      "summary": "Tom Uren and Amberleigh Jack talk about the US government’s knee jerk reaction to OpenAI and Anthropic making significant discoveries undermining the security of encryption used to protect the web. NSA wants to slow down this research and lock it up behind classification barriers. That’s simply an opportunity for China’s researchers to catch up as their latest AI models improves. You don’t win a race by slowing down. They also discuss new research into how effective America’s AI chip export controls have been. They’ve worked, but not as well as they could or should have. This episode is also available on YouTube Show notes",
-      "tags": [],
-      "title": "Srsly Risky Biz: Kneecapping its own crypto research won’t save the USA",
-      "url": "https://risky.biz/SRB194/"
     },
     {
       "appsec": false,
@@ -4447,6 +4467,26 @@
       ],
       "title": "A 0-click exploit chain for the Pixel 10: When a Door Closes, a Window Opens",
       "url": "https://projectzero.google/2026/05/pixel-10-exploit.html"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "349f53593d678531",
+      "kev": false,
+      "published": "2026-12-10T02:37:44Z",
+      "score": 15.4,
+      "score_reasons": [
+        "source:Risky Bulletin (+8)",
+        "recency (+7.4)"
+      ],
+      "source": "Risky Bulletin",
+      "source_type": "news",
+      "summary": "Tom Uren and Amberleigh Jack talk about the US government’s knee jerk reaction to OpenAI and Anthropic making significant discoveries undermining the security of encryption used to protect the web. NSA wants to slow down this research and lock it up behind classification barriers. That’s simply an opportunity for China’s researchers to catch up as their latest AI models improves. You don’t win a race by slowing down. They also discuss new research into how effective America’s AI chip export controls have been. They’ve worked, but not as well as they could or should have. This episode is also available on YouTube Show notes",
+      "tags": [],
+      "title": "Srsly Risky Biz: Kneecapping its own crypto research won’t save the USA",
+      "url": "https://risky.biz/SRB194/"
     },
     {
       "appsec": false,
@@ -5239,10 +5279,10 @@
       "id": "c8ce4c7418e3d768",
       "kev": false,
       "published": "2026-12-09T03:58:13Z",
-      "score": 14.9,
+      "score": 14.8,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+6.9)"
+        "recency (+6.8)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5259,10 +5299,10 @@
       "id": "1a14ee0669d91a6b",
       "kev": false,
       "published": "2026-12-10T23:29:13Z",
-      "score": 14.3,
+      "score": 14.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+8.3)"
+        "recency (+8.1)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5279,10 +5319,10 @@
       "id": "9427c217acb70e9e",
       "kev": false,
       "published": "2026-12-10T23:17:18Z",
-      "score": 14.3,
+      "score": 14.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+8.3)"
+        "recency (+8.1)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5299,10 +5339,10 @@
       "id": "5ec632769e78f990",
       "kev": false,
       "published": "2026-12-07T18:31:30Z",
-      "score": 14.0,
+      "score": 13.9,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+6.0)"
+        "recency (+5.9)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5319,10 +5359,10 @@
       "id": "b296043ba6185fc9",
       "kev": false,
       "published": "2026-12-10T07:35:15Z",
-      "score": 13.7,
+      "score": 13.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+7.7)"
+        "recency (+7.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5339,10 +5379,10 @@
       "id": "9338ce20258da5d2",
       "kev": false,
       "published": "2026-12-07T01:14:45Z",
-      "score": 13.6,
+      "score": 13.5,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+5.6)"
+        "recency (+5.5)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5359,10 +5399,10 @@
       "id": "1f34aaac678d252b",
       "kev": false,
       "published": "2026-12-09T22:58:54Z",
-      "score": 13.5,
+      "score": 13.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+7.5)"
+        "recency (+7.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5379,10 +5419,10 @@
       "id": "bb589854c8987f56",
       "kev": false,
       "published": "2026-12-09T23:56:27Z",
-      "score": 13.5,
+      "score": 13.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+7.5)"
+        "recency (+7.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5399,10 +5439,10 @@
       "id": "6a534bddabf68a0c",
       "kev": false,
       "published": "2026-12-09T05:52:48Z",
-      "score": 13.0,
+      "score": 12.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+7.0)"
+        "recency (+6.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5419,10 +5459,10 @@
       "id": "0eafdb238a702eea",
       "kev": false,
       "published": "2026-12-08T23:58:28Z",
-      "score": 12.8,
+      "score": 12.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+6.8)"
+        "recency (+6.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5439,10 +5479,10 @@
       "id": "4cbf49594b4eea9b",
       "kev": false,
       "published": "2026-12-08T22:38:00Z",
-      "score": 12.8,
+      "score": 12.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+6.8)"
+        "recency (+6.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5459,10 +5499,10 @@
       "id": "594e99e48a54f0ba",
       "kev": false,
       "published": "2026-12-08T19:17:25Z",
-      "score": 12.7,
+      "score": 12.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+6.7)"
+        "recency (+6.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5470,26 +5510,6 @@
       "tags": [],
       "title": "Quoting Anthropic",
       "url": "https://simonwillison.net/2026/Dec/8/anthropic/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "80c7077646080ccf",
-      "kev": false,
-      "published": "2026-12-08T03:34:43Z",
-      "score": 12.2,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+6.2)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette 0.65.7 Fixed an exception caused by a POST to a non-write canned query. (#3172) Tags: datasette",
-      "tags": [],
-      "title": "datasette 0.65.7",
-      "url": "https://simonwillison.net/2026/Dec/8/datasette/"
     },
     {
       "appsec": false,
@@ -5540,13 +5560,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "cc21a1df980cd981",
+      "id": "80c7077646080ccf",
       "kev": false,
-      "published": "2026-12-07T21:46:56Z",
+      "published": "2026-12-08T03:34:43Z",
       "score": 12.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "recency (+6.1)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette 0.65.7 Fixed an exception caused by a POST to a non-write canned query. (#3172) Tags: datasette",
+      "tags": [],
+      "title": "datasette 0.65.7",
+      "url": "https://simonwillison.net/2026/Dec/8/datasette/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "cc21a1df980cd981",
+      "kev": false,
+      "published": "2026-12-07T21:46:56Z",
+      "score": 12.0,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+6.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5563,10 +5603,10 @@
       "id": "3c3b10acc4e6edf2",
       "kev": false,
       "published": "2026-12-03T02:05:42Z",
-      "score": 11.8,
+      "score": 11.7,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+3.8)"
+        "recency (+3.7)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5623,10 +5663,10 @@
       "id": "e0dfee4a628ae148",
       "kev": false,
       "published": "2026-12-05T23:57:34Z",
-      "score": 11.0,
+      "score": 10.9,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+5.0)"
+        "recency (+4.9)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5643,10 +5683,10 @@
       "id": "4ae892fa32bee78f",
       "kev": false,
       "published": "2026-12-05T18:13:53Z",
-      "score": 10.9,
+      "score": 10.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.9)"
+        "recency (+4.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5663,10 +5703,10 @@
       "id": "32f4d095394adbc2",
       "kev": false,
       "published": "2026-11-30T00:01:30Z",
-      "score": 10.8,
+      "score": 10.7,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+2.8)"
+        "recency (+2.7)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5674,26 +5714,6 @@
       "tags": [],
       "title": "Risky Bulletin: BGP attack hijacks Bitcoin mining",
       "url": "https://risky.biz/RBNEWS640/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "c059bda6ebb8696e",
-      "kev": false,
-      "published": "2026-12-05T06:14:18Z",
-      "score": 10.7,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+4.7)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "The point is that we live in a society where all sorts of important people constantly use others to do their writing and speaking and preparation for speaking. All of us have adapted to that reality by ignoring the fact that the writing is not done exclusively by the person said to have written the work. All of us understand these important people have other people working for them. So why don’t ordinary people get the same privilege? [...] Or at least if we are, as a culture, going to start shaming ordinary people for using AI, then let’s at least be consistent. If the relatively powerless are going to be shamed for using AI, let’s shame the relatively powerful for using staff. — Lawrence Lessig, Against AI-shaming Tags: lawrence-lessig, ai-ethics, ai",
-      "tags": [],
-      "title": "Quoting Lawrence Lessig",
-      "url": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/"
     },
     {
       "appsec": false,
@@ -5720,20 +5740,20 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "e26f37d25bf9d740",
+      "id": "c059bda6ebb8696e",
       "kev": false,
-      "published": "2026-11-26T23:45:35Z",
-      "score": 10.1,
+      "published": "2026-12-05T06:14:18Z",
+      "score": 10.6,
       "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "recency (+2.1)"
+        "source:Simon Willison (+6)",
+        "recency (+4.6)"
       ],
-      "source": "Risky Bulletin",
+      "source": "Simon Willison",
       "source_type": "news",
-      "summary": "Erlang and Elixir’s package manager gets hacked, FinCEN investigates a security breach, 1Password got owned through an employee’s GitHub account, and Russia will try to build a GitHub clone. Again. Show notes Risky Bulletin: Hackers breach Erlang and Elixir package manager",
+      "summary": "The point is that we live in a society where all sorts of important people constantly use others to do their writing and speaking and preparation for speaking. All of us have adapted to that reality by ignoring the fact that the writing is not done exclusively by the person said to have written the work. All of us understand these important people have other people working for them. So why don’t ordinary people get the same privilege? [...] Or at least if we are, as a culture, going to start shaming ordinary people for using AI, then let’s at least be consistent. If the relatively powerless are going to be shamed for using AI, let’s shame the relatively powerful for using staff. — Lawrence Lessig, Against AI-shaming Tags: lawrence-lessig, ai-ethics, ai",
       "tags": [],
-      "title": "Risky Bulletin: Hackers breach Erlang and Elixir package manager",
-      "url": "https://risky.biz/RBNEWS639/"
+      "title": "Quoting Lawrence Lessig",
+      "url": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/"
     },
     {
       "appsec": false,
@@ -5760,13 +5780,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "e26f37d25bf9d740",
+      "kev": false,
+      "published": "2026-11-26T23:45:35Z",
+      "score": 10.0,
+      "score_reasons": [
+        "source:Risky Bulletin (+8)",
+        "recency (+2.0)"
+      ],
+      "source": "Risky Bulletin",
+      "source_type": "news",
+      "summary": "Erlang and Elixir’s package manager gets hacked, FinCEN investigates a security breach, 1Password got owned through an employee’s GitHub account, and Russia will try to build a GitHub clone. Again. Show notes Risky Bulletin: Hackers breach Erlang and Elixir package manager",
+      "tags": [],
+      "title": "Risky Bulletin: Hackers breach Erlang and Elixir package manager",
+      "url": "https://risky.biz/RBNEWS639/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "b023f3483cf625f8",
       "kev": false,
       "published": "2026-11-26T01:56:51Z",
-      "score": 9.9,
+      "score": 9.8,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+1.9)"
+        "recency (+1.8)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5783,10 +5823,10 @@
       "id": "62f80f5f6e28d09b",
       "kev": false,
       "published": "2026-12-03T05:06:41Z",
-      "score": 9.8,
+      "score": 9.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.8)"
+        "recency (+3.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5843,10 +5883,10 @@
       "id": "c7fb7c38b5efa229",
       "kev": false,
       "published": "2026-12-02T20:09:05Z",
-      "score": 9.7,
+      "score": 9.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.7)"
+        "recency (+3.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5854,46 +5894,6 @@
       "tags": [],
       "title": "datasette 1.0a47",
       "url": "https://simonwillison.net/2026/Dec/2/datasette/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "0031dc9745c5c64f",
-      "kev": false,
-      "published": "2026-12-01T20:48:54Z",
-      "score": 9.4,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+3.4)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "AT Protocol: The Spaces Public Beta is Now Live Huge new feature for AT Protocol, the open protocol standard and network used by Bluesky. Up until now everything you publish on AT Protocol has been public (and extensively mirrored across the public network). This new work introduces a model for private and selectively shared data: Spaces expands the open social internet by introducing a way to build applications that let anyone share data with any group of people, rather than the entire public internet. A space can be as personal as a journal or as large as a community of thousands or even millions of people. Your data continues to live on your own PDS - Personal Data Server - of which the free Bluesky-hosted bsky.social is by far the most popular. Under the new model you can now host private data within that PDS that is attached to a \"space\" - effectively a group that other users can become members of, which gives them permission to read that data from your PDS. This is more of a platform to build things on than an end-user feature, but it's going to be very interesting to see what people build with it. Tags: bluesky",
-      "tags": [],
-      "title": "AT Protocol: The Spaces Public Beta is Now Live",
-      "url": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "768cc7ae3fa0d592",
-      "kev": false,
-      "published": "2026-11-22T19:18:18Z",
-      "score": 9.4,
-      "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "recency (+1.4)"
-      ],
-      "source": "Risky Bulletin",
-      "source_type": "news",
-      "summary": "In this Risky Business News sponsor interview, Catalin Cimpanu talks with Brandon Dixon, co-founder and CTO of Ent AI, about the rise of a new insider threat, the AI agent. Show notes Brandon Dixon on LinkedIn Sponsored: Ent on using AI to track human behavior on the endpoint",
-      "tags": [],
-      "title": "Sponsored: ENT on AI agents, the new type of insiders",
-      "url": "https://risky.biz/RBNEWSSI152/"
     },
     {
       "appsec": false,
@@ -5920,13 +5920,53 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "0031dc9745c5c64f",
+      "kev": false,
+      "published": "2026-12-01T20:48:54Z",
+      "score": 9.3,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+3.3)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "AT Protocol: The Spaces Public Beta is Now Live Huge new feature for AT Protocol, the open protocol standard and network used by Bluesky. Up until now everything you publish on AT Protocol has been public (and extensively mirrored across the public network). This new work introduces a model for private and selectively shared data: Spaces expands the open social internet by introducing a way to build applications that let anyone share data with any group of people, rather than the entire public internet. A space can be as personal as a journal or as large as a community of thousands or even millions of people. Your data continues to live on your own PDS - Personal Data Server - of which the free Bluesky-hosted bsky.social is by far the most popular. Under the new model you can now host private data within that PDS that is attached to a \"space\" - effectively a group that other users can become members of, which gives them permission to read that data from your PDS. This is more of a platform to build things on than an end-user feature, but it's going to be very interesting to see what people build with it. Tags: bluesky",
+      "tags": [],
+      "title": "AT Protocol: The Spaces Public Beta is Now Live",
+      "url": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "768cc7ae3fa0d592",
+      "kev": false,
+      "published": "2026-11-22T19:18:18Z",
+      "score": 9.3,
+      "score_reasons": [
+        "source:Risky Bulletin (+8)",
+        "recency (+1.3)"
+      ],
+      "source": "Risky Bulletin",
+      "source_type": "news",
+      "summary": "In this Risky Business News sponsor interview, Catalin Cimpanu talks with Brandon Dixon, co-founder and CTO of Ent AI, about the rise of a new insider threat, the AI agent. Show notes Brandon Dixon on LinkedIn Sponsored: Ent on using AI to track human behavior on the endpoint",
+      "tags": [],
+      "title": "Sponsored: ENT on AI agents, the new type of insiders",
+      "url": "https://risky.biz/RBNEWSSI152/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "9aca88d81cc162ee",
       "kev": false,
       "published": "2026-12-01T23:59:01Z",
-      "score": 9.4,
+      "score": 9.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.4)"
+        "recency (+3.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5943,10 +5983,10 @@
       "id": "b475b14e39eb7443",
       "kev": false,
       "published": "2026-12-01T23:08:10Z",
-      "score": 9.4,
+      "score": 9.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.4)"
+        "recency (+3.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5963,10 +6003,10 @@
       "id": "dc58e283a2c8a078",
       "kev": false,
       "published": "2026-12-01T16:10:18Z",
-      "score": 9.3,
+      "score": 9.2,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.3)"
+        "recency (+3.2)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5974,26 +6014,6 @@
       "tags": [],
       "title": "Quoting Josh Dunsterville",
       "url": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "d13bcbaa4f2f9901",
-      "kev": false,
-      "published": "2026-12-01T00:04:32Z",
-      "score": 9.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+3.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette 1.0a45 This alpha introduces a major new feature: many-to-many relationship display and editing across both tables and row pages. The documentation has details and screenshots, or you can watch a demo video in the PR for the new feature. Here's what it looks like on a table: Tags: datasette",
-      "tags": [],
-      "title": "datasette 1.0a45",
-      "url": "https://simonwillison.net/2026/Dec/1/datasette/"
     },
     {
       "appsec": false,
@@ -6040,13 +6060,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "d13bcbaa4f2f9901",
+      "kev": false,
+      "published": "2026-12-01T00:04:32Z",
+      "score": 9.0,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+3.0)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette 1.0a45 This alpha introduces a major new feature: many-to-many relationship display and editing across both tables and row pages. The documentation has details and screenshots, or you can watch a demo video in the PR for the new feature. Here's what it looks like on a table: Tags: datasette",
+      "tags": [],
+      "title": "datasette 1.0a45",
+      "url": "https://simonwillison.net/2026/Dec/1/datasette/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "c57b91f992129bf4",
       "kev": false,
       "published": "2026-11-19T03:29:58Z",
-      "score": 9.0,
+      "score": 8.9,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+1.0)"
+        "recency (+0.9)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6063,10 +6103,10 @@
       "id": "3917e7f43fd22671",
       "kev": false,
       "published": "2026-11-18T04:22:08Z",
-      "score": 8.9,
+      "score": 8.8,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+0.9)"
+        "recency (+0.8)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6083,10 +6123,10 @@
       "id": "32ecfdf0480f15d3",
       "kev": false,
       "published": "2026-11-29T22:28:22Z",
-      "score": 8.8,
+      "score": 8.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+2.8)"
+        "recency (+2.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6103,10 +6143,10 @@
       "id": "5458c272bb841e36",
       "kev": false,
       "published": "2026-11-16T21:57:39Z",
-      "score": 8.8,
+      "score": 8.7,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+0.8)"
+        "recency (+0.7)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6180,26 +6220,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "ec02ffe3c0c52bb2",
-      "kev": false,
-      "published": "2026-11-09T03:25:54Z",
-      "score": 8.4,
-      "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "recency (+0.4)"
-      ],
-      "source": "Risky Bulletin",
-      "source_type": "news",
-      "summary": "Pro-Kremlin hacktivists dox EU politicians and law enforcement personnel a Deepfake gang arrested on US charges, SonicWall patches a zero-day, and SSHole is being exploited in the wild. Show notes Risky Bulletin: Pro-Kremlin hacktivists dox EU politicians, law enforcement",
-      "tags": [],
-      "title": "Risky Bulletin: Pro-Kremlin hacktivists dox EU politicians, law enforcement",
-      "url": "https://risky.biz/RBNEWS631/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "91d04b9b6b9b3f84",
       "kev": false,
       "published": "2026-11-08T19:10:22Z",
@@ -6240,20 +6260,20 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "e0abd3d656114424",
+      "id": "ec02ffe3c0c52bb2",
       "kev": false,
-      "published": "2026-11-27T23:57:17Z",
+      "published": "2026-11-09T03:25:54Z",
       "score": 8.3,
       "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+2.3)"
+        "source:Risky Bulletin (+8)",
+        "recency (+0.3)"
       ],
-      "source": "Simon Willison",
+      "source": "Risky Bulletin",
       "source_type": "news",
-      "summary": "Release: datasette-charts 0.4a0 The new datasette-charts plugin has its own plugin hook to allow other plugins to define new chart types, but I hadn't actually used it for anything yet. I had Claude Opus 5.5 build an experimental plugins just to try out the hook and it came up with a bunch of friction points in the design. This release addresses those, which should make building additional chart plugins a whole lot more ergonomic. I've also added a website for the plugin, at charts.datasette.io. The new website includes a tutorial for plugin authors, and a gallery showing all of the core charts and annotations, each one linking to an interactive demo on Datasette Lite. Tags: datasette-charts, datasette, visualization, datasette-lite",
+      "summary": "Pro-Kremlin hacktivists dox EU politicians and law enforcement personnel a Deepfake gang arrested on US charges, SonicWall patches a zero-day, and SSHole is being exploited in the wild. Show notes Risky Bulletin: Pro-Kremlin hacktivists dox EU politicians, law enforcement",
       "tags": [],
-      "title": "datasette-charts 0.4a0",
-      "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/"
+      "title": "Risky Bulletin: Pro-Kremlin hacktivists dox EU politicians, law enforcement",
+      "url": "https://risky.biz/RBNEWS631/"
     },
     {
       "appsec": false,
@@ -6354,6 +6374,26 @@
       "tags": [],
       "title": "FBI confirms North Korea behind Binance hack",
       "url": "https://risky.biz/RBNEWS628/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "e0abd3d656114424",
+      "kev": false,
+      "published": "2026-11-27T23:57:17Z",
+      "score": 8.2,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+2.2)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-charts 0.4a0 The new datasette-charts plugin has its own plugin hook to allow other plugins to define new chart types, but I hadn't actually used it for anything yet. I had Claude Opus 5.5 build an experimental plugins just to try out the hook and it came up with a bunch of friction points in the design. This release addresses those, which should make building additional chart plugins a whole lot more ergonomic. I've also added a website for the plugin, at charts.datasette.io. The new website includes a tutorial for plugin authors, and a gallery showing all of the core charts and annotations, each one linking to an interactive demo on Datasette Lite. Tags: datasette-charts, datasette, visualization, datasette-lite",
+      "tags": [],
+      "title": "datasette-charts 0.4a0",
+      "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/"
     },
     {
       "appsec": false,
@@ -8078,26 +8118,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "f6805f8f00c55a5c",
-      "kev": false,
-      "published": "2026-11-25T23:26:32Z",
-      "score": 7.9,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+1.9)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "It’s now obvious that we’ll be getting, not one-off solutions to this or that complexity question, but a whole new continent of mathematical truth, one that we’d previously only glimpsed through fog. Picture van Leeuwenhoek first training a microscope on pondwater, or Galileo first training his telescope on the stars. That might give you some idea of how our resolution into the complexity-theoretic universe, and the whole universe of mathematical truth beyond it, has now improved. — Scott Aaronson Tags: mathematics, llms, ai, generative-ai",
-      "tags": [],
-      "title": "Quoting Scott Aaronson",
-      "url": "https://simonwillison.net/2026/Nov/25/scott-aaronson/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "6448d83067322af6",
       "kev": false,
       "published": "2026-11-25T18:16:50Z",
@@ -8118,13 +8138,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "f6805f8f00c55a5c",
+      "kev": false,
+      "published": "2026-11-25T23:26:32Z",
+      "score": 7.8,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+1.8)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "It’s now obvious that we’ll be getting, not one-off solutions to this or that complexity question, but a whole new continent of mathematical truth, one that we’d previously only glimpsed through fog. Picture van Leeuwenhoek first training a microscope on pondwater, or Galileo first training his telescope on the stars. That might give you some idea of how our resolution into the complexity-theoretic universe, and the whole universe of mathematical truth beyond it, has now improved. — Scott Aaronson Tags: mathematics, llms, ai, generative-ai",
+      "tags": [],
+      "title": "Quoting Scott Aaronson",
+      "url": "https://simonwillison.net/2026/Nov/25/scott-aaronson/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "1fd890046f40431f",
       "kev": false,
       "published": "2026-11-24T04:24:29Z",
-      "score": 7.6,
+      "score": 7.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+1.6)"
+        "recency (+1.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -8141,10 +8181,10 @@
       "id": "36bb1851414a74bb",
       "kev": false,
       "published": "2026-11-24T06:07:19Z",
-      "score": 7.6,
+      "score": 7.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+1.6)"
+        "recency (+1.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -8161,10 +8201,10 @@
       "id": "d4b87967ea5dac14",
       "kev": false,
       "published": "2026-11-24T03:45:57Z",
-      "score": 7.6,
+      "score": 7.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+1.6)"
+        "recency (+1.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -8198,26 +8238,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "7bfb660056bb441d",
-      "kev": false,
-      "published": "2026-11-22T19:45:06Z",
-      "score": 7.4,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+1.4)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Tool: Select Styling Specimens I got frustrated at how HTML <select> boxes default to looking different in different browsers, and are (I think) quite ugly in Chrome: So I had Claude Fable 5.2 build me this page showing all of the ways they can be styled: Build an HTML page that shows all of the ways a select box can be styled, I plan to take screenshots in every desktop and mobile browser After some experimentation I've decided my favorite CSS for select boxes is this: select { appearance: none; color: #1f2933; padding: 0.5em 2.25em 0.5em 0.75em; border: 1px solid #c4cbd3; border-radius: 6px; background: #fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667085' stroke-width='1.5'/%3E%3C/svg%3E\") no-repeat right 0.75em center / 0.75em; } Here's what that looks like in the three browsers: Tags: tools, css, html",
-      "tags": [],
-      "title": "Select Styling Specimens",
-      "url": "https://simonwillison.net/2026/Nov/22/select-styling/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "95652e0d6285dade",
       "kev": false,
       "published": "2026-11-23T00:00:40Z",
@@ -8232,6 +8252,26 @@
       "tags": [],
       "title": "datasette 1.0a44",
       "url": "https://simonwillison.net/2026/Nov/23/datasette/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "7bfb660056bb441d",
+      "kev": false,
+      "published": "2026-11-22T19:45:06Z",
+      "score": 7.3,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+1.3)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Tool: Select Styling Specimens I got frustrated at how HTML <select> boxes default to looking different in different browsers, and are (I think) quite ugly in Chrome: So I had Claude Fable 5.2 build me this page showing all of the ways they can be styled: Build an HTML page that shows all of the ways a select box can be styled, I plan to take screenshots in every desktop and mobile browser After some experimentation I've decided my favorite CSS for select boxes is this: select { appearance: none; color: #1f2933; padding: 0.5em 2.25em 0.5em 0.75em; border: 1px solid #c4cbd3; border-radius: 6px; background: #fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667085' stroke-width='1.5'/%3E%3C/svg%3E\") no-repeat right 0.75em center / 0.75em; } Here's what that looks like in the three browsers: Tags: tools, css, html",
+      "tags": [],
+      "title": "Select Styling Specimens",
+      "url": "https://simonwillison.net/2026/Nov/22/select-styling/"
     },
     {
       "appsec": false,
@@ -8461,10 +8501,10 @@
       "id": "553ce3dbd9a4d7a2",
       "kev": false,
       "published": "2026-11-11T15:11:59Z",
-      "score": 6.5,
+      "score": 6.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+0.5)"
+        "recency (+0.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -8578,26 +8618,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "7cc2162c82dbd2cc",
-      "kev": false,
-      "published": "2026-11-05T17:34:03Z",
-      "score": 6.3,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+0.3)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "The web browser is very, very, very powerful software for applications, and the cost of accessing that power is going down seemingly every day. — Paul Ford, The Web Is More Than Enough Tags: browsers, paul-ford, web-development",
-      "tags": [],
-      "title": "Quoting Paul Ford",
-      "url": "https://simonwillison.net/2026/Nov/5/paul-ford/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "d82153ff784453e8",
       "kev": false,
       "published": "2026-11-08T22:26:00Z",
@@ -8672,6 +8692,26 @@
       "tags": [],
       "title": "datasette-apps 0.3a0",
       "url": "https://simonwillison.net/2026/Nov/4/datasette-apps/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "7cc2162c82dbd2cc",
+      "kev": false,
+      "published": "2026-11-05T17:34:03Z",
+      "score": 6.2,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+0.2)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "The web browser is very, very, very powerful software for applications, and the cost of accessing that power is going down seemingly every day. — Paul Ford, The Web Is More Than Enough Tags: browsers, paul-ford, web-development",
+      "tags": [],
+      "title": "Quoting Paul Ford",
+      "url": "https://simonwillison.net/2026/Nov/5/paul-ford/"
     },
     {
       "appsec": false,
@@ -8832,64 +8872,54 @@
       "tags": [],
       "title": "Panache — RTS Belle Époque pour mobile",
       "url": "https://simonwillison.net/2026/Oct/21/panache/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "af381dd3420f5f37",
-      "kev": false,
-      "published": "2026-10-22T15:34:13Z",
-      "score": 6.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+0.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "As fun as AI is, we built so much bad software over the last 30 years, and now the universe is punishing us for our sins. — Armin Ronacher Tags: security, generative-ai, armin-ronacher, ai, ai-security-research, llms",
-      "tags": [],
-      "title": "Quoting Armin Ronacher",
-      "url": "https://simonwillison.net/2026/Oct/22/armin-ronacher/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "c1ffef57cf4f0cf5",
-      "kev": false,
-      "published": "2026-10-29T17:00:26Z",
-      "score": 6.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+0.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "How I Built the Most AI-Pilled Company in the World Don't be put off by the clickbait headline, this piece by Jacob Sansbury describing how they are building Spawn is a fascinating exploration of the bleeding edge of what's possible with agentic engineering against frontier models. Spawn is a massively multiplayer gaming environment where players can use prompts (to the in-game agent, Savi) to modify the game world. I fired it up on my phone for a few minutes and was able to prompt a castle into existence, then a dragon, then ride the dragon to fly around that castle. By Jacob's telling, Spawn is now being developed autonomously by a swarm of Fable-powered agents costing over $3 million in tokens per month (\"we spend 30x payroll on AI tokens\"). Our agents change the live code directly and ship to production hourly, so they read every error, bug report and metric themselves. About 60% of our work starts from a production error, a Savi bug report (Savi is the AI you build games with in Spawn), something odd in our logs, or a feature request. Savi files bugs herself. When a user hits one, or Savi hits one in the product, she files it. It goes straight to an agent that decides whether it's a real bug to fix, something we won't fix, or intentional design that needs a decision. Usually it becomes a change, delivered to that user within an hour, with a message in the same chat. This is continuous deployment turned up to 11: A loop this tight only works if it never stops, so we treat an hour without a ship as a SEV-0, our most severe kind of incident. Unshipped changes pile up, and every problem already in production lasts longer. The feedback slows down too. An agent can only keep a few hours of work in its head, so shipping faster than that actually helps it stay coherent. [...] We can roll back a broken change in 30 seconds, exactly where it's broken and nowhere else. When a monitor or a log alert fires, it starts or wakes an agent that owns the incident, and we break things on purpose to test that those recovery paths work. My eyebrows raised at least a dozen times reading this. I have trouble imagining this style of development working on software with higher stakes for when something goes wrong, but for a game this appears to be working surprisingly well. Jacob says that Fable 5 (and then 5.1) was the model that made this level of autonomy possible. Opus 5.5 doesn't quite hack it for them, and when they tried GPT-6 Astra to apply fixes from a security review everything stopped working: Every feature had been disabled and marked to be turned on again once the security fixes were done. Astra had gone through our whole product and made the insecure things secure by turning them off. These kinds of extreme experiments are why I'm excited about game development as a substrate for exploring the edges of what today's coding agents can do. Tags: game-design, ai, generative-ai, llms, claude, coding-agents, agentic-engineering, claude-mythos-fable",
-      "tags": [],
-      "title": "Building a multiplayer game world with autonomous Fable-class models",
-      "url": "https://simonwillison.net/2026/Oct/29/how-i-built-the-most-ai-pilled-company-in-the-world/"
     }
   ],
-  "last_run": "2026-12-16T23:59:36Z",
+  "last_run": "2026-12-17T05:17:01Z",
   "repo": "builtbybrayden/threat-feed",
   "stats": {
-    "actively_exploited_appsec": 1342,
-    "appsec_cves": 1942,
+    "actively_exploited_appsec": 1343,
+    "appsec_cves": 1943,
     "kev_coverage_pct": 33.4,
     "kev_tracked": 1850,
     "kev_with_coverage": 617,
-    "newly_exploited": 12,
+    "newly_exploited": 13,
     "newly_exploited_days": 30,
     "open_gaps": 1070,
-    "public_poc": 732,
+    "public_poc": 733,
     "total_cves": 2803,
-    "total_items": 412
+    "total_items": 414
   },
   "threats": [
+    {
+      "advisory_url": null,
+      "appsec": true,
+      "brief": null,
+      "coverage": "covered",
+      "cve_id": "CVE-2025-29927",
+      "cvss_score": 9.1,
+      "cwe": [
+        "CWE-285",
+        "CWE-863"
+      ],
+      "description": "Next.js is a React framework for building full-stack web applications. Starting in version 1.11.4 and prior to versions 12.3.5, 13.5.9, 14.2.25, and 15.2.3, it is possible to bypass authorization checks within a Next.js application, if the …",
+      "ecosystems": [
+        "web"
+      ],
+      "epss": 0.99225,
+      "ghsa_id": null,
+      "has_poc": true,
+      "is_candidate": false,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-12-16",
+      "modified": "2026-12-16",
+      "product": "next.js",
+      "published": "2026-12-16",
+      "score": 100,
+      "sources": [],
+      "vendor": "vercel",
+      "vuln_classes": []
+    },
     {
       "advisory_url": null,
       "appsec": true,
@@ -8921,36 +8951,6 @@
         "ssrf",
         "xss"
       ]
-    },
-    {
-      "advisory_url": null,
-      "appsec": true,
-      "brief": null,
-      "coverage": "covered",
-      "cve_id": "CVE-2025-29927",
-      "cvss_score": 9.1,
-      "cwe": [
-        "CWE-285",
-        "CWE-863"
-      ],
-      "description": "Next.js is a React framework for building full-stack web applications. Starting in version 1.11.4 and prior to versions 12.3.5, 13.5.9, 14.2.25, and 15.2.3, it is possible to bypass authorization checks within a Next.js application, if the …",
-      "ecosystems": [
-        "web"
-      ],
-      "epss": 0.99225,
-      "ghsa_id": null,
-      "has_poc": true,
-      "is_candidate": false,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2026-12-16",
-      "modified": "2026-12-16",
-      "product": "next.js",
-      "published": "2026-12-16",
-      "score": 100,
-      "sources": [],
-      "vendor": "vercel",
-      "vuln_classes": []
     },
     {
       "advisory_url": null,
