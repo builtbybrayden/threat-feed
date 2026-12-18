@@ -3740,6 +3740,39 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-145705.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 75% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-145705",
+      "cvss_score": 7.5,
+      "cwe": [
+        "CWE-125"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.74583,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-12-16",
+      "modified": "2026-12-16",
+      "nuclei_template": null,
+      "product": "windows_10_1607",
+      "published": "2026-12-16",
+      "score": 93.9,
+      "vendor": "microsoft",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2021-21220.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -30786,6 +30819,42 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-59872.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-59872",
+      "cvss_score": 8.6,
+      "cwe": [
+        "CWE-89"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "composer"
+      ],
+      "epss": null,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-17T22:23:39Z",
+      "nuclei_template": null,
+      "product": "baserproject/basercms",
+      "published": "2026-12-17T22:23:37Z",
+      "score": 22.6,
+      "vendor": null,
+      "vuln_classes": [
+        "sqli"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-77576.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -36605,18 +36674,18 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-17T22:01:28Z",
+  "generated": "2026-12-18T04:44:34Z",
   "stats": {
-    "actively_exploited_appsec": 1344,
-    "appsec_cves": 1945,
+    "actively_exploited_appsec": 1345,
+    "appsec_cves": 1947,
     "kev_coverage_pct": 33.4,
     "kev_tracked": 1853,
     "kev_with_coverage": 619,
-    "newly_exploited": 14,
+    "newly_exploited": 13,
     "newly_exploited_days": 30,
-    "open_gaps": 1069,
-    "public_poc": 733,
-    "total_cves": 2807,
-    "total_items": 419
+    "open_gaps": 1071,
+    "public_poc": 735,
+    "total_cves": 2808,
+    "total_items": 422
   }
 }
