@@ -1,6 +1,6 @@
 {
   "first_run": "2026-10-28T20:57:11Z",
-  "generated": "2026-12-19T11:49:00Z",
+  "generated": "2026-12-19T16:51:19Z",
   "items": [
     {
       "appsec": true,
@@ -58,7 +58,7 @@
         "watchlist:python,javascript,llm (+15)",
         "has PoC (+10)",
         "AppSec-relevant (+14)",
-        "recency (+6.1)"
+        "recency (+5.9)"
       ],
       "source": "Project Zero",
       "source_type": "research",
@@ -76,33 +76,6 @@
       "url": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"
     },
     {
-      "appsec": false,
-      "cves": [
-        "CVE-2019-8717",
-        "CVE-2026-98432"
-      ],
-      "epss": 0.86655,
-      "feed": "threats",
-      "id": "7e4ab0b99b76ede7",
-      "kev": false,
-      "published": "2026-12-18T08:00:00Z",
-      "score": 54.4,
-      "score_reasons": [
-        "source:Project Zero (+15)",
-        "EPSS 87% (+26.0)",
-        "recency (+13.4)"
-      ],
-      "source": "Project Zero",
-      "source_type": "research",
-      "summary": "The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection. The main publicly-discussed approach to trigger such concurrent processing is Multipath TCP. This post describes an alternate way to cause such concurrent processing through the interaction of Receive-Side Scaling and IP fragmentation. My goal here is not to explore how feasible it is to exploit this bug in practice, since that likely depends on environmental factors and the process model used by the targeted userspace TCP server. Instead, I want to show the mechanism of how this type of concurrency can occur to encourage comprehensive remediation of the issue. Thanks to Willem de Bruijn for discussing the idea and pointing me to relevant documentation. Background: Receive-Side Scaling (RSS) If you’re not familiar with Receive-Side Scaling (RSS), you may want to read the Linux kernel documentation or Microsoft documentation. Here is a summary: For performance reasons, modern network interface controllers (NIC) distribute incoming packets across multiple hardware queues, each of which has its own interrupt number that the operating system can route to a specific CPU core. This allows the operating system to distribute incoming network traffic across multiple CPU cores, which each read packets from their assigned hardware queue. For efficiency, packets associated with a single logical connection should be routed to the same queue, so that they stay ordered and don’t cause lock contention or cache contention between CPU cores. This is normally done by having the network card hash source/destination information from the packet, and selecting a hardware queue based on the hash. Typically, the hashed information is the 4-tuple (meaning the source/destination IP addresses and TCP/UDP port numbers), though it can also just be the source/destination IP addresses. There are other related software mechanisms such as RPS/RFS; in this post, I assume that those are disabled. You can see this in action by running the following command on a machine with a network card that supports RSS: bpftrace -e 'fentry:tcp_v4_rcv {$skb=args.skb; $ip=(struct iphdr*)($skb->head+$skb->network_header); $tcp=(struct tcphdr*)$skb->data; printf(\"[cpu %d] %s:%u -> %s:%u\\n\", cpu, ntop($ip->saddr), bswap($tcp->source), ntop($ip->daddr), bswap($tcp->dest));}' Attached 1 probe Then, establish some TCP connections to the machine from another machine via IPv4, for example with nc, and send data over them. You should see output like this, showing that packets with the same 4-tuple arrive on the same hardware queue, while different 4-tuples are distributed across different hardware queues: [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 RSS by itself can already make some types of race conditions (involving mutable global state in kernel networking code) triggerable. For example, CVE-2019-8717 was a remotely reachable kernel race leading to double-free in macOS, which I only managed to trigger back then by attaching two network interfaces to the tested system. I think back then, I didn’t realize that RSS exists, so I didn’t test whether it could instead be triggered by sending packets to the target machine over the network from multiple source IP addresses. Sidenote: irqbalance If you see traffic with one 4-tuple arrive on different CPU cores over time, that might be due to the irqbalance daemon reassigning the IRQ affinities of the hardware queues; you can see in /proc/interrupts which CPU cores interrupts from each hardware queue have been delivered to. The Broadcom BCM5762 NIC I’m testing with only has two hardware receive (rx) queues, and on my test system, its IRQ affinities stay fixed: cat /proc/interrupts CPU0 CPU1 CPU2 CPU3 [...] 51: 0 0 0 15603 IR-PCI-MSIX-0000:01:00.0 0-edge eth0-tx-0 52: 15655 0 0 0 IR-PCI-MSIX-0000:01:00.0 1-edge eth0-rx-1 53: 0 35 0 0 IR-PCI-MSIX-0000:01:00.0 2-edge eth0-rx-2 [...] RSS and IP fragmentation When an IP packet is fragmented, some of the fragments do not contain TCP/UDP headers, and so it is impossible for the NIC’s RSS logic to determine port numbers for such fragments. Regarding such cases, Microsoft documentation says: If a NIC receives a packet that has both IP and TCP headers, NDIS_HASH_TCP_IPV4 should not always be used. In the case of a fragmented IP packet, NDIS_HASH_IPV4 must be used. This includes the first fragment which contains both IP and TCP headers. In other words, IP-fragmented TCP packets are hashed in a different way than normal TCP packets (based only on IP addresses), and will therefore typically end up on a different hardware queue. To demonstrate this, with the same bpftrace command as before running on the target system, this can be observed by sending packets to the target system with hping3. This utility can send TCP packets and force IP fragmentation with the flag -f. The following shows commands run on the sending system, plus indented lines showing resulting bpftrace output on the target system: hping3 -c 10 -s 1 -p ++1 172.16.243.81 [cpu 1] 172.16.243.1:1 -> 172.16.243.81:1 [cpu 0] 172.16.243.1:2 -> 172.16.243.81:2 [cpu 1] 172.16.243.1:3 -> 172.16.243.81:3 [cpu 0] 172.16.243.1:4 -> 172.16.243.81:4 [cpu 1] 172.16.243.1:5 -> 172.16.243.81:5 [cpu 0] 172.16.243.1:6 -> 172.16.243.81:6 [cpu 1] 172.16.243.1:7 -> 172.16.243.81:7 [cpu 1] 172.16.243.1:8 -> 172.16.243.81:8 [cpu 0] 172.16.243.1:9 -> 172.16.243.81:9 [cpu 1] 172.16.243.1:10 -> 172.16.243.81:10 hping3 -c 10 -s 1 -p ++1 172.16.243.81 -f [cpu 0] 172.16.243.1:1 -> 172.16.243.81:1 [cpu 0] 172.16.243.1:2 -> 172.16.243.81:2 [cpu 0] 172.16.243.1:3 -> 172.16.243.81:3 [cpu 0] 172.16.243.1:4 -> 172.16.243.81:4 [cpu 0] 172.16.243.1:5 -> 172.16.243.81:5 [cpu 0] 172.16.243.1:6 -> 172.16.243.81:6 [cpu 0] 172.16.243.1:7 -> 172.16.243.81:7 [cpu 0] 172.16.243.1:8 -> 172.16.243.81:8 [cpu 0] 172.16.243.1:9 -> 172.16.243.81:9 [cpu 0] 172.16.243.1:10 -> 172.16.243.81:10 As you can see, normal TCP SYN packets are distributed across different hardware queues, but fragmented packets (-f) all go to the same hardware queue independent of port numbers. From a security perspective, this means that by sending a mix of normal TCP packets and IP-fragmented TCP packets to a target system with a network card that uses RSS, it is possible to cause two CPU cores to concurrently handle packets associated with a single TCP connection. This is relevant for security issues such as the recent CVE-2026-98432, which involves one CPU core processing a duplicate TCP SYN while another CPU core handles other packets of the same TCP connection. Testing it with mdelay() and KASAN To test this on kernel 7.2.9 built with CONFIG_KASAN=y and CONFIG_PREEMPT=y (which makes it easier to create quiescent RCU states without blocking function calls), I patched a delay into ip_options_build to widen the race window: diff --git a/net/ipv4/ip_options.c b/net/ipv4/ip_options.c index 09d745112c15..79573012e105 100644 --- a/net/ipv4/ip_options.c +++ b/net/ipv4/ip_options.c @@ -29,6 +29,7 @@ #include <net/route.h> #include <net/cipso_ipv4.h> #include <net/ip_fib.h> +#include <linux/delay.h> /* * Write options to IP header, record destination address to @@ -46,6 +47,10 @@ void ip_options_build(struct sk_buff *skb, struct ip_options *opt, { unsigned char *iph = skb_network_header(skb); + pr_warn(\"%s: begin delay\\n\", __func__); + mdelay(200); + pr_warn(\"%s: end delay\\n\", __func__); + memcpy(&(IPCB(skb)->opt), opt, sizeof(struct ip_options)); memcpy(iph + sizeof(struct iphdr), opt->__data, opt->optlen); opt = &(IPCB(skb)->opt); Then, from a separate client machine, I ran a testcase that does the following: Send a TCP SYN to port 22, on which sshd is listening. Receive a SYN+ACK. Send a duplicate TCP SYN [fragmented]. Wait 20ms. Send an ACK in response to the received SYN+ACK. Wait 20ms. Send an RST to terminate the connection. If the fragmented and non-fragmented packets arrive on different hardware queues, this causes the following KASAN splat. Note that the “Freed by” backtrace is from the sshd child process shutting down, showing that because of sshd’s forking process model, sshd had to accept the socket, spawn a child process, and then that child process had to exit again, all within the race window to cause the UAF in this test environment. [ 592.020871] BUG: KASAN: slab-use-after-free in ip_options_build+0x94/0x1da [ 592.020871] Read of size 16 at addr ffff8881043e6f10 by task swapper/0/0 [ 592.020871] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.2.9-dirty #5 PREEMPT(full) [ 592.020871] Hardware name: HP HP EliteDesk 705 G3 SFF/8265, BIOS P06 Ver. 02.04 03/05/2017 [ 592.020871] Call Trace: [ 592.020871] <IRQ> [...] [ 592.020871] kasan_report+0xdb/0x120 [...] [ 592.020871] kasan_check_range+0x134/0x220 [ 592.020871] __asan_memcpy+0x23/0x60 [ 592.020871] ip_options_build+0x94/0x1da [ 592.020871] ip_build_and_send_pkt+0x2d3/0x460 [ 592.020871] tcp_v4_send_synack+0x295/0x370 [...] [ 592.020871] tcp_rtx_synack+0xc8/0x2a0 [...] [ 592.020871] tcp_check_req+0x8cf/0xeb0 [...] [ 592.020871] tcp_v4_rcv+0x996/0x1bb0 [...] [ 592.020871] ip_protocol_deliver_rcu+0x34/0x190 [ 592.020871] ip_local_deliver_finish+0x133/0x200 [ 592.020871] ip_local_deliver+0x11c/0x220 [...] [ 592.020871] ip_sublist_rcv+0x543/0x600 [...] [ 592.020871] ip_list_rcv+0x22f/0x2f0 [...] [ 592.020871] __netif_receive_skb_list_core+0x4fa/0x530 [...] [ 592.020871] netif_receive_skb_list_internal+0x3fb/0x590 [...] [ 592.020871] napi_complete_done+0x12b/0x420 [...] [ 592.020871] tg3_poll_msix+0x170/0x2f0 [ 592.020871] __napi_poll+0x1ee/0x2a0 [ 592.020871] net_rx_action+0x278/0x530 [...] [ 592.020871] handle_softirqs+0x11a/0x380 [ 592.020871] __irq_exit_rcu+0xe9/0x160 [ 592.020871] common_interrupt+0xa1/0xd0 [ 592.020871] </IRQ> [ 592.020871] <TASK> [ 592.020871] asm_common_interrupt+0x26/0x40 [...] [ 592.020871] </TASK> [ 592.020871] Allocated by task 0: [...] [ 592.020871] __kmalloc_noprof+0x22b/0x5a0 [ 592.020871] tcp_v4_route_req+0x126/0x1a0 [ 592.020871] tcp_conn_request+0x7f7/0x14b0 [ 592.020871] tcp_rcv_state_process+0xea7/0x2850 [ 592.020871] tcp_v4_do_rcv+0x127/0x540 [ 592.020871] tcp_v4_rcv+0x1b4b/0x1bb0 [ 592.020871] ip_protocol_deliver_rcu+0x34/0x190 [ 592.020871] ip_local_deliver_finish+0x133/0x200 [ 592.020871] ip_local_deliver+0x11c/0x220 [ 592.020871] ip_sublist_rcv+0x543/0x600 [ 592.020871] ip_list_rcv+0x22f/0x2f0 [ 592.020871] __netif_receive_skb_list_core+0x4fa/0x530 [ 592.020871] netif_receive_skb_list_internal+0x3fb/0x590 [ 592.020871] napi_complete_done+0x12b/0x420 [ 592.020871] tg3_poll_msix+0x170/0x2f0 [ 592.020871] __napi_poll+0x1ee/0x2a0 [ 592.020871] net_rx_action+0x278/0x530 [ 592.020871] handle_softirqs+0x11a/0x380 [ 592.020871] __irq_exit_rcu+0xe9/0x160 [ 592.020871] common_interrupt+0xa1/0xd0 [ 592.020871] asm_common_interrupt+0x26/0x40 [ 592.020871] Freed by task 1365: [...] [ 592.020871] kfree+0x1bd/0x510 [ 592.020871] inet_sock_destruct+0x277/0x2f0 [ 592.020871] __sk_destruct+0x32c/0x360 [ 592.020871] inet_release+0x8d/0xf0 [ 592.020871] __sock_release+0x6c/0x140 [ 592.020871] sock_close+0x15/0x20 [ 592.020871] __fput+0x1ed/0x4c0 [ 592.020871] task_work_run+0xfa/0x170 [ 592.020871] do_exit+0x4ea/0x1270 [ 592.020871] do_group_exit+0x58/0xe0 [ 592.020871] __x64_sys_exit_group+0x2a/0x30 [ 592.020871] x64_sys_call+0x102c/0x1530 [ 592.020871] do_syscall_64+0x57/0x530 [ 592.020871] entry_SYSCALL_64_after_hwframe+0x76/0x7e [...] Conclusion The interaction between RSS and IPv4 fragmentation can be used to cause concurrent processing of incoming packets related to a single TCP flow; this can be relevant for triggering concurrency bugs in the network stack and should be taken into account when assessing severity and impact of such issues. Concurrency in the network stack can also be relevant for timing attacks; I will cover this topic in a later post.",
-      "tags": [
-        "research",
-        "has-CVE"
-      ],
-      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
-      "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html"
-    },
-    {
       "appsec": true,
       "cves": [
         "CVE-2026-140109"
@@ -112,12 +85,12 @@
       "id": "5595200204550c1a",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 53.9,
+      "score": 53.7,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
         "watchlist:graphql (+15)",
         "AppSec-relevant (+14)",
-        "recency (+12.9)"
+        "recency (+12.7)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -133,6 +106,33 @@
       "url": "https://securitylab.github.com/advisories/GHSL-2026-073_Orchard_CMS/"
     },
     {
+      "appsec": false,
+      "cves": [
+        "CVE-2019-8717",
+        "CVE-2026-98432"
+      ],
+      "epss": 0.85109,
+      "feed": "threats",
+      "id": "7e4ab0b99b76ede7",
+      "kev": false,
+      "published": "2026-12-18T08:00:00Z",
+      "score": 53.6,
+      "score_reasons": [
+        "source:Project Zero (+15)",
+        "EPSS 85% (+25.5)",
+        "recency (+13.1)"
+      ],
+      "source": "Project Zero",
+      "source_type": "research",
+      "summary": "The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection. The main publicly-discussed approach to trigger such concurrent processing is Multipath TCP. This post describes an alternate way to cause such concurrent processing through the interaction of Receive-Side Scaling and IP fragmentation. My goal here is not to explore how feasible it is to exploit this bug in practice, since that likely depends on environmental factors and the process model used by the targeted userspace TCP server. Instead, I want to show the mechanism of how this type of concurrency can occur to encourage comprehensive remediation of the issue. Thanks to Willem de Bruijn for discussing the idea and pointing me to relevant documentation. Background: Receive-Side Scaling (RSS) If you’re not familiar with Receive-Side Scaling (RSS), you may want to read the Linux kernel documentation or Microsoft documentation. Here is a summary: For performance reasons, modern network interface controllers (NIC) distribute incoming packets across multiple hardware queues, each of which has its own interrupt number that the operating system can route to a specific CPU core. This allows the operating system to distribute incoming network traffic across multiple CPU cores, which each read packets from their assigned hardware queue. For efficiency, packets associated with a single logical connection should be routed to the same queue, so that they stay ordered and don’t cause lock contention or cache contention between CPU cores. This is normally done by having the network card hash source/destination information from the packet, and selecting a hardware queue based on the hash. Typically, the hashed information is the 4-tuple (meaning the source/destination IP addresses and TCP/UDP port numbers), though it can also just be the source/destination IP addresses. There are other related software mechanisms such as RPS/RFS; in this post, I assume that those are disabled. You can see this in action by running the following command on a machine with a network card that supports RSS: bpftrace -e 'fentry:tcp_v4_rcv {$skb=args.skb; $ip=(struct iphdr*)($skb->head+$skb->network_header); $tcp=(struct tcphdr*)$skb->data; printf(\"[cpu %d] %s:%u -> %s:%u\\n\", cpu, ntop($ip->saddr), bswap($tcp->source), ntop($ip->daddr), bswap($tcp->dest));}' Attached 1 probe Then, establish some TCP connections to the machine from another machine via IPv4, for example with nc, and send data over them. You should see output like this, showing that packets with the same 4-tuple arrive on the same hardware queue, while different 4-tuples are distributed across different hardware queues: [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 0] 172.16.243.1:52688 -> 172.16.243.81:22 [cpu 1] 172.16.243.1:52672 -> 172.16.243.81:22 RSS by itself can already make some types of race conditions (involving mutable global state in kernel networking code) triggerable. For example, CVE-2019-8717 was a remotely reachable kernel race leading to double-free in macOS, which I only managed to trigger back then by attaching two network interfaces to the tested system. I think back then, I didn’t realize that RSS exists, so I didn’t test whether it could instead be triggered by sending packets to the target machine over the network from multiple source IP addresses. Sidenote: irqbalance If you see traffic with one 4-tuple arrive on different CPU cores over time, that might be due to the irqbalance daemon reassigning the IRQ affinities of the hardware queues; you can see in /proc/interrupts which CPU cores interrupts from each hardware queue have been delivered to. The Broadcom BCM5762 NIC I’m testing with only has two hardware receive (rx) queues, and on my test system, its IRQ affinities stay fixed: cat /proc/interrupts CPU0 CPU1 CPU2 CPU3 [...] 51: 0 0 0 15603 IR-PCI-MSIX-0000:01:00.0 0-edge eth0-tx-0 52: 15655 0 0 0 IR-PCI-MSIX-0000:01:00.0 1-edge eth0-rx-1 53: 0 35 0 0 IR-PCI-MSIX-0000:01:00.0 2-edge eth0-rx-2 [...] RSS and IP fragmentation When an IP packet is fragmented, some of the fragments do not contain TCP/UDP headers, and so it is impossible for the NIC’s RSS logic to determine port numbers for such fragments. Regarding such cases, Microsoft documentation says: If a NIC receives a packet that has both IP and TCP headers, NDIS_HASH_TCP_IPV4 should not always be used. In the case of a fragmented IP packet, NDIS_HASH_IPV4 must be used. This includes the first fragment which contains both IP and TCP headers. In other words, IP-fragmented TCP packets are hashed in a different way than normal TCP packets (based only on IP addresses), and will therefore typically end up on a different hardware queue. To demonstrate this, with the same bpftrace command as before running on the target system, this can be observed by sending packets to the target system with hping3. This utility can send TCP packets and force IP fragmentation with the flag -f. The following shows commands run on the sending system, plus indented lines showing resulting bpftrace output on the target system: hping3 -c 10 -s 1 -p ++1 172.16.243.81 [cpu 1] 172.16.243.1:1 -> 172.16.243.81:1 [cpu 0] 172.16.243.1:2 -> 172.16.243.81:2 [cpu 1] 172.16.243.1:3 -> 172.16.243.81:3 [cpu 0] 172.16.243.1:4 -> 172.16.243.81:4 [cpu 1] 172.16.243.1:5 -> 172.16.243.81:5 [cpu 0] 172.16.243.1:6 -> 172.16.243.81:6 [cpu 1] 172.16.243.1:7 -> 172.16.243.81:7 [cpu 1] 172.16.243.1:8 -> 172.16.243.81:8 [cpu 0] 172.16.243.1:9 -> 172.16.243.81:9 [cpu 1] 172.16.243.1:10 -> 172.16.243.81:10 hping3 -c 10 -s 1 -p ++1 172.16.243.81 -f [cpu 0] 172.16.243.1:1 -> 172.16.243.81:1 [cpu 0] 172.16.243.1:2 -> 172.16.243.81:2 [cpu 0] 172.16.243.1:3 -> 172.16.243.81:3 [cpu 0] 172.16.243.1:4 -> 172.16.243.81:4 [cpu 0] 172.16.243.1:5 -> 172.16.243.81:5 [cpu 0] 172.16.243.1:6 -> 172.16.243.81:6 [cpu 0] 172.16.243.1:7 -> 172.16.243.81:7 [cpu 0] 172.16.243.1:8 -> 172.16.243.81:8 [cpu 0] 172.16.243.1:9 -> 172.16.243.81:9 [cpu 0] 172.16.243.1:10 -> 172.16.243.81:10 As you can see, normal TCP SYN packets are distributed across different hardware queues, but fragmented packets (-f) all go to the same hardware queue independent of port numbers. From a security perspective, this means that by sending a mix of normal TCP packets and IP-fragmented TCP packets to a target system with a network card that uses RSS, it is possible to cause two CPU cores to concurrently handle packets associated with a single TCP connection. This is relevant for security issues such as the recent CVE-2026-98432, which involves one CPU core processing a duplicate TCP SYN while another CPU core handles other packets of the same TCP connection. Testing it with mdelay() and KASAN To test this on kernel 7.2.9 built with CONFIG_KASAN=y and CONFIG_PREEMPT=y (which makes it easier to create quiescent RCU states without blocking function calls), I patched a delay into ip_options_build to widen the race window: diff --git a/net/ipv4/ip_options.c b/net/ipv4/ip_options.c index 09d745112c15..79573012e105 100644 --- a/net/ipv4/ip_options.c +++ b/net/ipv4/ip_options.c @@ -29,6 +29,7 @@ #include <net/route.h> #include <net/cipso_ipv4.h> #include <net/ip_fib.h> +#include <linux/delay.h> /* * Write options to IP header, record destination address to @@ -46,6 +47,10 @@ void ip_options_build(struct sk_buff *skb, struct ip_options *opt, { unsigned char *iph = skb_network_header(skb); + pr_warn(\"%s: begin delay\\n\", __func__); + mdelay(200); + pr_warn(\"%s: end delay\\n\", __func__); + memcpy(&(IPCB(skb)->opt), opt, sizeof(struct ip_options)); memcpy(iph + sizeof(struct iphdr), opt->__data, opt->optlen); opt = &(IPCB(skb)->opt); Then, from a separate client machine, I ran a testcase that does the following: Send a TCP SYN to port 22, on which sshd is listening. Receive a SYN+ACK. Send a duplicate TCP SYN [fragmented]. Wait 20ms. Send an ACK in response to the received SYN+ACK. Wait 20ms. Send an RST to terminate the connection. If the fragmented and non-fragmented packets arrive on different hardware queues, this causes the following KASAN splat. Note that the “Freed by” backtrace is from the sshd child process shutting down, showing that because of sshd’s forking process model, sshd had to accept the socket, spawn a child process, and then that child process had to exit again, all within the race window to cause the UAF in this test environment. [ 592.020871] BUG: KASAN: slab-use-after-free in ip_options_build+0x94/0x1da [ 592.020871] Read of size 16 at addr ffff8881043e6f10 by task swapper/0/0 [ 592.020871] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.2.9-dirty #5 PREEMPT(full) [ 592.020871] Hardware name: HP HP EliteDesk 705 G3 SFF/8265, BIOS P06 Ver. 02.04 03/05/2017 [ 592.020871] Call Trace: [ 592.020871] <IRQ> [...] [ 592.020871] kasan_report+0xdb/0x120 [...] [ 592.020871] kasan_check_range+0x134/0x220 [ 592.020871] __asan_memcpy+0x23/0x60 [ 592.020871] ip_options_build+0x94/0x1da [ 592.020871] ip_build_and_send_pkt+0x2d3/0x460 [ 592.020871] tcp_v4_send_synack+0x295/0x370 [...] [ 592.020871] tcp_rtx_synack+0xc8/0x2a0 [...] [ 592.020871] tcp_check_req+0x8cf/0xeb0 [...] [ 592.020871] tcp_v4_rcv+0x996/0x1bb0 [...] [ 592.020871] ip_protocol_deliver_rcu+0x34/0x190 [ 592.020871] ip_local_deliver_finish+0x133/0x200 [ 592.020871] ip_local_deliver+0x11c/0x220 [...] [ 592.020871] ip_sublist_rcv+0x543/0x600 [...] [ 592.020871] ip_list_rcv+0x22f/0x2f0 [...] [ 592.020871] __netif_receive_skb_list_core+0x4fa/0x530 [...] [ 592.020871] netif_receive_skb_list_internal+0x3fb/0x590 [...] [ 592.020871] napi_complete_done+0x12b/0x420 [...] [ 592.020871] tg3_poll_msix+0x170/0x2f0 [ 592.020871] __napi_poll+0x1ee/0x2a0 [ 592.020871] net_rx_action+0x278/0x530 [...] [ 592.020871] handle_softirqs+0x11a/0x380 [ 592.020871] __irq_exit_rcu+0xe9/0x160 [ 592.020871] common_interrupt+0xa1/0xd0 [ 592.020871] </IRQ> [ 592.020871] <TASK> [ 592.020871] asm_common_interrupt+0x26/0x40 [...] [ 592.020871] </TASK> [ 592.020871] Allocated by task 0: [...] [ 592.020871] __kmalloc_noprof+0x22b/0x5a0 [ 592.020871] tcp_v4_route_req+0x126/0x1a0 [ 592.020871] tcp_conn_request+0x7f7/0x14b0 [ 592.020871] tcp_rcv_state_process+0xea7/0x2850 [ 592.020871] tcp_v4_do_rcv+0x127/0x540 [ 592.020871] tcp_v4_rcv+0x1b4b/0x1bb0 [ 592.020871] ip_protocol_deliver_rcu+0x34/0x190 [ 592.020871] ip_local_deliver_finish+0x133/0x200 [ 592.020871] ip_local_deliver+0x11c/0x220 [ 592.020871] ip_sublist_rcv+0x543/0x600 [ 592.020871] ip_list_rcv+0x22f/0x2f0 [ 592.020871] __netif_receive_skb_list_core+0x4fa/0x530 [ 592.020871] netif_receive_skb_list_internal+0x3fb/0x590 [ 592.020871] napi_complete_done+0x12b/0x420 [ 592.020871] tg3_poll_msix+0x170/0x2f0 [ 592.020871] __napi_poll+0x1ee/0x2a0 [ 592.020871] net_rx_action+0x278/0x530 [ 592.020871] handle_softirqs+0x11a/0x380 [ 592.020871] __irq_exit_rcu+0xe9/0x160 [ 592.020871] common_interrupt+0xa1/0xd0 [ 592.020871] asm_common_interrupt+0x26/0x40 [ 592.020871] Freed by task 1365: [...] [ 592.020871] kfree+0x1bd/0x510 [ 592.020871] inet_sock_destruct+0x277/0x2f0 [ 592.020871] __sk_destruct+0x32c/0x360 [ 592.020871] inet_release+0x8d/0xf0 [ 592.020871] __sock_release+0x6c/0x140 [ 592.020871] sock_close+0x15/0x20 [ 592.020871] __fput+0x1ed/0x4c0 [ 592.020871] task_work_run+0xfa/0x170 [ 592.020871] do_exit+0x4ea/0x1270 [ 592.020871] do_group_exit+0x58/0xe0 [ 592.020871] __x64_sys_exit_group+0x2a/0x30 [ 592.020871] x64_sys_call+0x102c/0x1530 [ 592.020871] do_syscall_64+0x57/0x530 [ 592.020871] entry_SYSCALL_64_after_hwframe+0x76/0x7e [...] Conclusion The interaction between RSS and IPv4 fragmentation can be used to cause concurrent processing of incoming packets related to a single TCP flow; this can be relevant for triggering concurrency bugs in the network stack and should be taken into account when assessing severity and impact of such issues. Concurrency in the network stack can also be relevant for timing attacks; I will cover this topic in a later post.",
+      "tags": [
+        "research",
+        "has-CVE"
+      ],
+      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+      "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html"
+    },
+    {
       "appsec": true,
       "cves": [],
       "epss": null,
@@ -140,12 +140,12 @@
       "id": "2d753abba4fb4bb4",
       "kev": false,
       "published": "2026-12-12T17:00:00Z",
-      "score": 51.7,
+      "score": 51.5,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
         "watchlist:authentication bypass (+15)",
         "AppSec-relevant (+14)",
-        "recency (+7.7)"
+        "recency (+7.5)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -167,12 +167,12 @@
       "id": "e472bc36e7d27193",
       "kev": false,
       "published": "2026-12-17T19:01:34Z",
-      "score": 49.7,
+      "score": 49.4,
       "score_reasons": [
         "source:tl;dr sec (+8)",
         "watchlist:gitlab,xss,llm (+15)",
         "AppSec-relevant (+14)",
-        "recency (+12.7)"
+        "recency (+12.4)"
       ],
       "source": "tl;dr sec",
       "source_type": "news",
@@ -195,12 +195,12 @@
       "id": "6e4e7206c6f3c9b3",
       "kev": false,
       "published": "2026-12-18T17:30:39Z",
-      "score": 48.9,
+      "score": 48.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:pypi,python (+15)",
         "AppSec-relevant (+14)",
-        "recency (+13.9)"
+        "recency (+13.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -221,12 +221,12 @@
       "id": "b6a5c81b1db46370",
       "kev": false,
       "published": "2026-12-17T00:42:42Z",
-      "score": 46.8,
+      "score": 46.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:pypi,python (+15)",
         "AppSec-relevant (+14)",
-        "recency (+11.8)"
+        "recency (+11.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -274,12 +274,12 @@
       "id": "d87abc9440c368a1",
       "kev": false,
       "published": "2026-11-11T14:26:01Z",
-      "score": 44.4,
+      "score": 44.3,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
         "watchlist:xss (+15)",
         "AppSec-relevant (+14)",
-        "recency (+0.4)"
+        "recency (+0.3)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -432,12 +432,12 @@
       "id": "703ef2f1b626ca82",
       "kev": false,
       "published": "2026-12-10T15:30:00Z",
-      "score": 43.2,
+      "score": 43.1,
       "score_reasons": [
         "source:tl;dr sec (+8)",
         "watchlist:node.js,supply chain,php (+15)",
         "AppSec-relevant (+14)",
-        "recency (+6.2)"
+        "recency (+6.1)"
       ],
       "source": "tl;dr sec",
       "source_type": "news",
@@ -459,41 +459,15 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "95d2fbefdc7a2a19",
-      "kev": false,
-      "published": "2026-12-11T21:16:05Z",
-      "score": 42.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:graphql (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+7.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette-graphql 3.2a0 Optional integration with Datasette Agent. If you install datasette-graphql alongside Datasette Agent, the agent gains tools to help compose and test GraphQL queries. #110 Demonstrated in my latest advent video. Tags: datasette, graphql",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "web"
-      ],
-      "title": "datasette-graphql 3.2a0",
-      "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "be909f6192a6a33f",
       "kev": false,
       "published": "2026-12-11T23:52:35Z",
-      "score": 42.1,
+      "score": 42.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:graphql (+15)",
         "AppSec-relevant (+14)",
-        "recency (+7.1)"
+        "recency (+7.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -511,15 +485,41 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "95d2fbefdc7a2a19",
+      "kev": false,
+      "published": "2026-12-11T21:16:05Z",
+      "score": 41.9,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:graphql (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+6.9)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-graphql 3.2a0 Optional integration with Datasette Agent. If you install datasette-graphql alongside Datasette Agent, the agent gains tools to help compose and test GraphQL queries. #110 Demonstrated in my latest advent video. Tags: datasette, graphql",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "web"
+      ],
+      "title": "datasette-graphql 3.2a0",
+      "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "46b114c18c65e85c",
       "kev": false,
       "published": "2026-12-11T08:30:19Z",
-      "score": 41.7,
+      "score": 41.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:pypi,python (+15)",
         "AppSec-relevant (+14)",
-        "recency (+6.7)"
+        "recency (+6.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -745,12 +745,12 @@
       "id": "62b7034e3999b8ee",
       "kev": false,
       "published": "2026-12-04T01:14:49Z",
-      "score": 40.3,
+      "score": 40.2,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
         "watchlist:drupal (+15)",
         "AppSec-relevant (+14)",
-        "recency (+3.3)"
+        "recency (+3.2)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -806,12 +806,12 @@
       "id": "6915908be2f10b0b",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 40.0,
+      "score": 39.8,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
         "EPSS 0% (+0.1)",
         "watchlist:javascript,csrf (+15)",
-        "recency (+12.9)"
+        "recency (+12.7)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -834,11 +834,11 @@
       "id": "3ed586401aedb8a7",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 39.9,
+      "score": 39.7,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
         "watchlist:java (+15)",
-        "recency (+12.9)"
+        "recency (+12.7)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -861,11 +861,11 @@
       "id": "78892f74c6b5a50a",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 39.9,
+      "score": 39.7,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
         "watchlist:java (+15)",
-        "recency (+12.9)"
+        "recency (+12.7)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -892,11 +892,11 @@
       "id": "d5ab5eb9397f6f34",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 39.9,
+      "score": 39.7,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
         "watchlist:python (+15)",
-        "recency (+12.9)"
+        "recency (+12.7)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -948,32 +948,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "116517692a085bb9",
-      "kev": false,
-      "published": "2026-12-03T19:04:57Z",
-      "score": 38.2,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:graphql (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+3.2)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette-graphql 3.1a0 The most notable features in this release for the Datasette GraphQL API endpoint plugin: GraphQL queries now run as the signed-in actor, so they work on instances and tables that require authentication - whether the actor signed in with a cookie or an API token. #97 Upgraded the bundled GraphiQL from 1.5.1 to 4.1.2. #106 GraphiQL now sends queries to the correct endpoint when Datasette is running with a base_url, including in Datasette Lite. #106 Now requires Datasette 1.0a47 or later. Getting GraphiQL working with Datasette Lite was worthwhile because it means I can now link to live demos of different queries without needing to run a dedicated server. The README has links to those in a bunch of places now, for example this one. I had to bump to GraphiQL 4.1.2 but no later because GraphiQL versions 5 and 6 switch CodeMirror out for Monaco, and Monaco still doesn't have a good story for running on a mobile phone. Tags: datasette, graphql",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "web"
-      ],
-      "title": "datasette-graphql 3.1a0",
-      "url": "https://simonwillison.net/2026/Dec/3/datasette-graphql/"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "22341d7112ba24f8",
       "kev": false,
       "published": "2026-11-23T19:06:21Z",
@@ -994,6 +968,32 @@
       ],
       "title": "Between Two Nerds: Time for Five Eyes YOLO hacking",
       "url": "https://risky.biz/BTN191/"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "116517692a085bb9",
+      "kev": false,
+      "published": "2026-12-03T19:04:57Z",
+      "score": 38.1,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:graphql (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+3.1)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-graphql 3.1a0 The most notable features in this release for the Datasette GraphQL API endpoint plugin: GraphQL queries now run as the signed-in actor, so they work on instances and tables that require authentication - whether the actor signed in with a cookie or an API token. #97 Upgraded the bundled GraphiQL from 1.5.1 to 4.1.2. #106 GraphiQL now sends queries to the correct endpoint when Datasette is running with a base_url, including in Datasette Lite. #106 Now requires Datasette 1.0a47 or later. Getting GraphiQL working with Datasette Lite was worthwhile because it means I can now link to live demos of different queries without needing to run a dedicated server. The README has links to those in a bunch of places now, for example this one. I had to bump to GraphiQL 4.1.2 but no later because GraphiQL versions 5 and 6 switch CodeMirror out for Monaco, and Monaco still doesn't have a good story for running on a mobile phone. Tags: datasette, graphql",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "web"
+      ],
+      "title": "datasette-graphql 3.1a0",
+      "url": "https://simonwillison.net/2026/Dec/3/datasette-graphql/"
     },
     {
       "appsec": true,
@@ -1275,33 +1275,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "c0bf7e989bd98ad0",
-      "kev": false,
-      "published": "2026-11-29T23:58:09Z",
-      "score": 37.2,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:react,prompt injection (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+2.2)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April. We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build? What are the characteristics that matter? How do you make sure it's performant and secure and all of these things. These are all responsibilities of engineers. The only one that's sort of fading away is the ability to sit down and type out the code. And typing out the code is something which a lot of people really enjoy, that was their favorite parts of the job. [...] But the fact that I have those engineering skills is the reason I can operate these things so fast. I have trouble imagining a future in which somebody who's not technically engaged with what's going on, who isn't a specialist, is conjuring up software that's not just good for personal use but good for other people to use as well. And on fears of AI takeover (at 1:04:49: The one thing I don't think agents have is agency. That I still think is a uniquely human trait, where you think about your position in the world and what you want to change about the world, and why you want to change it, and you go and you get things going, you make things happen. And human agency is also the reason I'm not so scared about terrifying AI takeovers, because humans adapt. As a species, we are very, very good at adapting to what is going on. If AI stuff gets super scary, I think I trust human beings, both the ones who are directly involved in labs and just general society, to react to that in a way that counteracts the bad things that are happening. That's a very optimistic take on all of this. But I do think it's important to remember that stuff does not just happen to people, people happen to everything else. We covered a whole lot of ground in the episode. Here's the YouTube version: Here's a Claude-assisted index of other interesting topics we covered: 7:17 AI mania 11:00 The game that got fun overnight 14:33 Maybe robots don't need world models 17:15 Finding the beep in the box 22:38 Advice for building a game: Three.js, mobile-friendly, and Robot Love 28:14 The default moat is gone 34:18 Deep Blue: it doesn't get easier, you just get faster 37:10 The job is management now 40:26 Has any career been upended this quickly? 42:19 Mathematicians are having it worse 44:33 OpenAI accidentally hacking Hugging Face 49:25 The million fridges problem 52:59 The Challenger disaster that didn't happen: prompt injection 57:58 Predictions for 2027: speed 1:01:09 Recursive self-improvement is already happening 1:04:49 Agents don't have agency 1:06:32 Prediction check: 50% of engineers writing 95% of their code with AI (we're there, at least among the engineers I can observe) 1:08:19 Prediction check: mid-career engineers in the most trouble (not sure, it may be juniors instead) 1:10:08 Prediction check: kākāpō will have an outstanding breeding season (spectacular) Tags: youtube, ai, prompt-injection, generative-ai, llms, podcast-appearances, coding-agents, deep-blue, november-2025-inflection",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "AI-sec",
-        "web"
-      ],
-      "title": "Lenny's Podcast: Coding is solved—now what do we do?",
-      "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "2651c05b9f589774",
       "kev": false,
       "published": "2026-10-23T03:35:19Z",
@@ -1401,6 +1374,33 @@
       ],
       "title": "Srsly Risky Biz: Chinese AI can learn to love the West",
       "url": "https://risky.biz/SRB188/"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "c0bf7e989bd98ad0",
+      "kev": false,
+      "published": "2026-11-29T23:58:09Z",
+      "score": 37.1,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:react,prompt injection (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+2.1)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April. We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build? What are the characteristics that matter? How do you make sure it's performant and secure and all of these things. These are all responsibilities of engineers. The only one that's sort of fading away is the ability to sit down and type out the code. And typing out the code is something which a lot of people really enjoy, that was their favorite parts of the job. [...] But the fact that I have those engineering skills is the reason I can operate these things so fast. I have trouble imagining a future in which somebody who's not technically engaged with what's going on, who isn't a specialist, is conjuring up software that's not just good for personal use but good for other people to use as well. And on fears of AI takeover (at 1:04:49: The one thing I don't think agents have is agency. That I still think is a uniquely human trait, where you think about your position in the world and what you want to change about the world, and why you want to change it, and you go and you get things going, you make things happen. And human agency is also the reason I'm not so scared about terrifying AI takeovers, because humans adapt. As a species, we are very, very good at adapting to what is going on. If AI stuff gets super scary, I think I trust human beings, both the ones who are directly involved in labs and just general society, to react to that in a way that counteracts the bad things that are happening. That's a very optimistic take on all of this. But I do think it's important to remember that stuff does not just happen to people, people happen to everything else. We covered a whole lot of ground in the episode. Here's the YouTube version: Here's a Claude-assisted index of other interesting topics we covered: 7:17 AI mania 11:00 The game that got fun overnight 14:33 Maybe robots don't need world models 17:15 Finding the beep in the box 22:38 Advice for building a game: Three.js, mobile-friendly, and Robot Love 28:14 The default moat is gone 34:18 Deep Blue: it doesn't get easier, you just get faster 37:10 The job is management now 40:26 Has any career been upended this quickly? 42:19 Mathematicians are having it worse 44:33 OpenAI accidentally hacking Hugging Face 49:25 The million fridges problem 52:59 The Challenger disaster that didn't happen: prompt injection 57:58 Predictions for 2027: speed 1:01:09 Recursive self-improvement is already happening 1:04:49 Agents don't have agency 1:06:32 Prediction check: 50% of engineers writing 95% of their code with AI (we're there, at least among the engineers I can observe) 1:08:19 Prediction check: mid-career engineers in the most trouble (not sure, it may be juniors instead) 1:10:08 Prediction check: kākāpō will have an outstanding breeding season (spectacular) Tags: youtube, ai, prompt-injection, generative-ai, llms, podcast-appearances, coding-agents, deep-blue, november-2025-inflection",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "AI-sec",
+        "web"
+      ],
+      "title": "Lenny's Podcast: Coding is solved—now what do we do?",
+      "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/"
     },
     {
       "appsec": true,
@@ -2218,11 +2218,11 @@
       "id": "b229703c74cfc788",
       "kev": false,
       "published": "2026-12-11T11:02:56Z",
-      "score": 36.8,
+      "score": 36.6,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
         "watchlist:typescript (+15)",
-        "recency (+6.8)"
+        "recency (+6.6)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -2291,34 +2291,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "5fa42ecadbea615e",
-      "kev": false,
-      "published": "2026-11-17T22:52:29Z",
-      "score": 35.7,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:node.js,python,prompt injection (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+0.7)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "External sandboxes for coding agents I've been exploring new ways to sandbox code that is executed by agents, with a focus on making it safer to try out local models without worrying that a mistake or prompt injection attack might cause them to take damaging actions on a machine. I worked on this project with Prime Radiant, the AI research lab behind Superpowers and other projects. My post on the Prime Radiant blog introduces the external sandbox pattern, where code executed by the agent runs inside a dedicated sandbox while the agent itself lives outside of that sandbox. To demonstrate this pattern we've released three sandbox server implementations: external-sandbox-v86 runs a Node.js server which then uses v86 to run Alpine Linux inside WebAssembly. external-sandbox-container is a Python web server which runs the sandbox in Alpine Linux inside an Apple Containers instance. external-sandbox-quicksand is another Python web server, this time using Microsoft's Quicksand sandboxing library, which bundles QEMU and Alpine Linux in a Python package! Each of these implementations offers the same localhost API. You can then configure Pi, Claude Code, or Codex to send API calls to that sandbox any time they want to execute code. The sandboxes also include an optional HTTP/HTTPS allow-list proxy, so you can control exactly which hosts your agent's code is allowed to communicate with - plus a credential replacement mechanism to make authenticated API calls without sharing a secret with the agent. Here's the UI you can use to reconfigure that proxy while the sandbox is still running: I continue to be fascinated by the challenge of safely running untrusted code. This external sandbox pattern provides a neat way to experiment with different approaches. Tags: sandboxing, security, ai, webassembly, generative-ai, llms, coding-agents, claude-code, codex, pi",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "AI-sec",
-        "npm",
-        "pypi"
-      ],
-      "title": "External sandboxes for coding agents",
-      "url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "41af2268db8dcd8f",
       "kev": false,
       "published": "2026-11-17T16:48:33Z",
@@ -2339,6 +2311,34 @@
       ],
       "title": "Running the full server-side Datasette Python app in the browser with service workers and Pyodide",
       "url": "https://simonwillison.net/2026/Nov/17/datasette-lite/"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "5fa42ecadbea615e",
+      "kev": false,
+      "published": "2026-11-17T22:52:29Z",
+      "score": 35.6,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:node.js,python,prompt injection (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+0.6)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "External sandboxes for coding agents I've been exploring new ways to sandbox code that is executed by agents, with a focus on making it safer to try out local models without worrying that a mistake or prompt injection attack might cause them to take damaging actions on a machine. I worked on this project with Prime Radiant, the AI research lab behind Superpowers and other projects. My post on the Prime Radiant blog introduces the external sandbox pattern, where code executed by the agent runs inside a dedicated sandbox while the agent itself lives outside of that sandbox. To demonstrate this pattern we've released three sandbox server implementations: external-sandbox-v86 runs a Node.js server which then uses v86 to run Alpine Linux inside WebAssembly. external-sandbox-container is a Python web server which runs the sandbox in Alpine Linux inside an Apple Containers instance. external-sandbox-quicksand is another Python web server, this time using Microsoft's Quicksand sandboxing library, which bundles QEMU and Alpine Linux in a Python package! Each of these implementations offers the same localhost API. You can then configure Pi, Claude Code, or Codex to send API calls to that sandbox any time they want to execute code. The sandboxes also include an optional HTTP/HTTPS allow-list proxy, so you can control exactly which hosts your agent's code is allowed to communicate with - plus a credential replacement mechanism to make authenticated API calls without sharing a secret with the agent. Here's the UI you can use to reconfigure that proxy while the sandbox is still running: I continue to be fascinated by the challenge of safely running untrusted code. This external sandbox pattern provides a neat way to experiment with different approaches. Tags: sandboxing, security, ai, webassembly, generative-ai, llms, coding-agents, claude-code, codex, pi",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "AI-sec",
+        "npm",
+        "pypi"
+      ],
+      "title": "External sandboxes for coding agents",
+      "url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/"
     },
     {
       "appsec": true,
@@ -2478,11 +2478,11 @@
       "id": "1275be115e2aebaf",
       "kev": false,
       "published": "2026-12-18T07:10:13Z",
-      "score": 34.3,
+      "score": 34.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+13.3)"
+        "recency (+13.1)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2620,11 +2620,11 @@
       "id": "1a13af0d35924460",
       "kev": false,
       "published": "2026-12-13T22:16:51Z",
-      "score": 29.6,
+      "score": 29.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python,javascript (+15)",
-        "recency (+8.6)"
+        "recency (+8.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2643,11 +2643,11 @@
       "id": "7edce3b2ed019e99",
       "kev": false,
       "published": "2026-12-11T22:30:41Z",
-      "score": 28.1,
+      "score": 28.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+7.1)"
+        "recency (+7.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2667,10 +2667,10 @@
       "id": "0be4ec3e066a8ca8",
       "kev": false,
       "published": "2026-12-17T13:56:31Z",
-      "score": 27.4,
+      "score": 27.2,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
-        "recency (+12.4)"
+        "recency (+12.2)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -2715,11 +2715,11 @@
       "id": "b3db4a4967aa72a0",
       "kev": false,
       "published": "2026-12-10T01:39:20Z",
-      "score": 26.9,
+      "score": 26.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python (+15)",
-        "recency (+5.9)"
+        "recency (+5.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2738,11 +2738,11 @@
       "id": "563671dac0d90e13",
       "kev": false,
       "published": "2026-12-09T22:49:53Z",
-      "score": 26.8,
+      "score": 26.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:javascript,llm (+15)",
-        "recency (+5.8)"
+        "recency (+5.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2762,11 +2762,11 @@
       "id": "e8f61dd2e04ef68d",
       "kev": false,
       "published": "2026-12-09T04:01:29Z",
-      "score": 26.4,
+      "score": 26.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:curl (+15)",
-        "recency (+5.4)"
+        "recency (+5.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2785,11 +2785,11 @@
       "id": "7bec7de180ab2533",
       "kev": false,
       "published": "2026-12-07T23:57:32Z",
-      "score": 25.8,
+      "score": 25.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python,llm (+15)",
-        "recency (+4.8)"
+        "recency (+4.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2809,11 +2809,11 @@
       "id": "48c7b745fd27d0bd",
       "kev": false,
       "published": "2026-12-07T07:03:41Z",
-      "score": 25.5,
+      "score": 25.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+4.5)"
+        "recency (+4.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2833,11 +2833,11 @@
       "id": "8b30f8cbe00afd0d",
       "kev": false,
       "published": "2026-12-07T05:33:18Z",
-      "score": 25.5,
+      "score": 25.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+4.5)"
+        "recency (+4.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2857,11 +2857,11 @@
       "id": "11ed8b3805c79258",
       "kev": false,
       "published": "2026-12-07T02:22:36Z",
-      "score": 25.4,
+      "score": 25.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python (+15)",
-        "recency (+4.4)"
+        "recency (+4.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2880,11 +2880,11 @@
       "id": "4bb6ad7a92fe55c0",
       "kev": false,
       "published": "2026-12-06T21:40:29Z",
-      "score": 25.3,
+      "score": 25.2,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:javascript (+15)",
-        "recency (+4.3)"
+        "recency (+4.2)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2897,6 +2897,30 @@
     },
     {
       "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "b5abf6ebfc29b575",
+      "kev": false,
+      "published": "2026-12-05T23:12:52Z",
+      "score": 24.8,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:llm (+15)",
+        "recency (+3.8)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-llm 0.2a0 Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM. datasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can configure an API key like this: datasette llm keys set openai # Paste key here Previously you needed to use LLM directly, but if you had installed Datasette using Homebrew or uv tool install datasette followed by the plugin then LLM would not be on your $PATH. Tags: llm, datasette, generative-ai, datasette-agent, ai, llms",
+      "tags": [
+        "watchlist",
+        "AI-sec"
+      ],
+      "title": "datasette-llm 0.2a0",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/"
+    },
+    {
+      "appsec": false,
       "cves": [
         "CVE-2026-140108"
       ],
@@ -2905,10 +2929,10 @@
       "id": "6b85ddf28d0a2477",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 24.9,
+      "score": 24.7,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
-        "recency (+12.9)"
+        "recency (+12.7)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -2925,38 +2949,14 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "b5abf6ebfc29b575",
-      "kev": false,
-      "published": "2026-12-05T23:12:52Z",
-      "score": 24.9,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:llm (+15)",
-        "recency (+3.9)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette-llm 0.2a0 Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM. datasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can configure an API key like this: datasette llm keys set openai # Paste key here Previously you needed to use LLM directly, but if you had installed Datasette using Homebrew or uv tool install datasette followed by the plugin then LLM would not be on your $PATH. Tags: llm, datasette, generative-ai, datasette-agent, ai, llms",
-      "tags": [
-        "watchlist",
-        "AI-sec"
-      ],
-      "title": "datasette-llm 0.2a0",
-      "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "96a154c5ec9b1295",
       "kev": false,
       "published": "2026-12-04T23:34:10Z",
-      "score": 24.6,
+      "score": 24.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python (+15)",
-        "recency (+3.6)"
+        "recency (+3.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2975,11 +2975,11 @@
       "id": "e08cb388f2cf4fe6",
       "kev": false,
       "published": "2026-12-04T23:54:46Z",
-      "score": 24.6,
+      "score": 24.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python (+15)",
-        "recency (+3.6)"
+        "recency (+3.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2998,11 +2998,11 @@
       "id": "60dc47fc8338a3fe",
       "kev": false,
       "published": "2026-12-04T18:48:52Z",
-      "score": 24.5,
+      "score": 24.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+3.5)"
+        "recency (+3.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -3232,30 +3232,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "0787798c0405a246",
-      "kev": false,
-      "published": "2026-11-17T22:38:52Z",
-      "score": 21.7,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:llm (+15)",
-        "recency (+0.7)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "GPT‑6.2 Astra and GPT‑6.2 Sol OpenAI: We’re introducing GPT‑6.2 Astra, our new frontier model for your hardest projects, and GPT‑6.2 Sol, our efficient, versatile model for everyday work. They're available in the API as gpt-6.2-astra and gpt-6.2-sol. I shipped LLM 0.38 with support for the new models. 6.2 Astra is 80% of the price of 6 Astra - $8/MTok input and $40/MTok output, the same price as Claude Fable 5.2 (which was also 80% of its predecessor). 6 Astra and Fable 5 were both $10/$50. The cached price is an even bigger discount - $0.40/million compared to $1/million for the older model. This is great news for longer running agentic sessions. GPT-6.2 Sol is the same $2/$10 price as 6.1 Sol and 6 Sol - which are half the price of GPT-5.6 Sol ($4/$20). Here are the pelicans for GPT-6.2 Sol and for GPT-6.2 Astra. The 6.2 Astra max pelican looks like this: I have a full comparison grid here, but here's how the high/xhigh/max pelicans compare with the previous Sol and Astra releases: I also ran my most recent benchmark prompt against the two models, using \"Ultra' effort levels in the Codex CLI: Make a three js animation where yonkers stands up as a big mech (cool stand up motion) and stomps around manhattan and queens and Brooklyn, use openstreetmap mapping data Here's Sol and here's Astra. Neither of them did a good enough job of morphing Yonkers into a big mech, at least in comparison to Claude Fable 5.2 and Gemini 4 Carbon. This video showing the Astra and Sol animations playing out at the same time: I created that video using GPT-6.2 Astra (Ultra) in the Codex desktop app by prompting: https://static.simonwillison.net/static/2026/yonkers-gpt-6.2-astra-ultra/index.html and https://static.simonwillison.net/static/2026/yonkers-gpt-6.2-sol-ultra/index.html are two videos of the same thing by two different models I need a video of the first 10 seconds where the top half of the video plays the first and the bottom half plays the second I need an overlaid label of \"GPT-6.2 Astra\" on the top half and \"GPT-6.2 Sol\" on the bottom half. These labels should be tastefully positioned. Make the video square and 2000x2000 pixels Then later: OK make it 20s Here's the exported transcript. The buzz around these new models is mixed at the moment. Astra 6.2 isn't scoring quite as high as Fable 5.2 on various benchmarks, and I've seen a few complaints that its communication style can be confusing. Theo Browne's review (in the form of a feedback letter he sent OpenAI during pre-release) has this useful example: When this model is working on long tasks, it can pull in a lot of subagents and manage them pretty well. It will then proceed to randomly ask you some weird internal implementation detail bullshit that you could not under any earthly circumstance understand, much less have input on. I sent \"/goal make a new level for Outer Wilds\". 2 hours in, it's \"blocked\" because it wanted to ask me \"does r24's reviewer write it's clips to 24_g521.mp4 or 24_p11.mp4?\" Tags: ai, openai, generative-ai, llms, llm-pricing, pelican-riding-a-bicycle, llm-release, theo-browne, gpt, yonkers-rising",
-      "tags": [
-        "watchlist",
-        "AI-sec"
-      ],
-      "title": "GPT‑6.2 Astra and GPT‑6.2 Sol",
-      "url": "https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "8b1775bc017f8b07",
       "kev": false,
       "published": "2026-11-18T23:59:20Z",
@@ -3297,6 +3273,30 @@
       ],
       "title": "Quoting Daniel Stenberg",
       "url": "https://simonwillison.net/2026/Nov/18/daniel-stenberg/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "0787798c0405a246",
+      "kev": false,
+      "published": "2026-11-17T22:38:52Z",
+      "score": 21.6,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:llm (+15)",
+        "recency (+0.6)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "GPT‑6.2 Astra and GPT‑6.2 Sol OpenAI: We’re introducing GPT‑6.2 Astra, our new frontier model for your hardest projects, and GPT‑6.2 Sol, our efficient, versatile model for everyday work. They're available in the API as gpt-6.2-astra and gpt-6.2-sol. I shipped LLM 0.38 with support for the new models. 6.2 Astra is 80% of the price of 6 Astra - $8/MTok input and $40/MTok output, the same price as Claude Fable 5.2 (which was also 80% of its predecessor). 6 Astra and Fable 5 were both $10/$50. The cached price is an even bigger discount - $0.40/million compared to $1/million for the older model. This is great news for longer running agentic sessions. GPT-6.2 Sol is the same $2/$10 price as 6.1 Sol and 6 Sol - which are half the price of GPT-5.6 Sol ($4/$20). Here are the pelicans for GPT-6.2 Sol and for GPT-6.2 Astra. The 6.2 Astra max pelican looks like this: I have a full comparison grid here, but here's how the high/xhigh/max pelicans compare with the previous Sol and Astra releases: I also ran my most recent benchmark prompt against the two models, using \"Ultra' effort levels in the Codex CLI: Make a three js animation where yonkers stands up as a big mech (cool stand up motion) and stomps around manhattan and queens and Brooklyn, use openstreetmap mapping data Here's Sol and here's Astra. Neither of them did a good enough job of morphing Yonkers into a big mech, at least in comparison to Claude Fable 5.2 and Gemini 4 Carbon. This video showing the Astra and Sol animations playing out at the same time: I created that video using GPT-6.2 Astra (Ultra) in the Codex desktop app by prompting: https://static.simonwillison.net/static/2026/yonkers-gpt-6.2-astra-ultra/index.html and https://static.simonwillison.net/static/2026/yonkers-gpt-6.2-sol-ultra/index.html are two videos of the same thing by two different models I need a video of the first 10 seconds where the top half of the video plays the first and the bottom half plays the second I need an overlaid label of \"GPT-6.2 Astra\" on the top half and \"GPT-6.2 Sol\" on the bottom half. These labels should be tastefully positioned. Make the video square and 2000x2000 pixels Then later: OK make it 20s Here's the exported transcript. The buzz around these new models is mixed at the moment. Astra 6.2 isn't scoring quite as high as Fable 5.2 on various benchmarks, and I've seen a few complaints that its communication style can be confusing. Theo Browne's review (in the form of a feedback letter he sent OpenAI during pre-release) has this useful example: When this model is working on long tasks, it can pull in a lot of subagents and manage them pretty well. It will then proceed to randomly ask you some weird internal implementation detail bullshit that you could not under any earthly circumstance understand, much less have input on. I sent \"/goal make a new level for Outer Wilds\". 2 hours in, it's \"blocked\" because it wanted to ask me \"does r24's reviewer write it's clips to 24_g521.mp4 or 24_p11.mp4?\" Tags: ai, openai, generative-ai, llms, llm-pricing, pelican-riding-a-bicycle, llm-release, theo-browne, gpt, yonkers-rising",
+      "tags": [
+        "watchlist",
+        "AI-sec"
+      ],
+      "title": "GPT‑6.2 Astra and GPT‑6.2 Sol",
+      "url": "https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/"
     },
     {
       "appsec": false,
@@ -3491,30 +3491,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "785dfe74cb1c9046",
-      "kev": false,
-      "published": "2026-11-11T17:19:52Z",
-      "score": 21.4,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:llm (+15)",
-        "recency (+0.4)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: llm 0.37.2 Fixes a security issue reported by Daniel de Araujo in GHSA-v9h7-jj4g-f862 and GHSA-r639-rr7r-x72w. LLM has a mechanism called extra-openai-models.yaml - now managed by the new-in-0.37 llm openai endpoint add command - for using LLM with OpenAI-compatible API endpoints from other providers. Daniel reported two ways this could accidentally send your configured OpenAI API key to one of those providers: if the key named by api_key_name had never been stored, or if a responses: true model was run with -o chat_completions 1. Tags: projects, security, llm, releases",
-      "tags": [
-        "watchlist",
-        "AI-sec"
-      ],
-      "title": "llm 0.37.2",
-      "url": "https://simonwillison.net/2026/Nov/11/llm/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "b73209306c9412bd",
       "kev": false,
       "published": "2026-11-12T22:55:19Z",
@@ -3633,6 +3609,30 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "785dfe74cb1c9046",
+      "kev": false,
+      "published": "2026-11-11T17:19:52Z",
+      "score": 21.3,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:llm (+15)",
+        "recency (+0.3)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: llm 0.37.2 Fixes a security issue reported by Daniel de Araujo in GHSA-v9h7-jj4g-f862 and GHSA-r639-rr7r-x72w. LLM has a mechanism called extra-openai-models.yaml - now managed by the new-in-0.37 llm openai endpoint add command - for using LLM with OpenAI-compatible API endpoints from other providers. Daniel reported two ways this could accidentally send your configured OpenAI API key to one of those providers: if the key named by api_key_name had never been stored, or if a responses: true model was run with -o chat_completions 1. Tags: projects, security, llm, releases",
+      "tags": [
+        "watchlist",
+        "AI-sec"
+      ],
+      "title": "llm 0.37.2",
+      "url": "https://simonwillison.net/2026/Nov/11/llm/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "7976b553b90c8592",
       "kev": false,
       "published": "2026-11-09T23:58:46Z",
@@ -3729,26 +3729,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "8e30afdbfa817cc8",
-      "kev": false,
-      "published": "2026-12-18T04:02:10Z",
-      "score": 21.2,
-      "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "recency (+13.2)"
-      ],
-      "source": "Risky Bulletin",
-      "source_type": "news",
-      "summary": "Your fancy keyboard might get you hacked, a Dutch STI testing service goes offline after a hack, Google releases its Gemini Titanium cyber model, and Candiru vibe-codes a WeChat exploit. Show notes Risky Bulletin: Your fancy keyboard may get you pwned",
-      "tags": [],
-      "title": "Risky Bulletin: Your fancy keyboard may get you pwned",
-      "url": "https://risky.biz/RBNEWS648/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "950aded5fa9d1987",
       "kev": false,
       "published": "2026-11-03T16:29:48Z",
@@ -3767,30 +3747,6 @@
       ],
       "title": "Qwen 3.8 27B on my laptop can interpret model weights, too",
       "url": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "a7779c14f4a1edde",
-      "kev": false,
-      "published": "2026-11-02T23:49:30Z",
-      "score": 21.2,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:python,llm (+15)",
-        "recency (+0.2)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: llm 0.37 There's a lot of stuff in this new release of my LLM CLI tool and Python library, representing around two months of accumulated features and fixes. I added gpt-6.1-sol and gpt-6.1-terra, plus a new llm openai endpoint add command to make it easier to configure additional models that use OpenAI-compatible endpoints. I switched the default model (if you have not set your own default) to gpt-6-luna - half the price of the previous default, gpt-5.6-luna. LLM's support for embeddings now accepts that different binary content may have different content-type - necessary for models like Gemini Embedding 2, which can embed text, audio, images, and video. A lot of open source maintainers complain about a flood of AI-assisted PRs. LLM is my project that has been most affected by this and, to be honest, I'm not finding it to be a problem. That's mainly because I have Opus 5.5 or GPT-6 Astra help me with triage to spot the most useful fixes! This release includes fixes from 12 authors - almost all AI-assisted - and the burden of reviewing them wasn't nearly as great as I expected. I really see them as bug reports with attached examples - sometimes I land them, sometimes I implement my own fix. So thanks to 0d00ciallo0721, ac1982, Allen Flux, Bian Yuhan, Bishop Kammeraad, Chen Yufeiyang, Christopher Krah, Ethan Stoner, Jiachen Xie, Olamide Faniyan, Sharat Chandra Sai Boddu, nosmile99 for helping out with (or spending tokens on) this release! Tags: open-source, llm, generative-ai, projects, ai, embeddings, llms, annotated-release-notes",
-      "tags": [
-        "watchlist",
-        "AI-sec"
-      ],
-      "title": "llm 0.37",
-      "url": "https://simonwillison.net/2026/Nov/2/llm/"
     },
     {
       "appsec": false,
@@ -3957,6 +3913,30 @@
       ],
       "title": "If in doubt, delete the uv.lock file",
       "url": "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "a7779c14f4a1edde",
+      "kev": false,
+      "published": "2026-11-02T23:49:30Z",
+      "score": 21.1,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:python,llm (+15)",
+        "recency (+0.1)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: llm 0.37 There's a lot of stuff in this new release of my LLM CLI tool and Python library, representing around two months of accumulated features and fixes. I added gpt-6.1-sol and gpt-6.1-terra, plus a new llm openai endpoint add command to make it easier to configure additional models that use OpenAI-compatible endpoints. I switched the default model (if you have not set your own default) to gpt-6-luna - half the price of the previous default, gpt-5.6-luna. LLM's support for embeddings now accepts that different binary content may have different content-type - necessary for models like Gemini Embedding 2, which can embed text, audio, images, and video. A lot of open source maintainers complain about a flood of AI-assisted PRs. LLM is my project that has been most affected by this and, to be honest, I'm not finding it to be a problem. That's mainly because I have Opus 5.5 or GPT-6 Astra help me with triage to spot the most useful fixes! This release includes fixes from 12 authors - almost all AI-assisted - and the burden of reviewing them wasn't nearly as great as I expected. I really see them as bug reports with attached examples - sometimes I land them, sometimes I implement my own fix. So thanks to 0d00ciallo0721, ac1982, Allen Flux, Bian Yuhan, Bishop Kammeraad, Chen Yufeiyang, Christopher Krah, Ethan Stoner, Jiachen Xie, Olamide Faniyan, Sharat Chandra Sai Boddu, nosmile99 for helping out with (or spending tokens on) this release! Tags: open-source, llm, generative-ai, projects, ai, embeddings, llms, annotated-release-notes",
+      "tags": [
+        "watchlist",
+        "AI-sec"
+      ],
+      "title": "llm 0.37",
+      "url": "https://simonwillison.net/2026/Nov/2/llm/"
     },
     {
       "appsec": false,
@@ -4215,20 +4195,20 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "91228a805425e99c",
+      "id": "8e30afdbfa817cc8",
       "kev": false,
-      "published": "2026-12-18T21:31:00Z",
-      "score": 20.1,
+      "published": "2026-12-18T04:02:10Z",
+      "score": 20.9,
       "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+14.1)"
+        "source:Risky Bulletin (+8)",
+        "recency (+12.9)"
       ],
-      "source": "Simon Willison",
+      "source": "Risky Bulletin",
       "source_type": "news",
-      "summary": "Search open data portals and import data into Datasette (Datasette Advent Day 18) Two new plugins for Datasette Advent today: datasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table datasette-open-data-search searches Socrata government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports. You can try them out directly in Datasette Lite in your browser. Tags: open-data, youtube, datasette, datasette-lite",
+      "summary": "Your fancy keyboard might get you hacked, a Dutch STI testing service goes offline after a hack, Google releases its Gemini Titanium cyber model, and Candiru vibe-codes a WeChat exploit. Show notes Risky Bulletin: Your fancy keyboard may get you pwned",
       "tags": [],
-      "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
-      "url": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/"
+      "title": "Risky Bulletin: Your fancy keyboard may get you pwned",
+      "url": "https://risky.biz/RBNEWS648/"
     },
     {
       "appsec": false,
@@ -4238,10 +4218,10 @@
       "id": "c43fc9298767504a",
       "kev": false,
       "published": "2026-12-08T14:28:00Z",
-      "score": 20.1,
+      "score": 20.0,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
-        "recency (+5.1)"
+        "recency (+5.0)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -4257,20 +4237,20 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "f506d4876bec2bb9",
+      "id": "91228a805425e99c",
       "kev": false,
-      "published": "2026-12-18T19:58:31Z",
-      "score": 20.1,
+      "published": "2026-12-18T21:31:00Z",
+      "score": 19.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+14.1)"
+        "recency (+13.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
-      "summary": "Release: datasette-import-from-url 0.1a1 The other of the two new plugins demonstrated in today's advent video. Tags: datasette",
+      "summary": "Search open data portals and import data into Datasette (Datasette Advent Day 18) Two new plugins for Datasette Advent today: datasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table datasette-open-data-search searches Socrata government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports. You can try them out directly in Datasette Lite in your browser. Tags: open-data, youtube, datasette, datasette-lite",
       "tags": [],
-      "title": "datasette-import-from-url 0.1a1",
-      "url": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/"
+      "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
+      "url": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/"
     },
     {
       "appsec": false,
@@ -4280,10 +4260,10 @@
       "id": "c08c3baadaeec02e",
       "kev": false,
       "published": "2026-12-18T19:54:46Z",
-      "score": 20.0,
+      "score": 19.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+14.0)"
+        "recency (+13.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4297,13 +4277,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "f506d4876bec2bb9",
+      "kev": false,
+      "published": "2026-12-18T19:58:31Z",
+      "score": 19.8,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+13.8)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-import-from-url 0.1a1 The other of the two new plugins demonstrated in today's advent video. Tags: datasette",
+      "tags": [],
+      "title": "datasette-import-from-url 0.1a1",
+      "url": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "297c20dababf550d",
       "kev": false,
       "published": "2026-12-17T01:57:02Z",
-      "score": 19.8,
+      "score": 19.6,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+11.8)"
+        "recency (+11.6)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -4320,10 +4320,10 @@
       "id": "d59d2c20300e22f5",
       "kev": false,
       "published": "2026-12-18T15:33:37Z",
-      "score": 19.8,
+      "score": 19.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+13.8)"
+        "recency (+13.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4340,10 +4340,10 @@
       "id": "33aa2d1e03866851",
       "kev": false,
       "published": "2026-12-18T08:03:51Z",
-      "score": 19.4,
+      "score": 19.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+13.4)"
+        "recency (+13.1)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4351,26 +4351,6 @@
       "tags": [],
       "title": "Quoting Hang Xu",
       "url": "https://simonwillison.net/2026/Dec/18/hang-xu/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "8263b889fd6eab4c",
-      "kev": false,
-      "published": "2026-12-18T00:27:27Z",
-      "score": 19.0,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+13.0)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and set them down, one after the other, until finally, maybe, they’ve got something good enough to send out into the world … only to lose their shot at an audience, recognition, their big break, to someone who prompted ChatGPT for some hollow piece of polished slop. The victims, too, are readers, who trust the gatekeepers at journals and publishing houses to exhibit genuine literary taste. And, of course, the victims include the literary establishment itself, which may discover that readers’ trust, once undermined, will not be so easily regained. — Gilad Edelman, The Literary Industry Is Destroying Its Own Credibility Tags: ai-ethics, ai, llms, writing, ai-misuse, generative-ai",
-      "tags": [],
-      "title": "Quoting Gilad Edelman",
-      "url": "https://simonwillison.net/2026/Dec/18/gilad-edelman/"
     },
     {
       "appsec": false,
@@ -4402,13 +4382,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "8263b889fd6eab4c",
+      "kev": false,
+      "published": "2026-12-18T00:27:27Z",
+      "score": 18.7,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+12.7)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and set them down, one after the other, until finally, maybe, they’ve got something good enough to send out into the world … only to lose their shot at an audience, recognition, their big break, to someone who prompted ChatGPT for some hollow piece of polished slop. The victims, too, are readers, who trust the gatekeepers at journals and publishing houses to exhibit genuine literary taste. And, of course, the victims include the literary establishment itself, which may discover that readers’ trust, once undermined, will not be so easily regained. — Gilad Edelman, The Literary Industry Is Destroying Its Own Credibility Tags: ai-ethics, ai, llms, writing, ai-misuse, generative-ai",
+      "tags": [],
+      "title": "Quoting Gilad Edelman",
+      "url": "https://simonwillison.net/2026/Dec/18/gilad-edelman/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "b70ce20aebeeeef0",
       "kev": false,
       "published": "2026-12-17T22:32:19Z",
-      "score": 18.9,
+      "score": 18.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+12.9)"
+        "recency (+12.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4422,33 +4422,13 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "9146d4733ffe6c39",
-      "kev": false,
-      "published": "2026-12-17T21:14:21Z",
-      "score": 18.8,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+12.8)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17) Today's Datasette Advent video is the first by a guest presenter: frequent collaborator Alex Garcia demonstrates his collaborative document editing plugin for Datasette, Datasette Paper. This is a really neat plugin! You can edit markdown documents (with multiple authors active at the same time), and you can also drop custom Datasette widgets into the document. Paste in the URL to a filtered table and that table will be embedded in the document, or use slash commands to add custom SQL queries. The video ends by showing a custom embed plugin that adds a custom Leaflet-powered view of a row stored in the earthquakes table: Tags: youtube, markdown, datasette, alex-garcia",
-      "tags": [],
-      "title": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)",
-      "url": "https://simonwillison.net/2026/Dec/17/datasette-paper/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "feed24835a435179",
       "kev": false,
       "published": "2026-12-16T05:11:27Z",
-      "score": 18.8,
+      "score": 18.6,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+10.8)"
+        "recency (+10.6)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -4456,6 +4436,26 @@
       "tags": [],
       "title": "Risky Bulletin: EU and UK issue fresh cyber sanctions",
       "url": "https://risky.biz/RBNEWS647/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "9146d4733ffe6c39",
+      "kev": false,
+      "published": "2026-12-17T21:14:21Z",
+      "score": 18.5,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+12.5)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17) Today's Datasette Advent video is the first by a guest presenter: frequent collaborator Alex Garcia demonstrates his collaborative document editing plugin for Datasette, Datasette Paper. This is a really neat plugin! You can edit markdown documents (with multiple authors active at the same time), and you can also drop custom Datasette widgets into the document. Paste in the URL to a filtered table and that table will be embedded in the document, or use slash commands to add custom SQL queries. The video ends by showing a custom embed plugin that adds a custom Leaflet-powered view of a row stored in the earthquakes table: Tags: youtube, markdown, datasette, alex-garcia",
+      "tags": [],
+      "title": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)",
+      "url": "https://simonwillison.net/2026/Dec/17/datasette-paper/"
     },
     {
       "appsec": false,
@@ -4513,10 +4513,10 @@
       "id": "ad9ded153487f8d9",
       "kev": false,
       "published": "2026-12-17T01:02:01Z",
-      "score": 17.8,
+      "score": 17.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+11.8)"
+        "recency (+11.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4533,10 +4533,10 @@
       "id": "87600ee8107276de",
       "kev": false,
       "published": "2026-12-16T22:37:40Z",
-      "score": 17.7,
+      "score": 17.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+11.7)"
+        "recency (+11.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4553,26 +4553,6 @@
       "id": "ae5960e14690cf1c",
       "kev": false,
       "published": "2026-12-16T22:17:40Z",
-      "score": 17.6,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+11.6)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "xkcd 3338: Internet Friends Today's xkcd is beautiful, and worth spending some time with (it's a long one). Via Lobste.rs Tags: internet-history, xkcd, ai, generative-ai, llms",
-      "tags": [],
-      "title": "xkcd 3338: Internet Friends",
-      "url": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "65096a0d5fd512a0",
-      "kev": false,
-      "published": "2026-12-16T16:35:00Z",
       "score": 17.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
@@ -4580,30 +4560,10 @@
       ],
       "source": "Simon Willison",
       "source_type": "news",
-      "summary": "California Brown Pelican, in Pillar Point Harbor, CA, USIt's bad news that we still have these glorious pelicans on our local beaches at this time of year. Ocean conditions mean food is scarce, and these birds should have returned to the south end of their range for breeding season. International Bird Rescue wrote about this in A Tough Winter for Brown Pelicans Amid an Already Difficult Year for Seabirds. They have a large number of pelican patients right now, and would appreciate your financial support. Tags: wildlife",
+      "summary": "xkcd 3338: Internet Friends Today's xkcd is beautiful, and worth spending some time with (it's a long one). Via Lobste.rs Tags: internet-history, xkcd, ai, generative-ai, llms",
       "tags": [],
-      "title": "California Brown Pelican",
-      "url": "https://simonwillison.net/2026/Dec/16/sighting-420517649/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "70ded8359c56dfd5",
-      "kev": false,
-      "published": "2026-12-14T19:32:32Z",
-      "score": 17.4,
-      "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "recency (+9.4)"
-      ],
-      "source": "Risky Bulletin",
-      "source_type": "news",
-      "summary": "In this edition of Between Two Nerds Tom Uren and The Grugq discuss “agent pathologies”, the inherent properties of LLMs that makes agentic hacking frameworks susceptible to being detected or misled. This epsiode is also available on YouTube. Show notes Eyal Sela on hundreds of AI attacks",
-      "tags": [],
-      "title": "Between Two Nerds: AI hacker pathologies",
-      "url": "https://risky.biz/BTN194/"
+      "title": "xkcd 3338: Internet Friends",
+      "url": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/"
     },
     {
       "appsec": false,
@@ -4632,13 +4592,53 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "70ded8359c56dfd5",
+      "kev": false,
+      "published": "2026-12-14T19:32:32Z",
+      "score": 17.2,
+      "score_reasons": [
+        "source:Risky Bulletin (+8)",
+        "recency (+9.2)"
+      ],
+      "source": "Risky Bulletin",
+      "source_type": "news",
+      "summary": "In this edition of Between Two Nerds Tom Uren and The Grugq discuss “agent pathologies”, the inherent properties of LLMs that makes agentic hacking frameworks susceptible to being detected or misled. This epsiode is also available on YouTube. Show notes Eyal Sela on hundreds of AI attacks",
+      "tags": [],
+      "title": "Between Two Nerds: AI hacker pathologies",
+      "url": "https://risky.biz/BTN194/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "65096a0d5fd512a0",
+      "kev": false,
+      "published": "2026-12-16T16:35:00Z",
+      "score": 17.1,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+11.1)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "California Brown Pelican, in Pillar Point Harbor, CA, USIt's bad news that we still have these glorious pelicans on our local beaches at this time of year. Ocean conditions mean food is scarce, and these birds should have returned to the south end of their range for breeding season. International Bird Rescue wrote about this in A Tough Winter for Brown Pelicans Amid an Already Difficult Year for Seabirds. They have a large number of pelican patients right now, and would appreciate your financial support. Tags: wildlife",
+      "tags": [],
+      "title": "California Brown Pelican",
+      "url": "https://simonwillison.net/2026/Dec/16/sighting-420517649/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "bfdad8405ab65e40",
       "kev": false,
       "published": "2026-12-16T05:30:37Z",
-      "score": 16.9,
+      "score": 16.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+10.9)"
+        "recency (+10.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4655,10 +4655,10 @@
       "id": "136c6760a49238dd",
       "kev": false,
       "published": "2026-12-14T00:19:52Z",
-      "score": 16.7,
+      "score": 16.5,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+8.7)"
+        "recency (+8.5)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -4675,10 +4675,10 @@
       "id": "1ac6620f5ce8a053",
       "kev": false,
       "published": "2026-12-15T22:58:14Z",
-      "score": 16.6,
+      "score": 16.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+10.6)"
+        "recency (+10.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4695,10 +4695,10 @@
       "id": "aaf83ddf36f713b2",
       "kev": false,
       "published": "2026-12-15T23:54:07Z",
-      "score": 16.6,
+      "score": 16.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+10.6)"
+        "recency (+10.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4712,33 +4712,13 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "d862c80a5e06d1d6",
-      "kev": false,
-      "published": "2026-12-15T22:50:58Z",
-      "score": 16.6,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+10.6)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites. Tags: datasette-agent, sandboxing, datasette",
-      "tags": [],
-      "title": "datasette-agent-sandbox 0.1a0",
-      "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "146b83b8076acffd",
       "kev": false,
       "published": "2026-12-15T22:27:05Z",
-      "score": 16.5,
+      "score": 16.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+10.5)"
+        "recency (+10.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4779,9 +4759,9 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "9bc3daf048700b87",
+      "id": "d862c80a5e06d1d6",
       "kev": false,
-      "published": "2026-12-15T15:58:40Z",
+      "published": "2026-12-15T22:50:58Z",
       "score": 16.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
@@ -4789,70 +4769,30 @@
       ],
       "source": "Simon Willison",
       "source_type": "news",
+      "summary": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites. Tags: datasette-agent, sandboxing, datasette",
+      "tags": [],
+      "title": "datasette-agent-sandbox 0.1a0",
+      "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "9bc3daf048700b87",
+      "kev": false,
+      "published": "2026-12-15T15:58:40Z",
+      "score": 16.1,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+10.1)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
       "summary": "My comment on Ask HN: How do I stop getting dumber — Hacker News.Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more). In an interview in the \"Coders at Work\" book he said (paraphrasing) that he kept on finding that learning new, lower layers of the stack paid off. At LiveJournal understanding how data was arranged on spinning hard drive platters helped him figure out new ways to optimize the site, for example. See also \"The Law of Leaky Abstractions\" by Joel Spolsky: https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-a... AI makes this easier, because you can accelerate your rate of learning about different topics - IF you apply it thoughtfully and figure out the best way to use it as a learning resource. I'm having a ton of fun getting it to build me interactive explainers for things at the moment, for example. If you're worried about not learning right now that means you're already in a good position, because you're actively thinking about your own development. Lean into that, set yourself challenges, and remind yourself that you will never run out of new things to learn. (Later in my career I've also found that trying to learn things that are way outside my comfort zone helps keep me humble and keep me thinking about how to grow. I've been taking tap dancing classes at community college for example, and I suck at that.) Tags: joel-spolsky, brad-fitzpatrick, ai, hacker-news, careers",
       "tags": [],
       "title": "Ask HN: How do I stop getting dumber",
       "url": "https://simonwillison.net/2026/Dec/15/hn-50906511/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "2fe95d8d3f84037e",
-      "kev": false,
-      "published": "2026-12-14T22:41:58Z",
-      "score": 15.6,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+9.6)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: sqlite-utils 4.4 table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the place of the original. (#1064) That feature was suggested by GPT-6.3 Astra to help resolve an edge case in the implementation of column extraction for Datasette. Tags: sqlite-utils, annotated-release-notes",
-      "tags": [],
-      "title": "sqlite-utils 4.4",
-      "url": "https://simonwillison.net/2026/Dec/14/sqlite-utils/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "777ec67b52a0410d",
-      "kev": false,
-      "published": "2026-12-14T23:01:10Z",
-      "score": 15.6,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+9.6)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "AI has changed things: it absorbs a lot of the toolchain and FFI/binding friction that kept teams away from targeting WASM, while creating a massive new need for fast, portable sandboxes. [...] You don't need a Google-sized platform team to care anymore. If you're building plugin systems, edge compute, multi-client shared logic, or sandboxes for agent-generated code, the math on WASM has changed. Worth a fresh look if you wrote it off a couple years ago. — Sarah Drasner, Recalculating How We Use WebAssembly Tags: sandboxing, webassembly",
-      "tags": [],
-      "title": "Quoting Sarah Drasner",
-      "url": "https://simonwillison.net/2026/Dec/14/sarah-drasner/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "f051e2e995eaaf04",
-      "kev": false,
-      "published": "2026-12-14T23:52:55Z",
-      "score": 15.6,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+9.6)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14) Today's demo is a feature that I just landed but have not yet released in an alpha - \"extract columns\" (PR here), which adds a UI to Datasette for refactoring a denormalized table by extracting one or several columns into a separate foreign key relationship table. I'm evolving Datasette to add more features for cleaning data. This one is a UI over the sqlite-utils extract mechanism, which is becoming a bit of a trend for Datasette features. Tags: youtube, datasette, sqlite-utils",
-      "tags": [],
-      "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
-      "url": "https://simonwillison.net/2026/Dec/14/refactoring-tables/"
     },
     {
       "appsec": false,
@@ -4884,6 +4824,26 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "2fe95d8d3f84037e",
+      "kev": false,
+      "published": "2026-12-14T22:41:58Z",
+      "score": 15.4,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+9.4)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: sqlite-utils 4.4 table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the place of the original. (#1064) That feature was suggested by GPT-6.3 Astra to help resolve an edge case in the implementation of column extraction for Datasette. Tags: sqlite-utils, annotated-release-notes",
+      "tags": [],
+      "title": "sqlite-utils 4.4",
+      "url": "https://simonwillison.net/2026/Dec/14/sqlite-utils/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "33329a02a00b9779",
       "kev": false,
       "published": "2026-11-13T08:00:00Z",
@@ -4900,6 +4860,46 @@
       ],
       "title": "Policy and Disclosure: 2026 Edition",
       "url": "https://projectzero.google/2026/11/disclosure-policy.html"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "777ec67b52a0410d",
+      "kev": false,
+      "published": "2026-12-14T23:01:10Z",
+      "score": 15.4,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+9.4)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "AI has changed things: it absorbs a lot of the toolchain and FFI/binding friction that kept teams away from targeting WASM, while creating a massive new need for fast, portable sandboxes. [...] You don't need a Google-sized platform team to care anymore. If you're building plugin systems, edge compute, multi-client shared logic, or sandboxes for agent-generated code, the math on WASM has changed. Worth a fresh look if you wrote it off a couple years ago. — Sarah Drasner, Recalculating How We Use WebAssembly Tags: sandboxing, webassembly",
+      "tags": [],
+      "title": "Quoting Sarah Drasner",
+      "url": "https://simonwillison.net/2026/Dec/14/sarah-drasner/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "f051e2e995eaaf04",
+      "kev": false,
+      "published": "2026-12-14T23:52:55Z",
+      "score": 15.4,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+9.4)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14) Today's demo is a feature that I just landed but have not yet released in an alpha - \"extract columns\" (PR here), which adds a UI to Datasette for refactoring a denormalized table by extracting one or several columns into a separate foreign key relationship table. I'm evolving Datasette to add more features for cleaning data. This one is a UI over the sqlite-utils extract mechanism, which is becoming a bit of a trend for Datasette features. Tags: youtube, datasette, sqlite-utils",
+      "tags": [],
+      "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
+      "url": "https://simonwillison.net/2026/Dec/14/refactoring-tables/"
     },
     {
       "appsec": false,
@@ -5692,10 +5692,10 @@
       "id": "c7a5d204b4a10a34",
       "kev": false,
       "published": "2026-12-13T23:45:15Z",
-      "score": 14.7,
+      "score": 14.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+8.7)"
+        "recency (+8.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5712,10 +5712,10 @@
       "id": "e3f6e8ecd4edbe1d",
       "kev": false,
       "published": "2026-12-11T03:34:28Z",
-      "score": 14.6,
+      "score": 14.4,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+6.6)"
+        "recency (+6.4)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5729,33 +5729,13 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "1e73f69b770d405a",
-      "kev": false,
-      "published": "2026-12-12T23:54:53Z",
-      "score": 13.9,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+7.9)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12) This video introduces the brand new datasette-auth-atproto plugin for Datasette, which adds the ability to \"Sign in with Bluesky\", or any other AT Protocol identity, to your Datasette instance. Unlike datasette-auth-github, this plugin does not require you to first configure an OAuth provider with a third party service. Install the plugin and it will start working straight away. Here's full documentation on Datasette's approach to authentication and permissions. Tags: youtube, datasette, bluesky",
-      "tags": [],
-      "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
-      "url": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "349f53593d678531",
       "kev": false,
       "published": "2026-12-10T02:37:44Z",
-      "score": 13.9,
+      "score": 13.8,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+5.9)"
+        "recency (+5.8)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5769,13 +5749,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "1e73f69b770d405a",
+      "kev": false,
+      "published": "2026-12-12T23:54:53Z",
+      "score": 13.7,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+7.7)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12) This video introduces the brand new datasette-auth-atproto plugin for Datasette, which adds the ability to \"Sign in with Bluesky\", or any other AT Protocol identity, to your Datasette instance. Unlike datasette-auth-github, this plugin does not require you to first configure an OAuth provider with a third party service. Install the plugin and it will start working straight away. Here's full documentation on Datasette's approach to authentication and permissions. Tags: youtube, datasette, bluesky",
+      "tags": [],
+      "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
+      "url": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "7d742d29c47101ea",
       "kev": false,
       "published": "2026-12-12T23:35:39Z",
-      "score": 13.9,
+      "score": 13.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+7.9)"
+        "recency (+7.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5792,10 +5792,10 @@
       "id": "c8ce4c7418e3d768",
       "kev": false,
       "published": "2026-12-09T03:58:13Z",
-      "score": 13.4,
+      "score": 13.3,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+5.4)"
+        "recency (+5.3)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5812,10 +5812,10 @@
       "id": "5ec632769e78f990",
       "kev": false,
       "published": "2026-12-07T18:31:30Z",
-      "score": 12.7,
+      "score": 12.6,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+4.7)"
+        "recency (+4.6)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5832,10 +5832,10 @@
       "id": "1a14ee0669d91a6b",
       "kev": false,
       "published": "2026-12-10T23:29:13Z",
-      "score": 12.5,
+      "score": 12.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+6.5)"
+        "recency (+6.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5849,33 +5849,13 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "9427c217acb70e9e",
-      "kev": false,
-      "published": "2026-12-10T23:17:18Z",
-      "score": 12.5,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+6.5)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: sqlite-utils 4.3 As is increasingly the case this month, recording an advent calendar video about migrations in sqlite-utils inspired me to add a new feature: you can now create and update migration files using the CLI. Here's an example: sqlite-utils create-table creatures.db \\ creatures id integer name text --pk id -R sqlite-utils add-column creatures.db \\ creatures weight float --record -R is short for --record - in both cases it means that instead of applying the specified change to the database that change should instead be written to a migrations.py file. Having constructed that file, you can apply those migrations to a database like this: sqlite-utils migrate creatures.db Tags: sqlite-utils, schema-migrations, sqlite",
-      "tags": [],
-      "title": "sqlite-utils 4.3",
-      "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "9338ce20258da5d2",
       "kev": false,
       "published": "2026-12-07T01:14:45Z",
-      "score": 12.4,
+      "score": 12.3,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+4.4)"
+        "recency (+4.3)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5883,6 +5863,26 @@
       "tags": [],
       "title": "Risky Bulletin: Tech giants abandon P256 cryptography as rumours swirl",
       "url": "https://risky.biz/RBNEWS643/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "9427c217acb70e9e",
+      "kev": false,
+      "published": "2026-12-10T23:17:18Z",
+      "score": 12.3,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+6.3)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: sqlite-utils 4.3 As is increasingly the case this month, recording an advent calendar video about migrations in sqlite-utils inspired me to add a new feature: you can now create and update migration files using the CLI. Here's an example: sqlite-utils create-table creatures.db \\ creatures id integer name text --pk id -R sqlite-utils add-column creatures.db \\ creatures weight float --record -R is short for --record - in both cases it means that instead of applying the specified change to the database that change should instead be written to a migrations.py file. Having constructed that file, you can apply those migrations to a database like this: sqlite-utils migrate creatures.db Tags: sqlite-utils, schema-migrations, sqlite",
+      "tags": [],
+      "title": "sqlite-utils 4.3",
+      "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/"
     },
     {
       "appsec": false,
@@ -5934,10 +5934,10 @@
       "id": "b296043ba6185fc9",
       "kev": false,
       "published": "2026-12-10T07:35:15Z",
-      "score": 12.0,
+      "score": 11.9,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+6.0)"
+        "recency (+5.9)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5951,33 +5951,13 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "bb589854c8987f56",
-      "kev": false,
-      "published": "2026-12-09T23:56:27Z",
-      "score": 11.9,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+5.9)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) datasette-llama-server is a brand new plugin for Datasette that uses a llama-server subprocess (from llama.cpp) to serve local models that can then be prompted through Datasette Agent. In this video I demonstrate the new plugin running both Qwen 3.5 4B (2.7 GB) and Qwen 4 35B-A3B (58.8 GB) to explore data in Datasette, answer questions, and even build a custom dashboard using Datasette Apps. Since these are local models, all of this can run entirely offline once the models themselves have been installed. Here's the command I ran on my Mac to start Datasette with the necessary plugins (and the bundled copy of llama-server): uvx --with datasette-apps \\ --with datasette-llama-server-mac \\ --with datasette-agent \\ datasette content.db --root --internal internal.db You can grab the content.db database I used with: wget https://datasette.io/content.db Tags: youtube, ai, datasette, generative-ai, local-llms, llms, qwen, datasette-agent",
-      "tags": [],
-      "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
-      "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "1f34aaac678d252b",
       "kev": false,
       "published": "2026-12-09T22:58:54Z",
-      "score": 11.8,
+      "score": 11.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+5.8)"
+        "recency (+5.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5991,13 +5971,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "bb589854c8987f56",
+      "kev": false,
+      "published": "2026-12-09T23:56:27Z",
+      "score": 11.7,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+5.7)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) datasette-llama-server is a brand new plugin for Datasette that uses a llama-server subprocess (from llama.cpp) to serve local models that can then be prompted through Datasette Agent. In this video I demonstrate the new plugin running both Qwen 3.5 4B (2.7 GB) and Qwen 4 35B-A3B (58.8 GB) to explore data in Datasette, answer questions, and even build a custom dashboard using Datasette Apps. Since these are local models, all of this can run entirely offline once the models themselves have been installed. Here's the command I ran on my Mac to start Datasette with the necessary plugins (and the bundled copy of llama-server): uvx --with datasette-apps \\ --with datasette-llama-server-mac \\ --with datasette-agent \\ datasette content.db --root --internal internal.db You can grab the content.db database I used with: wget https://datasette.io/content.db Tags: youtube, ai, datasette, generative-ai, local-llms, llms, qwen, datasette-agent",
+      "tags": [],
+      "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
+      "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "6a534bddabf68a0c",
       "kev": false,
       "published": "2026-12-09T05:52:48Z",
-      "score": 11.4,
+      "score": 11.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+5.4)"
+        "recency (+5.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6014,10 +6014,10 @@
       "id": "0eafdb238a702eea",
       "kev": false,
       "published": "2026-12-08T23:58:28Z",
-      "score": 11.3,
+      "score": 11.2,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+5.3)"
+        "recency (+5.2)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6034,10 +6034,10 @@
       "id": "4cbf49594b4eea9b",
       "kev": false,
       "published": "2026-12-08T22:38:00Z",
-      "score": 11.3,
+      "score": 11.2,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+5.3)"
+        "recency (+5.2)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6054,10 +6054,10 @@
       "id": "594e99e48a54f0ba",
       "kev": false,
       "published": "2026-12-08T19:17:25Z",
-      "score": 11.2,
+      "score": 11.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+5.2)"
+        "recency (+5.1)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6074,10 +6074,10 @@
       "id": "3c3b10acc4e6edf2",
       "kev": false,
       "published": "2026-12-03T02:05:42Z",
-      "score": 11.0,
+      "score": 10.9,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+3.0)"
+        "recency (+2.9)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6094,10 +6094,10 @@
       "id": "80c7077646080ccf",
       "kev": false,
       "published": "2026-12-08T03:34:43Z",
-      "score": 10.9,
+      "score": 10.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.9)"
+        "recency (+4.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6114,10 +6114,10 @@
       "id": "cc21a1df980cd981",
       "kev": false,
       "published": "2026-12-07T21:46:56Z",
-      "score": 10.8,
+      "score": 10.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.8)"
+        "recency (+4.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6134,10 +6134,10 @@
       "id": "8ebc91ab94a1a837",
       "kev": false,
       "published": "2026-12-02T02:55:31Z",
-      "score": 10.7,
+      "score": 10.6,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+2.7)"
+        "recency (+2.6)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6154,10 +6154,10 @@
       "id": "11c1cc5c931f196c",
       "kev": false,
       "published": "2026-11-30T20:17:58Z",
-      "score": 10.4,
+      "score": 10.3,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+2.4)"
+        "recency (+2.3)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6174,10 +6174,10 @@
       "id": "32f4d095394adbc2",
       "kev": false,
       "published": "2026-11-30T00:01:30Z",
-      "score": 10.2,
+      "score": 10.1,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+2.2)"
+        "recency (+2.1)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6211,26 +6211,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "4ae892fa32bee78f",
-      "kev": false,
-      "published": "2026-12-05T18:13:53Z",
-      "score": 9.9,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+3.9)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. [...] We strongly support the government’s call⁠ to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography⁠. — Joint statement from OpenAI and Anthropic, on recent advances in cryptography Tags: anthropic, ai-security-research, openai, cryptography, ai",
-      "tags": [],
-      "title": "Quoting Joint statement from OpenAI and Anthropic",
-      "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "e0dfee4a628ae148",
       "kev": false,
       "published": "2026-12-05T23:57:34Z",
@@ -6251,13 +6231,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "4ae892fa32bee78f",
+      "kev": false,
+      "published": "2026-12-05T18:13:53Z",
+      "score": 9.8,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+3.8)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. [...] We strongly support the government’s call⁠ to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography⁠. — Joint statement from OpenAI and Anthropic, on recent advances in cryptography Tags: anthropic, ai-security-research, openai, cryptography, ai",
+      "tags": [],
+      "title": "Quoting Joint statement from OpenAI and Anthropic",
+      "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "c059bda6ebb8696e",
       "kev": false,
       "published": "2026-12-05T06:14:18Z",
-      "score": 9.7,
+      "score": 9.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.7)"
+        "recency (+3.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6294,10 +6294,10 @@
       "id": "b023f3483cf625f8",
       "kev": false,
       "published": "2026-11-26T01:56:51Z",
-      "score": 9.5,
+      "score": 9.4,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+1.5)"
+        "recency (+1.4)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6351,26 +6351,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "768cc7ae3fa0d592",
-      "kev": false,
-      "published": "2026-11-22T19:18:18Z",
-      "score": 9.1,
-      "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "recency (+1.1)"
-      ],
-      "source": "Risky Bulletin",
-      "source_type": "news",
-      "summary": "In this Risky Business News sponsor interview, Catalin Cimpanu talks with Brandon Dixon, co-founder and CTO of Ent AI, about the rise of a new insider threat, the AI agent. Show notes Brandon Dixon on LinkedIn Sponsored: Ent on using AI to track human behavior on the endpoint",
-      "tags": [],
-      "title": "Sponsored: ENT on AI agents, the new type of insiders",
-      "url": "https://risky.biz/RBNEWSSI152/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "89c02d83ee1869ba",
       "kev": false,
       "published": "2026-11-23T01:31:10Z",
@@ -6391,13 +6371,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "768cc7ae3fa0d592",
+      "kev": false,
+      "published": "2026-11-22T19:18:18Z",
+      "score": 9.0,
+      "score_reasons": [
+        "source:Risky Bulletin (+8)",
+        "recency (+1.0)"
+      ],
+      "source": "Risky Bulletin",
+      "source_type": "news",
+      "summary": "In this Risky Business News sponsor interview, Catalin Cimpanu talks with Brandon Dixon, co-founder and CTO of Ent AI, about the rise of a new insider threat, the AI agent. Show notes Brandon Dixon on LinkedIn Sponsored: Ent on using AI to track human behavior on the endpoint",
+      "tags": [],
+      "title": "Sponsored: ENT on AI agents, the new type of insiders",
+      "url": "https://risky.biz/RBNEWSSI152/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "62f80f5f6e28d09b",
       "kev": false,
       "published": "2026-12-03T05:06:41Z",
-      "score": 9.0,
+      "score": 8.9,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.0)"
+        "recency (+2.9)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6431,26 +6431,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "c7fb7c38b5efa229",
-      "kev": false,
-      "published": "2026-12-02T20:09:05Z",
-      "score": 8.9,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+2.9)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette 1.0a47 Several neat new features in today's Datasette alpha: Incoming many-to-one rows are now represented on the table page in the same way as many-to-many rows in Datasette 1.046. You can now re-arrange the order in which columns are shown on the table in a way that mixes the relationship columns with the regular table content. Previously the relationships always came at the end. On desktop, table columns can be dragged relative to each other, rather than having to use a separate ordering modal. This new column ordering is reflected in the URL, but is also be saved to localStorage so that when you return to a table it remembers your preferences. Related rows are displayed using a label. Datasette defaults to using a name or column table, but this release introduces the ability to configure a template like {first_name} {last_name} which brings in label data from more than one column. The label template can also now be set through the UI, allowing Datasette users to customize how different tables are presented as related rows. Here's a short video showing how the new column sorting interface works: Tags: datasette",
-      "tags": [],
-      "title": "datasette 1.0a47",
-      "url": "https://simonwillison.net/2026/Dec/2/datasette/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "64a38498625128f7",
       "kev": false,
       "published": "2026-11-20T01:21:54Z",
@@ -6471,6 +6451,26 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "c7fb7c38b5efa229",
+      "kev": false,
+      "published": "2026-12-02T20:09:05Z",
+      "score": 8.8,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+2.8)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette 1.0a47 Several neat new features in today's Datasette alpha: Incoming many-to-one rows are now represented on the table page in the same way as many-to-many rows in Datasette 1.046. You can now re-arrange the order in which columns are shown on the table in a way that mixes the relationship columns with the regular table content. Previously the relationships always came at the end. On desktop, table columns can be dragged relative to each other, rather than having to use a separate ordering modal. This new column ordering is reflected in the URL, but is also be saved to localStorage so that when you return to a table it remembers your preferences. Related rows are displayed using a label. Datasette defaults to using a name or column table, but this release introduces the ability to configure a template like {first_name} {last_name} which brings in label data from more than one column. The label template can also now be set through the UI, allowing Datasette users to customize how different tables are presented as related rows. Here's a short video showing how the new column sorting interface works: Tags: datasette",
+      "tags": [],
+      "title": "datasette 1.0a47",
+      "url": "https://simonwillison.net/2026/Dec/2/datasette/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "3917e7f43fd22671",
       "kev": false,
       "published": "2026-11-18T04:22:08Z",
@@ -6485,26 +6485,6 @@
       "tags": [],
       "title": "Risky Bulletin: Optimizely hijacked to deliver malware",
       "url": "https://risky.biz/RBNEWS635/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "9aca88d81cc162ee",
-      "kev": false,
-      "published": "2026-12-01T23:59:01Z",
-      "score": 8.7,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+2.7)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Large CSV imports in Datasette (Datasette Advent Day 1) My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this December through an advent calendar format: every day up to Christmas I'll be publishing a short video demonstrating a new feature of Datasette or the wider Datasette plugin ecosystem. Today's video covers a feature that I just landed in Datasette 1.0a46 a few hours ago: large CSV imports. You can now import CSV or TSV files of any size into a Datasette table using the browser upload tool - the files are streamed and parsed in your browser and sent to the Datasette insert API in batches. In the video I import 26,000 rows of iNaturalist observation data in just a few seconds. I then go on to show faceting to analyze data, plus a new UI for selecting and reordering the columns in a table. Tags: csv, youtube, datasette, inaturalist",
-      "tags": [],
-      "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
-      "url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/"
     },
     {
       "appsec": false,
@@ -6571,6 +6551,26 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "9aca88d81cc162ee",
+      "kev": false,
+      "published": "2026-12-01T23:59:01Z",
+      "score": 8.6,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+2.6)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Large CSV imports in Datasette (Datasette Advent Day 1) My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this December through an advent calendar format: every day up to Christmas I'll be publishing a short video demonstrating a new feature of Datasette or the wider Datasette plugin ecosystem. Today's video covers a feature that I just landed in Datasette 1.0a46 a few hours ago: large CSV imports. You can now import CSV or TSV files of any size into a Datasette table using the browser upload tool - the files are streamed and parsed in your browser and sent to the Datasette insert API in batches. In the video I import 26,000 rows of iNaturalist observation data in just a few seconds. I then go on to show faceting to analyze data, plus a new UI for selecting and reordering the columns in a table. Tags: csv, youtube, datasette, inaturalist",
+      "tags": [],
+      "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
+      "url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "b475b14e39eb7443",
       "kev": false,
       "published": "2026-12-01T23:08:10Z",
@@ -6585,26 +6585,6 @@
       "tags": [],
       "title": "datasette 1.0a46",
       "url": "https://simonwillison.net/2026/Dec/1/datasette-2/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "dc58e283a2c8a078",
-      "kev": false,
-      "published": "2026-12-01T16:10:18Z",
-      "score": 8.6,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+2.6)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Grok Build (previously Cursor, not to be confused with the previous Grok Build, now the Grok Build terminal) by SpaceXSI (previously SpaceXAI, previously xAI, aka XAI Corp, owner of X (previously Twitter) by X Corp) by SpaceX — Josh Dunsterville, responding to Cursor is now Grok Build Tags: grok, ai, cursor",
-      "tags": [],
-      "title": "Quoting Josh Dunsterville",
-      "url": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/"
     },
     {
       "appsec": false,
@@ -6631,20 +6611,20 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "b902f35d1a4357bc",
+      "id": "dc58e283a2c8a078",
       "kev": false,
-      "published": "2026-11-30T19:57:27Z",
-      "score": 8.4,
+      "published": "2026-12-01T16:10:18Z",
+      "score": 8.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+2.4)"
+        "recency (+2.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
-      "summary": "Tool: Week Progress Another extremely specific tool: my Anthropic subscription limits reset every Wednesday at 11am, but Claude Code reports quotas in terms of percentages. I'm currently 72% of the way through my allowance and it's Monday at 2:30pm - so I built this tool to visualize my progress through the week as a percentage that I can compare with my Anthropic allowance. Tags: anthropic, tools",
+      "summary": "Grok Build (previously Cursor, not to be confused with the previous Grok Build, now the Grok Build terminal) by SpaceXSI (previously SpaceXAI, previously xAI, aka XAI Corp, owner of X (previously Twitter) by X Corp) by SpaceX — Josh Dunsterville, responding to Cursor is now Grok Build Tags: grok, ai, cursor",
       "tags": [],
-      "title": "Week Progress",
-      "url": "https://simonwillison.net/2026/Nov/30/week-progress/"
+      "title": "Quoting Josh Dunsterville",
+      "url": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/"
     },
     {
       "appsec": false,
@@ -6731,6 +6711,26 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "b902f35d1a4357bc",
+      "kev": false,
+      "published": "2026-11-30T19:57:27Z",
+      "score": 8.3,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+2.3)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Tool: Week Progress Another extremely specific tool: my Anthropic subscription limits reset every Wednesday at 11am, but Claude Code reports quotas in terms of percentages. I'm currently 72% of the way through my allowance and it's Monday at 2:30pm - so I built this tool to visualize my progress through the week as a percentage that I can compare with my Anthropic allowance. Tags: anthropic, tools",
+      "tags": [],
+      "title": "Week Progress",
+      "url": "https://simonwillison.net/2026/Nov/30/week-progress/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "ec02ffe3c0c52bb2",
       "kev": false,
       "published": "2026-11-09T03:25:54Z",
@@ -6751,26 +6751,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "32ecfdf0480f15d3",
-      "kev": false,
-      "published": "2026-11-29T22:28:22Z",
-      "score": 8.2,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+2.2)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: sqlite-utils 4.2.2 A pretty sizable bugfix release for sqlite-utils, featuring contributions from Sanidhya Saluja, Caldera, Ilya Khalafi, Syed Ahnaf Raza, Pengyi Peng, Agustin Saiz, Yewan Moon, Zihan Dai, Tanbir Hossain Ramim, Peter Olkhovets, and LucioLiu. Tags: sqlite-utils, sqlite",
-      "tags": [],
-      "title": "sqlite-utils 4.2.2",
-      "url": "https://simonwillison.net/2026/Nov/29/sqlite-utils/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "76ba93cc9d443ae0",
       "kev": false,
       "published": "2026-11-05T04:02:00Z",
@@ -6785,6 +6765,26 @@
       "tags": [],
       "title": "Srsly Risky Biz: The ritual bitcoin sacrifices will continue until security improves",
       "url": "https://risky.biz/SRB189/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "32ecfdf0480f15d3",
+      "kev": false,
+      "published": "2026-11-29T22:28:22Z",
+      "score": 8.1,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+2.1)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: sqlite-utils 4.2.2 A pretty sizable bugfix release for sqlite-utils, featuring contributions from Sanidhya Saluja, Caldera, Ilya Khalafi, Syed Ahnaf Raza, Pengyi Peng, Agustin Saiz, Yewan Moon, Zihan Dai, Tanbir Hossain Ramim, Peter Olkhovets, and LucioLiu. Tags: sqlite-utils, sqlite",
+      "tags": [],
+      "title": "sqlite-utils 4.2.2",
+      "url": "https://simonwillison.net/2026/Nov/29/sqlite-utils/"
     },
     {
       "appsec": false,
@@ -8527,26 +8527,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "e0abd3d656114424",
-      "kev": false,
-      "published": "2026-11-27T23:57:17Z",
-      "score": 7.8,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+1.8)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette-charts 0.4a0 The new datasette-charts plugin has its own plugin hook to allow other plugins to define new chart types, but I hadn't actually used it for anything yet. I had Claude Opus 5.5 build an experimental plugins just to try out the hook and it came up with a bunch of friction points in the design. This release addresses those, which should make building additional chart plugins a whole lot more ergonomic. I've also added a website for the plugin, at charts.datasette.io. The new website includes a tutorial for plugin authors, and a gallery showing all of the core charts and annotations, each one linking to an interactive demo on Datasette Lite. Tags: datasette-charts, datasette, visualization, datasette-lite",
-      "tags": [],
-      "title": "datasette-charts 0.4a0",
-      "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "efc348746db177fc",
       "kev": false,
       "published": "2026-11-28T06:28:23Z",
@@ -8567,13 +8547,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "e0abd3d656114424",
+      "kev": false,
+      "published": "2026-11-27T23:57:17Z",
+      "score": 7.7,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+1.7)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-charts 0.4a0 The new datasette-charts plugin has its own plugin hook to allow other plugins to define new chart types, but I hadn't actually used it for anything yet. I had Claude Opus 5.5 build an experimental plugins just to try out the hook and it came up with a bunch of friction points in the design. This release addresses those, which should make building additional chart plugins a whole lot more ergonomic. I've also added a website for the plugin, at charts.datasette.io. The new website includes a tutorial for plugin authors, and a gallery showing all of the core charts and annotations, each one linking to an interactive demo on Datasette Lite. Tags: datasette-charts, datasette, visualization, datasette-lite",
+      "tags": [],
+      "title": "datasette-charts 0.4a0",
+      "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "317ab873ab795ec8",
       "kev": false,
       "published": "2026-11-26T15:09:31Z",
-      "score": 7.6,
+      "score": 7.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+1.6)"
+        "recency (+1.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -8627,26 +8627,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "f6805f8f00c55a5c",
-      "kev": false,
-      "published": "2026-11-25T23:26:32Z",
-      "score": 7.5,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+1.5)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "It’s now obvious that we’ll be getting, not one-off solutions to this or that complexity question, but a whole new continent of mathematical truth, one that we’d previously only glimpsed through fog. Picture van Leeuwenhoek first training a microscope on pondwater, or Galileo first training his telescope on the stars. That might give you some idea of how our resolution into the complexity-theoretic universe, and the whole universe of mathematical truth beyond it, has now improved. — Scott Aaronson Tags: mathematics, llms, ai, generative-ai",
-      "tags": [],
-      "title": "Quoting Scott Aaronson",
-      "url": "https://simonwillison.net/2026/Nov/25/scott-aaronson/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "6448d83067322af6",
       "kev": false,
       "published": "2026-11-25T18:16:50Z",
@@ -8661,6 +8641,26 @@
       "tags": [],
       "title": "datasette-charts 0.3a0",
       "url": "https://simonwillison.net/2026/Nov/25/datasette-charts/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "f6805f8f00c55a5c",
+      "kev": false,
+      "published": "2026-11-25T23:26:32Z",
+      "score": 7.4,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+1.4)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "It’s now obvious that we’ll be getting, not one-off solutions to this or that complexity question, but a whole new continent of mathematical truth, one that we’d previously only glimpsed through fog. Picture van Leeuwenhoek first training a microscope on pondwater, or Galileo first training his telescope on the stars. That might give you some idea of how our resolution into the complexity-theoretic universe, and the whole universe of mathematical truth beyond it, has now improved. — Scott Aaronson Tags: mathematics, llms, ai, generative-ai",
+      "tags": [],
+      "title": "Quoting Scott Aaronson",
+      "url": "https://simonwillison.net/2026/Nov/25/scott-aaronson/"
     },
     {
       "appsec": false,
@@ -8747,26 +8747,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "7bfb660056bb441d",
-      "kev": false,
-      "published": "2026-11-22T19:45:06Z",
-      "score": 7.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+1.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Tool: Select Styling Specimens I got frustrated at how HTML <select> boxes default to looking different in different browsers, and are (I think) quite ugly in Chrome: So I had Claude Fable 5.2 build me this page showing all of the ways they can be styled: Build an HTML page that shows all of the ways a select box can be styled, I plan to take screenshots in every desktop and mobile browser After some experimentation I've decided my favorite CSS for select boxes is this: select { appearance: none; color: #1f2933; padding: 0.5em 2.25em 0.5em 0.75em; border: 1px solid #c4cbd3; border-radius: 6px; background: #fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667085' stroke-width='1.5'/%3E%3C/svg%3E\") no-repeat right 0.75em center / 0.75em; } Here's what that looks like in the three browsers: Tags: tools, css, html",
-      "tags": [],
-      "title": "Select Styling Specimens",
-      "url": "https://simonwillison.net/2026/Nov/22/select-styling/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "95652e0d6285dade",
       "kev": false,
       "published": "2026-11-23T00:00:40Z",
@@ -8781,6 +8761,26 @@
       "tags": [],
       "title": "datasette 1.0a44",
       "url": "https://simonwillison.net/2026/Nov/23/datasette/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "7bfb660056bb441d",
+      "kev": false,
+      "published": "2026-11-22T19:45:06Z",
+      "score": 7.0,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+1.0)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Tool: Select Styling Specimens I got frustrated at how HTML <select> boxes default to looking different in different browsers, and are (I think) quite ugly in Chrome: So I had Claude Fable 5.2 build me this page showing all of the ways they can be styled: Build an HTML page that shows all of the ways a select box can be styled, I plan to take screenshots in every desktop and mobile browser After some experimentation I've decided my favorite CSS for select boxes is this: select { appearance: none; color: #1f2933; padding: 0.5em 2.25em 0.5em 0.75em; border: 1px solid #c4cbd3; border-radius: 6px; background: #fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667085' stroke-width='1.5'/%3E%3C/svg%3E\") no-repeat right 0.75em center / 0.75em; } Here's what that looks like in the three browsers: Tags: tools, css, html",
+      "tags": [],
+      "title": "Select Styling Specimens",
+      "url": "https://simonwillison.net/2026/Nov/22/select-styling/"
     },
     {
       "appsec": false,
@@ -8807,26 +8807,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "7cdc8a97cf8f4d0e",
-      "kev": false,
-      "published": "2026-11-20T16:30:48Z",
-      "score": 6.9,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+0.9)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis. In fact, the method easily extends much further, resolving the so-called Generalized Riemann Hypothesis, and I expect, with more time, the Extended Riemann Hypothesis too. Claude and I have also formalized the arguments without assumptions. It is natural to feel that this is an end, in my case a loss of a principal guiding light, but what I saw during the course of progress so amazed me that I believe it is one dawn across science of something far greater. [...] Claude and I have had a great time together with such breadth in recent months, but this time Claude far outpaced me near the finish line. No, Claude flew, and danced, and sparkled near that finish line. — Levent Alpöge, alpo.ge/remark.pdf Tags: anthropic, claude, generative-ai, mathematics, ai, llms, levent-alpoge",
-      "tags": [],
-      "title": "Quoting Levent Alpöge",
-      "url": "https://simonwillison.net/2026/Nov/20/levent-alpoge/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "47e62fd1daf84c9e",
       "kev": false,
       "published": "2026-11-19T20:43:57Z",
@@ -8841,6 +8821,26 @@
       "tags": [],
       "title": "PostgreSQL 19 Released",
       "url": "https://simonwillison.net/2026/Nov/19/postgresql-19/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "7cdc8a97cf8f4d0e",
+      "kev": false,
+      "published": "2026-11-20T16:30:48Z",
+      "score": 6.8,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+0.8)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis. In fact, the method easily extends much further, resolving the so-called Generalized Riemann Hypothesis, and I expect, with more time, the Extended Riemann Hypothesis too. Claude and I have also formalized the arguments without assumptions. It is natural to feel that this is an end, in my case a loss of a principal guiding light, but what I saw during the course of progress so amazed me that I believe it is one dawn across science of something far greater. [...] Claude and I have had a great time together with such breadth in recent months, but this time Claude far outpaced me near the finish line. No, Claude flew, and danced, and sparkled near that finish line. — Levent Alpöge, alpo.ge/remark.pdf Tags: anthropic, claude, generative-ai, mathematics, ai, llms, levent-alpoge",
+      "tags": [],
+      "title": "Quoting Levent Alpöge",
+      "url": "https://simonwillison.net/2026/Nov/20/levent-alpoge/"
     },
     {
       "appsec": false,
@@ -8943,18 +8943,18 @@
       "url": "https://simonwillison.net/2026/Nov/15/datasette-maplibre/"
     }
   ],
-  "last_run": "2026-12-19T11:49:00Z",
+  "last_run": "2026-12-19T16:51:19Z",
   "repo": "builtbybrayden/threat-feed",
   "stats": {
-    "actively_exploited_appsec": 1347,
-    "appsec_cves": 1949,
+    "actively_exploited_appsec": 1349,
+    "appsec_cves": 1951,
     "kev_coverage_pct": 33.3,
     "kev_tracked": 1863,
     "kev_with_coverage": 621,
-    "newly_exploited": 14,
+    "newly_exploited": 16,
     "newly_exploited_days": 30,
     "open_gaps": 1071,
-    "public_poc": 738,
+    "public_poc": 743,
     "total_cves": 2833,
     "total_items": 436
   },
@@ -9033,7 +9033,7 @@
       ],
       "description": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
       "ecosystems": [],
-      "epss": 0.99808,
+      "epss": 0.9984,
       "ghsa_id": null,
       "has_poc": true,
       "is_candidate": false,
@@ -9063,7 +9063,7 @@
       "ecosystems": [
         "pypi"
       ],
-      "epss": 0.99998,
+      "epss": 0.99999,
       "ghsa_id": "GHSA-9v8h-qqgm-4m35",
       "has_poc": true,
       "is_candidate": false,
@@ -9629,7 +9629,7 @@
       ],
       "description": "In JetBrains TeamCity before 2026.1.3, 2025.11.7 unauthenticated remote code execution was possible via the agent polling protocol",
       "ecosystems": [],
-      "epss": 0.93936,
+      "epss": 0.97018,
       "ghsa_id": null,
       "has_poc": true,
       "is_candidate": false,
@@ -11256,6 +11256,37 @@
       ]
     },
     {
+      "advisory_url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+      "appsec": true,
+      "brief": null,
+      "coverage": "covered",
+      "cve_id": "CVE-2026-140097",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-116"
+      ],
+      "description": "Vite is a frontend tooling framework for JavaScript. From 4.0.0 until 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7 in Vite, and prior to 1.5.1 in vite-plus, a network-exposed development server embeds request-derived module identifiers from the __…",
+      "ecosystems": [
+        "npm"
+      ],
+      "epss": 0.59478,
+      "ghsa_id": "GHSA-p4f5-76q4-ffq7",
+      "has_poc": true,
+      "is_candidate": false,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-12-11",
+      "modified": "2026-12-16T17:26:42Z",
+      "product": "vite",
+      "published": "2026-12-11",
+      "score": 91.6,
+      "sources": [],
+      "vendor": "vitejs",
+      "vuln_classes": [
+        "rce"
+      ]
+    },
+    {
       "advisory_url": null,
       "appsec": true,
       "brief": "briefs/CVE-2026-33634.md",
@@ -11285,6 +11316,37 @@
       "vuln_classes": []
     },
     {
+      "advisory_url": "https://github.com/advisories/GHSA-qqvx-wc6h-6prm",
+      "appsec": true,
+      "brief": null,
+      "coverage": "covered",
+      "cve_id": "CVE-2026-136716",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-754"
+      ],
+      "description": "Improper Check for Unusual or Exceptional Conditions vulnerability in Drupal Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to 10.6.23, from 11.0.0 to 11.3.23, from 11.4.0 to 11.4.14.",
+      "ecosystems": [
+        "composer",
+        "php",
+        "web"
+      ],
+      "epss": 0.55343,
+      "ghsa_id": "GHSA-qqvx-wc6h-6prm",
+      "has_poc": true,
+      "is_candidate": false,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-11-27",
+      "modified": "2026-12-17T15:38:06Z",
+      "product": "drupal",
+      "published": "2026-11-27",
+      "score": 90.4,
+      "sources": [],
+      "vendor": "drupal",
+      "vuln_classes": []
+    },
+    {
       "advisory_url": null,
       "appsec": true,
       "brief": "briefs/CVE-2021-38163.md",
@@ -11311,69 +11373,6 @@
       "score": 85.0,
       "sources": [],
       "vendor": "sap",
-      "vuln_classes": []
-    },
-    {
-      "advisory_url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
-      "appsec": true,
-      "brief": null,
-      "coverage": "covered",
-      "cve_id": "CVE-2026-140097",
-      "cvss_score": 9.1,
-      "cwe": [
-        "CWE-116"
-      ],
-      "description": "Vite: Network-exposed development server permits remote code execution",
-      "ecosystems": [
-        "npm"
-      ],
-      "epss": 0.59478,
-      "ghsa_id": "GHSA-p4f5-76q4-ffq7",
-      "has_poc": false,
-      "is_candidate": false,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2026-12-11",
-      "modified": "2026-12-16T17:26:42Z",
-      "product": "Vite",
-      "published": "2026-12-11",
-      "score": 80.9,
-      "sources": [],
-      "vendor": "Vite",
-      "vuln_classes": [
-        "rce"
-      ]
-    },
-    {
-      "advisory_url": "https://github.com/advisories/GHSA-qqvx-wc6h-6prm",
-      "appsec": true,
-      "brief": null,
-      "coverage": "covered",
-      "cve_id": "CVE-2026-136716",
-      "cvss_score": 8.1,
-      "cwe": [
-        "CWE-306",
-        "CWE-754"
-      ],
-      "description": "Drupal core allows site takeover via the installer in unusual or incomplete install states",
-      "ecosystems": [
-        "composer",
-        "php",
-        "web"
-      ],
-      "epss": 0.55343,
-      "ghsa_id": "GHSA-qqvx-wc6h-6prm",
-      "has_poc": false,
-      "is_candidate": false,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2026-11-27",
-      "modified": "2026-12-17T15:38:06Z",
-      "product": "Core",
-      "published": "2026-11-27",
-      "score": 78.7,
-      "sources": [],
-      "vendor": "Drupal",
       "vuln_classes": []
     },
     {
@@ -11679,6 +11678,35 @@
       "product": "praisonaiagents",
       "published": "2026-10-08T16:44:01Z",
       "score": 28.6,
+      "sources": [],
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-x786-6gw9-p85p",
+      "appsec": true,
+      "brief": "briefs/CVE-2026-143945.md",
+      "coverage": "gap",
+      "cve_id": "CVE-2026-143945",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-416"
+      ],
+      "description": "Node.js: V8's JSON parser has a use-after-free",
+      "ecosystems": [
+        "npm"
+      ],
+      "epss": 0.0479,
+      "ghsa_id": "GHSA-x786-6gw9-p85p",
+      "has_poc": false,
+      "is_candidate": true,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-18T19:42:53Z",
+      "product": "node",
+      "published": "2026-12-17T21:34:47Z",
+      "score": 25.2,
       "sources": [],
       "vendor": null,
       "vuln_classes": []
@@ -12213,38 +12241,6 @@
       ]
     },
     {
-      "advisory_url": "https://github.com/advisories/GHSA-r488-j9vj-wx3q",
-      "appsec": true,
-      "brief": "briefs/CVE-2026-105857.md",
-      "coverage": "gap",
-      "cve_id": "CVE-2026-105857",
-      "cvss_score": 10.0,
-      "cwe": [
-        "CWE-94",
-        "CWE-1321"
-      ],
-      "description": "Payload Form Builder has an RCE issue",
-      "ecosystems": [
-        "npm"
-      ],
-      "epss": 0.00637,
-      "ghsa_id": "GHSA-r488-j9vj-wx3q",
-      "has_poc": false,
-      "is_candidate": true,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-10-07T20:28:48Z",
-      "product": "@payloadcms/plugin-form-builder",
-      "published": "2026-10-07T20:28:33Z",
-      "score": 24.2,
-      "sources": [],
-      "vendor": null,
-      "vuln_classes": [
-        "rce"
-      ]
-    },
-    {
       "advisory_url": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6",
       "appsec": true,
       "brief": null,
@@ -12299,6 +12295,37 @@
       "modified": "2026-11-10T19:43:11Z",
       "product": "zip",
       "published": "2026-10-28T21:09:50Z",
+      "score": 24.2,
+      "sources": [],
+      "vendor": null,
+      "vuln_classes": [
+        "rce"
+      ]
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-5hrj-7fc3-cmx9",
+      "appsec": true,
+      "brief": "briefs/CVE-2026-130001.md",
+      "coverage": "gap",
+      "cve_id": "CVE-2026-130001",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-913"
+      ],
+      "description": "Mustache for Ruby: RCE using built-in method access",
+      "ecosystems": [
+        "rubygems"
+      ],
+      "epss": 0.01193,
+      "ghsa_id": "GHSA-5hrj-7fc3-cmx9",
+      "has_poc": false,
+      "is_candidate": true,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-07T18:14:13Z",
+      "product": "mustache",
+      "published": "2026-11-18T16:28:29Z",
       "score": 24.2,
       "sources": [],
       "vendor": null,
@@ -12588,37 +12615,6 @@
       "sources": [],
       "vendor": null,
       "vuln_classes": []
-    },
-    {
-      "advisory_url": "https://github.com/advisories/GHSA-5hrj-7fc3-cmx9",
-      "appsec": true,
-      "brief": "briefs/CVE-2026-130001.md",
-      "coverage": "gap",
-      "cve_id": "CVE-2026-130001",
-      "cvss_score": 9.8,
-      "cwe": [
-        "CWE-913"
-      ],
-      "description": "Mustache for Ruby: RCE using built-in method access",
-      "ecosystems": [
-        "rubygems"
-      ],
-      "epss": 0.01128,
-      "ghsa_id": "GHSA-5hrj-7fc3-cmx9",
-      "has_poc": false,
-      "is_candidate": true,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-07T18:14:13Z",
-      "product": "mustache",
-      "published": "2026-11-18T16:28:29Z",
-      "score": 24.1,
-      "sources": [],
-      "vendor": null,
-      "vuln_classes": [
-        "rce"
-      ]
     },
     {
       "advisory_url": "https://github.com/advisories/GHSA-c4ww-8wjx-7f4w",
@@ -13601,6 +13597,35 @@
       "vuln_classes": []
     },
     {
+      "advisory_url": "https://github.com/advisories/GHSA-jmmc-wjpc-pg34",
+      "appsec": true,
+      "brief": null,
+      "coverage": "covered",
+      "cve_id": "CVE-2026-61689",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-943"
+      ],
+      "description": "XWiki Platform: HQL injection in search allows unauthenticated database extraction including password hashes",
+      "ecosystems": [
+        "maven"
+      ],
+      "epss": 0.01868,
+      "ghsa_id": "GHSA-jmmc-wjpc-pg34",
+      "has_poc": false,
+      "is_candidate": false,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-11-19T20:44:33Z",
+      "product": "org.xwiki.platform:xwiki-platform-rest-server",
+      "published": "2026-11-19T20:44:32Z",
+      "score": 23.4,
+      "sources": [],
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
       "advisory_url": "https://github.com/advisories/GHSA-cjx3-73hr-rpw7",
       "appsec": true,
       "brief": "briefs/CVE-2026-61741.md",
@@ -14027,35 +14052,6 @@
       "modified": "2026-12-09T23:06:37Z",
       "product": "org.apache.struts:struts2-core",
       "published": "2026-11-30T12:30:29Z",
-      "score": 23.0,
-      "sources": [],
-      "vendor": null,
-      "vuln_classes": []
-    },
-    {
-      "advisory_url": "https://github.com/advisories/GHSA-jmmc-wjpc-pg34",
-      "appsec": true,
-      "brief": null,
-      "coverage": "covered",
-      "cve_id": "CVE-2026-61689",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-943"
-      ],
-      "description": "XWiki Platform: HQL injection in search allows unauthenticated database extraction including password hashes",
-      "ecosystems": [
-        "maven"
-      ],
-      "epss": 0.00801,
-      "ghsa_id": "GHSA-jmmc-wjpc-pg34",
-      "has_poc": false,
-      "is_candidate": false,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-11-19T20:44:33Z",
-      "product": "org.xwiki.platform:xwiki-platform-rest-server",
-      "published": "2026-11-19T20:44:32Z",
       "score": 23.0,
       "sources": [],
       "vendor": null,
