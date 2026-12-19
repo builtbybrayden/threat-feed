@@ -1073,42 +1073,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2018-14847.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "EPSS 97% >= 30%",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2018-14847",
-      "cvss_score": 9.1,
-      "cwe": [
-        "CWE-22"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.96659,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2021-12-01",
-      "modified": "2021-12-01",
-      "nuclei_template": null,
-      "product": "routeros",
-      "published": "2021-12-01",
-      "score": 100,
-      "vendor": "mikrotik",
-      "vuln_classes": [
-        "path-traversal"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2018-20250.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -36708,18 +36672,18 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-18T21:51:28Z",
+  "generated": "2026-12-19T04:36:59Z",
   "stats": {
     "actively_exploited_appsec": 1347,
     "appsec_cves": 1949,
     "kev_coverage_pct": 33.3,
     "kev_tracked": 1863,
-    "kev_with_coverage": 620,
+    "kev_with_coverage": 621,
     "newly_exploited": 14,
     "newly_exploited_days": 30,
-    "open_gaps": 1072,
+    "open_gaps": 1071,
     "public_poc": 738,
-    "total_cves": 2832,
-    "total_items": 432
+    "total_cves": 2833,
+    "total_items": 436
   }
 }
