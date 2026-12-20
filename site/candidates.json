@@ -7858,6 +7858,39 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-120705.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 40% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-120705",
+      "cvss_score": 8.6,
+      "cwe": [
+        "CWE-91"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.39686,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-11-27",
+      "modified": "2026-11-27",
+      "nuclei_template": null,
+      "product": "geoserver",
+      "published": "2026-11-27",
+      "score": 84.5,
+      "vendor": "osgeo",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2012-1856.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -32041,7 +32074,7 @@
       "issue_number": null,
       "kev": false,
       "kev_added": null,
-      "modified": "2026-12-09T22:53:05Z",
+      "modified": "2026-12-20T07:22:24Z",
       "nuclei_template": null,
       "product": "ray",
       "published": "2026-12-09T22:53:03Z",
@@ -36672,17 +36705,17 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-20T04:20:42Z",
+  "generated": "2026-12-20T11:56:53Z",
   "stats": {
-    "actively_exploited_appsec": 1350,
-    "appsec_cves": 1952,
+    "actively_exploited_appsec": 1354,
+    "appsec_cves": 1956,
     "kev_coverage_pct": 33.3,
     "kev_tracked": 1863,
     "kev_with_coverage": 621,
-    "newly_exploited": 16,
+    "newly_exploited": 19,
     "newly_exploited_days": 30,
-    "open_gaps": 1071,
-    "public_poc": 744,
+    "open_gaps": 1072,
+    "public_poc": 746,
     "total_cves": 2833,
     "total_items": 438
   }
