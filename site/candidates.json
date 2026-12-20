@@ -9197,6 +9197,42 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-145693.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 30% >= 30%",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-145693",
+      "cvss_score": 9.3,
+      "cwe": [
+        "CWE-79"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.30282,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-12-07",
+      "modified": "2026-12-07",
+      "nuclei_template": null,
+      "product": "exchange_server",
+      "published": "2026-12-07",
+      "score": 82.4,
+      "vendor": "microsoft",
+      "vuln_classes": [
+        "xss"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2018-4939.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -36705,17 +36741,17 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-20T17:08:56Z",
+  "generated": "2026-12-20T21:23:12Z",
   "stats": {
-    "actively_exploited_appsec": 1354,
-    "appsec_cves": 1956,
+    "actively_exploited_appsec": 1356,
+    "appsec_cves": 1958,
     "kev_coverage_pct": 33.3,
     "kev_tracked": 1863,
     "kev_with_coverage": 621,
-    "newly_exploited": 19,
+    "newly_exploited": 21,
     "newly_exploited_days": 30,
-    "open_gaps": 1072,
-    "public_poc": 746,
+    "open_gaps": 1073,
+    "public_poc": 749,
     "total_cves": 2833,
     "total_items": 438
   }
