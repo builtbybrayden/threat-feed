@@ -3937,6 +3937,39 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2013-1690.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 69% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2013-1690",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-119"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.68936,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2022-03-28",
+      "modified": "2022-03-28",
+      "nuclei_template": null,
+      "product": "firefox",
+      "published": "2022-03-28",
+      "score": 93.5,
+      "vendor": "mozilla",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2013-2465.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -4000,39 +4033,6 @@
       "published": "2022-03-25",
       "score": 93.4,
       "vendor": "hp",
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2013-1690.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "EPSS 69% >= 30%",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2013-1690",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-119"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.68719,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2022-03-28",
-      "modified": "2022-03-28",
-      "nuclei_template": null,
-      "product": "firefox",
-      "published": "2022-03-28",
-      "score": 93.4,
-      "vendor": "mozilla",
       "vuln_classes": []
     },
     {
@@ -6563,6 +6563,39 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2025-20337.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 75% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2025-20337",
+      "cvss_score": 10.0,
+      "cwe": [
+        "CWE-74"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [],
+      "epss": 0.75358,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2025-07-28",
+      "modified": "2025-07-28",
+      "nuclei_template": null,
+      "product": "identity_services_engine",
+      "published": "2025-07-28",
+      "score": 86.6,
+      "vendor": "cisco",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2017-6316.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -6623,39 +6656,6 @@
       "published": "2026-09-10",
       "score": 86.4,
       "vendor": "mikrotik",
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2025-20337.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "EPSS 74% >= 30%",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2025-20337",
-      "cvss_score": 10.0,
-      "cwe": [
-        "CWE-74"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [],
-      "epss": 0.74305,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2025-07-28",
-      "modified": "2025-07-28",
-      "nuclei_template": null,
-      "product": "identity_services_engine",
-      "published": "2025-07-28",
-      "score": 86.3,
-      "vendor": "cisco",
       "vuln_classes": []
     },
     {
@@ -10250,6 +10250,42 @@
       "vuln_classes": []
     },
     {
+      "appsec": true,
+      "brief": "briefs/CVE-2025-58034.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 63% >= 30%",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2025-58034",
+      "cvss_score": 7.2,
+      "cwe": [
+        "CWE-78"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [],
+      "epss": 0.62755,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2025-11-18",
+      "modified": "2025-11-18",
+      "nuclei_template": null,
+      "product": "fortiweb",
+      "published": "2025-11-18",
+      "score": 80.0,
+      "vendor": "fortinet",
+      "vuln_classes": [
+        "command-injection"
+      ]
+    },
+    {
       "appsec": false,
       "brief": "briefs/CVE-2017-6736.md",
       "candidate_reasons": [
@@ -10281,42 +10317,6 @@
       "score": 79.9,
       "vendor": "cisco",
       "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2025-58034.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "EPSS 62% >= 30%",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2025-58034",
-      "cvss_score": 7.2,
-      "cwe": [
-        "CWE-78"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [],
-      "epss": 0.62453,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2025-11-18",
-      "modified": "2025-11-18",
-      "nuclei_template": null,
-      "product": "fortiweb",
-      "published": "2025-11-18",
-      "score": 79.9,
-      "vendor": "fortinet",
-      "vuln_classes": [
-        "command-injection"
-      ]
     },
     {
       "appsec": true,
@@ -14770,39 +14770,6 @@
       ]
     },
     {
-      "appsec": false,
-      "brief": "briefs/CVE-2026-0300.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "in CISA KEV",
-        "EPSS 43% >= 30%",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-0300",
-      "cvss_score": 9.8,
-      "cwe": [
-        "CWE-787"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [],
-      "epss": 0.43259,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2026-05-06",
-      "modified": "2026-05-06",
-      "nuclei_template": null,
-      "product": "pan-os",
-      "published": "2026-05-06",
-      "score": 72.8,
-      "vendor": "paloaltonetworks",
-      "vuln_classes": []
-    },
-    {
       "appsec": true,
       "brief": "briefs/CVE-2018-19949.md",
       "candidate_reasons": [
@@ -15268,6 +15235,39 @@
       "published": "2024-04-30",
       "score": 72.3,
       "vendor": "microsoft",
+      "vuln_classes": []
+    },
+    {
+      "appsec": false,
+      "brief": "briefs/CVE-2026-0300.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "in CISA KEV",
+        "EPSS 42% >= 30%",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-0300",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-787"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [],
+      "epss": 0.41528,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-05-06",
+      "modified": "2026-05-06",
+      "nuclei_template": null,
+      "product": "pan-os",
+      "published": "2026-05-06",
+      "score": 72.3,
+      "vendor": "paloaltonetworks",
       "vuln_classes": []
     },
     {
@@ -19247,7 +19247,7 @@
         "suggested_template_type": "behavioral"
       },
       "ecosystems": [],
-      "epss": 0.10492,
+      "epss": 0.10488,
       "issue_number": null,
       "kev": true,
       "kev_added": "2022-08-18",
@@ -24498,7 +24498,7 @@
         "suggested_template_type": "version-fingerprint"
       },
       "ecosystems": [],
-      "epss": 0.02966,
+      "epss": 0.02991,
       "issue_number": null,
       "kev": true,
       "kev_added": "2021-11-03",
@@ -31349,6 +31349,40 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-142242.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-142242",
+      "cvss_score": 8.2,
+      "cwe": [
+        "CWE-409"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "maven"
+      ],
+      "epss": 0.00887,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-23T21:34:33Z",
+      "nuclei_template": null,
+      "product": "io.jsonwebtoken:jjwt-impl",
+      "published": "2026-12-02T18:31:48Z",
+      "score": 22.5,
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-129294.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -37237,18 +37271,18 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-23T13:29:57Z",
+  "generated": "2026-12-23T22:49:39Z",
   "stats": {
-    "actively_exploited_appsec": 1369,
-    "appsec_cves": 1991,
-    "kev_coverage_pct": 33.5,
-    "kev_tracked": 1865,
-    "kev_with_coverage": 624,
-    "newly_exploited": 28,
+    "actively_exploited_appsec": 1370,
+    "appsec_cves": 1993,
+    "kev_coverage_pct": 33.4,
+    "kev_tracked": 1869,
+    "kev_with_coverage": 625,
+    "newly_exploited": 29,
     "newly_exploited_days": 30,
-    "open_gaps": 1087,
-    "public_poc": 759,
-    "total_cves": 2882,
+    "open_gaps": 1088,
+    "public_poc": 760,
+    "total_cves": 2888,
     "total_items": 449
   }
 }
