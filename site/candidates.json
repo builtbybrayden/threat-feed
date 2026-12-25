@@ -17716,7 +17716,7 @@
         "suggested_template_type": "behavioral"
       },
       "ecosystems": [],
-      "epss": 0.17302,
+      "epss": 0.17438,
       "issue_number": null,
       "kev": true,
       "kev_added": "2021-11-03",
@@ -18238,7 +18238,7 @@
         "suggested_template_type": "behavioral"
       },
       "ecosystems": [],
-      "epss": 0.11735,
+      "epss": 0.11641,
       "issue_number": null,
       "kev": true,
       "kev_added": "2021-11-03",
@@ -19827,7 +19827,7 @@
         "suggested_template_type": "version-fingerprint"
       },
       "ecosystems": [],
-      "epss": 0.21261,
+      "epss": 0.21424,
       "issue_number": null,
       "kev": true,
       "kev_added": "2023-04-19",
@@ -25257,7 +25257,7 @@
         "suggested_template_type": "version-fingerprint"
       },
       "ecosystems": [],
-      "epss": 0.02254,
+      "epss": 0.02235,
       "issue_number": null,
       "kev": true,
       "kev_added": "2022-11-08",
@@ -28496,41 +28496,6 @@
         "command-injection",
         "rce"
       ]
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2026-95858.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-95858",
-      "cvss_score": 9.0,
-      "cwe": [
-        "CWE-287",
-        "CWE-1327"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": false,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "npm"
-      ],
-      "epss": 0.00782,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-11T22:26:22Z",
-      "nuclei_template": null,
-      "product": "@circleci/mcp-server-circleci",
-      "published": "2026-12-11T22:26:20Z",
-      "score": 23.2,
-      "vendor": null,
-      "vuln_classes": []
     },
     {
       "appsec": true,
@@ -37271,7 +37236,7 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-25T05:17:59Z",
+  "generated": "2026-12-25T13:27:30Z",
   "stats": {
     "actively_exploited_appsec": 1370,
     "appsec_cves": 1991,
@@ -37280,9 +37245,9 @@
     "kev_with_coverage": 625,
     "newly_exploited": 24,
     "newly_exploited_days": 30,
-    "open_gaps": 1088,
+    "open_gaps": 1087,
     "public_poc": 760,
     "total_cves": 2888,
-    "total_items": 451
+    "total_items": 452
   }
 }
