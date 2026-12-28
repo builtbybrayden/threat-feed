@@ -34246,41 +34246,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-126366.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-126366",
-      "cvss_score": 7.5,
-      "cwe": [
-        "CWE-770",
-        "CWE-1325"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "rubygems"
-      ],
-      "epss": 0.00595,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-11-12T22:55:00Z",
-      "nuclei_template": null,
-      "product": "msgpack",
-      "published": "2026-11-12T22:54:59Z",
-      "score": 21.7,
-      "vendor": null,
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-77604.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -34347,41 +34312,6 @@
       "nuclei_template": null,
       "product": "graphql-core",
       "published": "2026-10-22T16:27:14Z",
-      "score": 21.7,
-      "vendor": null,
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2026-125327.md",
-      "candidate_reasons": [
-        "remote (AV:N)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-125327",
-      "cvss_score": 7.5,
-      "cwe": [
-        "CWE-405",
-        "CWE-770"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": false,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "go"
-      ],
-      "epss": 0.00545,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-11-12T20:37:39Z",
-      "nuclei_template": null,
-      "product": "github.com/pgEdge/pgedge-rag-server",
-      "published": "2026-11-12T20:37:38Z",
       "score": 21.7,
       "vendor": null,
       "vuln_classes": []
@@ -36862,6 +36792,41 @@
     },
     {
       "appsec": false,
+      "brief": "briefs/CVE-2026-126366.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-126366",
+      "cvss_score": 7.5,
+      "cwe": [
+        "CWE-770",
+        "CWE-1325"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "rubygems"
+      ],
+      "epss": 0.00595,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-11-12T22:55:00Z",
+      "nuclei_template": null,
+      "product": "msgpack",
+      "published": "2026-11-12T22:54:59Z",
+      "score": 7.7,
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
+      "appsec": false,
       "brief": "briefs/CVE-2026-62264.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -36892,6 +36857,41 @@
       "nuclei_template": null,
       "product": "@sylphx/pdf-reader-mcp",
       "published": "2026-10-29T16:34:35Z",
+      "score": 7.7,
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
+      "appsec": false,
+      "brief": "briefs/CVE-2026-125327.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-125327",
+      "cvss_score": 7.5,
+      "cwe": [
+        "CWE-405",
+        "CWE-770"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "go"
+      ],
+      "epss": 0.00545,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-11-12T20:37:39Z",
+      "nuclei_template": null,
+      "product": "github.com/pgEdge/pgedge-rag-server",
+      "published": "2026-11-12T20:37:38Z",
       "score": 7.7,
       "vendor": null,
       "vuln_classes": []
@@ -37240,10 +37240,10 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-27T22:06:39Z",
+  "generated": "2026-12-28T05:32:14Z",
   "stats": {
     "actively_exploited_appsec": 1371,
-    "appsec_cves": 1980,
+    "appsec_cves": 1976,
     "kev_coverage_pct": 33.4,
     "kev_tracked": 1869,
     "kev_with_coverage": 625,
