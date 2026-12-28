@@ -1667,6 +1667,42 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-24858.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 87% >= 30%",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-24858",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-288"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.87095,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-01-27",
+      "modified": "2026-01-27",
+      "nuclei_template": null,
+      "product": "fortianalyzer",
+      "published": "2026-01-27",
+      "score": 99.9,
+      "vendor": "fortinet",
+      "vuln_classes": [
+        "auth-bypass"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2025-20333.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -1799,42 +1835,6 @@
       "score": 99.8,
       "vendor": "fortinet",
       "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2026-24858.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "EPSS 87% >= 30%",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-24858",
-      "cvss_score": 9.8,
-      "cwe": [
-        "CWE-288"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.86592,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2026-01-27",
-      "modified": "2026-01-27",
-      "nuclei_template": null,
-      "product": "fortianalyzer",
-      "published": "2026-01-27",
-      "score": 99.8,
-      "vendor": "fortinet",
-      "vuln_classes": [
-        "auth-bypass"
-      ]
     },
     {
       "appsec": true,
@@ -9757,6 +9757,38 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2023-28205.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2023-28205",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-416"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.28261,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2023-04-10",
+      "modified": "2023-04-10",
+      "nuclei_template": null,
+      "product": "safari",
+      "published": "2023-04-10",
+      "score": 81.3,
+      "vendor": "apple",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2013-0629.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -9784,38 +9816,6 @@
       "published": "2022-03-07",
       "score": 81.2,
       "vendor": "adobe",
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2023-28205.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2023-28205",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-416"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.27922,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2023-04-10",
-      "modified": "2023-04-10",
-      "nuclei_template": null,
-      "product": "safari",
-      "published": "2023-04-10",
-      "score": 81.2,
-      "vendor": "apple",
       "vuln_classes": []
     },
     {
@@ -16771,39 +16771,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2019-1297.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2019-1297",
-      "cvss_score": 8.8,
-      "cwe": [],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [],
-      "epss": 0.22949,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2022-03-03",
-      "modified": "2022-03-03",
-      "nuclei_template": null,
-      "product": "excel",
-      "published": "2022-03-03",
-      "score": 69.7,
-      "vendor": "microsoft",
-      "vuln_classes": [
-        "rce"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2022-0609.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -17064,6 +17031,39 @@
       "nuclei_template": null,
       "product": "windows_10_1507",
       "published": "2022-03-25",
+      "score": 69.3,
+      "vendor": "microsoft",
+      "vuln_classes": [
+        "rce"
+      ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2019-1297.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2019-1297",
+      "cvss_score": 8.8,
+      "cwe": [],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [],
+      "epss": 0.21713,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2022-03-03",
+      "modified": "2022-03-03",
+      "nuclei_template": null,
+      "product": "excel",
+      "published": "2022-03-03",
       "score": 69.3,
       "vendor": "microsoft",
       "vuln_classes": [
@@ -19766,7 +19766,7 @@
         "suggested_template_type": "version-fingerprint"
       },
       "ecosystems": [],
-      "epss": 0.08194,
+      "epss": 0.0826,
       "issue_number": null,
       "kev": true,
       "kev_added": "2024-08-13",
@@ -20427,6 +20427,38 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2025-61932.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2025-61932",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-940"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.02842,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2025-10-22",
+      "modified": "2025-10-22",
+      "nuclei_template": null,
+      "product": "lanscope_endpoint_manager",
+      "published": "2025-10-22",
+      "score": 64.7,
+      "vendor": "motex",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2025-32975.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -20587,38 +20619,6 @@
       "published": "2022-12-13",
       "score": 64.6,
       "vendor": "veeam",
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
-      "brief": "briefs/CVE-2025-61932.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2025-61932",
-      "cvss_score": 9.8,
-      "cwe": [
-        "CWE-940"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.02818,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2025-10-22",
-      "modified": "2025-10-22",
-      "nuclei_template": null,
-      "product": "lanscope_endpoint_manager",
-      "published": "2025-10-22",
-      "score": 64.6,
-      "vendor": "motex",
       "vuln_classes": []
     },
     {
@@ -21166,7 +21166,7 @@
         "suggested_template_type": "version-fingerprint"
       },
       "ecosystems": [],
-      "epss": 0.10657,
+      "epss": 0.10571,
       "issue_number": null,
       "kev": true,
       "kev_added": "2023-02-21",
@@ -31983,7 +31983,7 @@
       "ecosystems": [
         "nuget"
       ],
-      "epss": 0.00819,
+      "epss": 0.00785,
       "issue_number": null,
       "kev": false,
       "kev_added": null,
@@ -37240,7 +37240,7 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-28T05:32:14Z",
+  "generated": "2026-12-28T16:02:05Z",
   "stats": {
     "actively_exploited_appsec": 1371,
     "appsec_cves": 1976,
