@@ -4594,6 +4594,42 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2020-15175.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 70% >= 30%",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2020-15175",
+      "cvss_score": 7.4,
+      "cwe": [
+        "CWE-552"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [
+        "php"
+      ],
+      "epss": 0.69859,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-12-29",
+      "modified": "2026-12-29",
+      "nuclei_template": null,
+      "product": "glpi",
+      "published": "2026-12-29",
+      "score": 92.4,
+      "vendor": "glpi-project",
+      "vuln_classes": []
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2026-85046.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -20427,6 +20463,45 @@
     },
     {
       "appsec": true,
+      "brief": "briefs/CVE-2026-161211.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-161211",
+      "cvss_score": 9.8,
+      "cwe": [
+        "CWE-73",
+        "CWE-94"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "maven",
+        "npm"
+      ],
+      "epss": 0.02955,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2026-12-29",
+      "modified": "2026-12-28T21:24:23Z",
+      "nuclei_template": null,
+      "product": "nu.validator:validator",
+      "published": "2026-12-28T20:30:37Z",
+      "score": 64.7,
+      "vendor": "Validator",
+      "vuln_classes": [
+        "rce"
+      ]
+    },
+    {
+      "appsec": true,
       "brief": "briefs/CVE-2025-61932.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -25342,44 +25417,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-161211.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-161211",
-      "cvss_score": 9.8,
-      "cwe": [
-        "CWE-73",
-        "CWE-94"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "maven",
-        "npm"
-      ],
-      "epss": 0.02955,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-28T21:24:23Z",
-      "nuclei_template": null,
-      "product": "nu.validator:validator",
-      "published": "2026-12-28T20:30:37Z",
-      "score": 24.7,
-      "vendor": null,
-      "vuln_classes": [
-        "rce"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-135352.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -29283,7 +29320,7 @@
       "issue_number": null,
       "kev": false,
       "kev_added": null,
-      "modified": "2026-12-22T19:39:08Z",
+      "modified": "2026-12-29T23:06:10Z",
       "nuclei_template": null,
       "product": "org.openidentityplatform.openam:openam-entitlements",
       "published": "2026-12-22T19:38:36Z",
@@ -31314,6 +31351,41 @@
       "vuln_classes": [
         "sqli"
       ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2026-161965.md",
+      "candidate_reasons": [
+        "remote (AV:N)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-161965",
+      "cvss_score": 8.6,
+      "cwe": [
+        "CWE-829",
+        "CWE-1327"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": false,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "npm"
+      ],
+      "epss": null,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-29T17:48:03Z",
+      "nuclei_template": null,
+      "product": "rnrun",
+      "published": "2026-12-29T17:48:00Z",
+      "score": 22.6,
+      "vendor": null,
+      "vuln_classes": []
     },
     {
       "appsec": true,
@@ -33413,6 +33485,42 @@
       "score": 21.9,
       "vendor": null,
       "vuln_classes": []
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2026-161194.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-161194",
+      "cvss_score": 7.7,
+      "cwe": [
+        "CWE-89"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "npm"
+      ],
+      "epss": 0.00714,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-29T17:39:33Z",
+      "nuclei_template": null,
+      "product": "@cubejs-backend/prestodb-driver",
+      "published": "2026-12-29T17:39:27Z",
+      "score": 21.9,
+      "vendor": null,
+      "vuln_classes": [
+        "sqli"
+      ]
     },
     {
       "appsec": true,
@@ -37312,18 +37420,18 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-29T14:52:35Z",
+  "generated": "2026-12-29T23:23:46Z",
   "stats": {
-    "actively_exploited_appsec": 1371,
-    "appsec_cves": 1977,
-    "kev_coverage_pct": 33.4,
-    "kev_tracked": 1872,
+    "actively_exploited_appsec": 1373,
+    "appsec_cves": 1985,
+    "kev_coverage_pct": 33.3,
+    "kev_tracked": 1876,
     "kev_with_coverage": 625,
-    "newly_exploited": 22,
+    "newly_exploited": 24,
     "newly_exploited_days": 30,
-    "open_gaps": 1089,
-    "public_poc": 761,
-    "total_cves": 2898,
-    "total_items": 458
+    "open_gaps": 1092,
+    "public_poc": 762,
+    "total_cves": 2912,
+    "total_items": 459
   }
 }
