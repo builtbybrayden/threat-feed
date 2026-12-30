@@ -33021,42 +33021,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2026-63492.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2026-63492",
-      "cvss_score": 8.1,
-      "cwe": [
-        "CWE-78"
-      ],
-      "detectability": {
-        "has_poc": false,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "version-fingerprint"
-      },
-      "ecosystems": [
-        "composer"
-      ],
-      "epss": null,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-11-23T22:06:29Z",
-      "nuclei_template": null,
-      "product": "wwbn/avideo",
-      "published": "2026-11-23T22:06:28Z",
-      "score": 22.1,
-      "vendor": null,
-      "vuln_classes": [
-        "command-injection"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2026-162103.md",
       "candidate_reasons": [
         "remote (AV:N)",
@@ -33090,6 +33054,42 @@
       "vendor": null,
       "vuln_classes": [
         "ssti"
+      ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2026-63492.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2026-63492",
+      "cvss_score": 8.1,
+      "cwe": [
+        "CWE-78"
+      ],
+      "detectability": {
+        "has_poc": false,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "version-fingerprint"
+      },
+      "ecosystems": [
+        "composer"
+      ],
+      "epss": null,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-11-23T22:06:29Z",
+      "nuclei_template": null,
+      "product": "wwbn/avideo",
+      "published": "2026-11-23T22:06:28Z",
+      "score": 22.1,
+      "vendor": null,
+      "vuln_classes": [
+        "command-injection"
       ]
     },
     {
@@ -37598,7 +37598,7 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-30T05:41:49Z",
+  "generated": "2026-12-30T13:59:59Z",
   "stats": {
     "actively_exploited_appsec": 1374,
     "appsec_cves": 1997,
@@ -37610,6 +37610,6 @@
     "open_gaps": 1097,
     "public_poc": 763,
     "total_cves": 2931,
-    "total_items": 461
+    "total_items": 462
   }
 }
