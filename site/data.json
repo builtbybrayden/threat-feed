@@ -1,6 +1,6 @@
 {
   "first_run": "2026-10-28T20:57:11Z",
-  "generated": "2026-12-29T23:23:46Z",
+  "generated": "2026-12-30T05:41:49Z",
   "items": [
     {
       "appsec": true,
@@ -83,12 +83,12 @@
       "id": "df3eb819f5402d10",
       "kev": false,
       "published": "2026-12-22T13:55:03Z",
-      "score": 51.2,
+      "score": 51.0,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
         "watchlist:xss (+15)",
         "AppSec-relevant (+14)",
-        "recency (+7.2)"
+        "recency (+7.0)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -110,12 +110,12 @@
       "id": "820ebc9c7a770f82",
       "kev": false,
       "published": "2026-12-29T20:24:35Z",
-      "score": 49.8,
+      "score": 49.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:graphql,llm (+15)",
         "AppSec-relevant (+14)",
-        "recency (+14.8)"
+        "recency (+14.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -137,12 +137,12 @@
       "id": "2d753abba4fb4bb4",
       "kev": false,
       "published": "2026-12-12T17:00:00Z",
-      "score": 46.7,
+      "score": 46.6,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
         "watchlist:authentication bypass (+15)",
         "AppSec-relevant (+14)",
-        "recency (+2.7)"
+        "recency (+2.6)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -166,12 +166,12 @@
       "id": "5595200204550c1a",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 45.6,
+      "score": 45.5,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
         "watchlist:graphql (+15)",
         "AppSec-relevant (+14)",
-        "recency (+4.6)"
+        "recency (+4.5)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -197,11 +197,11 @@
       "id": "7e4ab0b99b76ede7",
       "kev": false,
       "published": "2026-12-18T08:00:00Z",
-      "score": 45.1,
+      "score": 45.0,
       "score_reasons": [
         "source:Project Zero (+15)",
         "EPSS 85% (+25.4)",
-        "recency (+4.7)"
+        "recency (+4.6)"
       ],
       "source": "Project Zero",
       "source_type": "research",
@@ -221,12 +221,12 @@
       "id": "c3256dee0de5938f",
       "kev": false,
       "published": "2026-12-25T11:31:54Z",
-      "score": 44.6,
+      "score": 44.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:pypi (+15)",
         "AppSec-relevant (+14)",
-        "recency (+9.6)"
+        "recency (+9.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -432,12 +432,12 @@
       "id": "e472bc36e7d27193",
       "kev": false,
       "published": "2026-12-17T19:01:34Z",
-      "score": 41.5,
+      "score": 41.4,
       "score_reasons": [
         "source:tl;dr sec (+8)",
         "watchlist:gitlab,xss,llm (+15)",
         "AppSec-relevant (+14)",
-        "recency (+4.5)"
+        "recency (+4.4)"
       ],
       "source": "tl;dr sec",
       "source_type": "news",
@@ -451,32 +451,6 @@
       ],
       "title": "[tl;dr sec] #358 - Dynamic Weird Machine Programming, AWS re:Invent Security Talks, AI for Security Improvements at Scale",
       "url": "https://tldrsec.com/p/tldr-sec-358"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "c83954d9c8177c41",
-      "kev": false,
-      "published": "2026-12-21T04:55:00Z",
-      "score": 41.3,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:python (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+6.3)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Research: Fetching and streaming user-provided URLs with safehttpx Making user-initiated HTTP requests from inside a web application is a surprisingly gnarly problem. You need to consider attacks like Server-side request forgery, where an attacker uses your server to proxy access to something they could not otherwise access, such as the AWS EC2 http://169.254.169.254/latest/meta-data/ endpoint. You need protection against maliciously large responses, or tarpit URLs that tie up your client by trickling back content at a deliberately slow speed. You need to watch out for DNS rebinding attacks, where you resolve DNS from an attacker's server which then switches the response to something malicious in between your initial check and your final response. I went looking for a Python library for this and found safehttpx, recently reworked on top of httpx2 by Gradio. Here's a research report where I had Codex + GPT-6.3 Astra evaluate the library for me. Tags: sandboxing, python, httpx",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "ssrf"
-      ],
-      "title": "Fetching and streaming user-provided URLs with safehttpx",
-      "url": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/"
     },
     {
       "appsec": true,
@@ -543,26 +517,26 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "3c043b8dd6bd84ef",
+      "id": "c83954d9c8177c41",
       "kev": false,
-      "published": "2026-12-20T22:50:17Z",
+      "published": "2026-12-21T04:55:00Z",
       "score": 41.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "watchlist:npm (+15)",
+        "watchlist:python (+15)",
         "AppSec-relevant (+14)",
         "recency (+6.1)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
-      "summary": "The <datasette-lite> Web Component (Datasette Advent Day 20) Datasette Lite runs Datasette entirely in your web browser using Pyodide and WebAssembly - see this previous video for more on how that works. Until recently, self-hosting Datasette Lite on your own site has been an undocumented and convoluted process. I've just released a datasette-lite npm package which turns Datasette Lite into a reusable Web Component - something you can install with npm or load directly from a CDN. The new Datasette Lite Web Component configuration tool provides a UI for configuring Datasette Lite plus copy-paste HTML you can drop into any application to load it from UNPKG and display your own data. Tags: youtube, datasette, web-components, datasette-lite",
+      "summary": "Research: Fetching and streaming user-provided URLs with safehttpx Making user-initiated HTTP requests from inside a web application is a surprisingly gnarly problem. You need to consider attacks like Server-side request forgery, where an attacker uses your server to proxy access to something they could not otherwise access, such as the AWS EC2 http://169.254.169.254/latest/meta-data/ endpoint. You need protection against maliciously large responses, or tarpit URLs that tie up your client by trickling back content at a deliberately slow speed. You need to watch out for DNS rebinding attacks, where you resolve DNS from an attacker's server which then switches the response to something malicious in between your initial check and your final response. I went looking for a Python library for this and found safehttpx, recently reworked on top of httpx2 by Gradio. Here's a research report where I had Codex + GPT-6.3 Astra evaluate the library for me. Tags: sandboxing, python, httpx",
       "tags": [
         "appsec",
         "watchlist",
-        "npm"
+        "ssrf"
       ],
-      "title": "The Web Component (Datasette Advent Day 20)",
-      "url": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/"
+      "title": "Fetching and streaming user-provided URLs with safehttpx",
+      "url": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/"
     },
     {
       "appsec": true,
@@ -592,6 +566,32 @@
       ],
       "title": "GHSL-2026-229: Arbitrary code execution on pull requests in a privileged reusable release-check.yml workflow from ipdxco/unified-github-workflows - CVE-2026-92261",
       "url": "https://securitylab.github.com/advisories/GHSL-2026-229_ipdxco_unified-github-workflows/"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "3c043b8dd6bd84ef",
+      "kev": false,
+      "published": "2026-12-20T22:50:17Z",
+      "score": 41.0,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:npm (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+6.0)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "The <datasette-lite> Web Component (Datasette Advent Day 20) Datasette Lite runs Datasette entirely in your web browser using Pyodide and WebAssembly - see this previous video for more on how that works. Until recently, self-hosting Datasette Lite on your own site has been an undocumented and convoluted process. I've just released a datasette-lite npm package which turns Datasette Lite into a reusable Web Component - something you can install with npm or load directly from a CDN. The new Datasette Lite Web Component configuration tool provides a UI for configuring Datasette Lite plus copy-paste HTML you can drop into any application to load it from UNPKG and display your own data. Tags: youtube, datasette, web-components, datasette-lite",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "npm"
+      ],
+      "title": "The Web Component (Datasette Advent Day 20)",
+      "url": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/"
     },
     {
       "appsec": true,
@@ -717,12 +717,12 @@
       "id": "6e4e7206c6f3c9b3",
       "kev": false,
       "published": "2026-12-18T17:30:39Z",
-      "score": 39.9,
+      "score": 39.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:pypi,python (+15)",
         "AppSec-relevant (+14)",
-        "recency (+4.9)"
+        "recency (+4.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -773,12 +773,12 @@
       "id": "b6a5c81b1db46370",
       "kev": false,
       "published": "2026-12-17T00:42:42Z",
-      "score": 39.2,
+      "score": 39.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:pypi,python (+15)",
         "AppSec-relevant (+14)",
-        "recency (+4.2)"
+        "recency (+4.1)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -827,33 +827,6 @@
     },
     {
       "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "62b7034e3999b8ee",
-      "kev": false,
-      "published": "2026-12-04T01:14:49Z",
-      "score": 38.2,
-      "score_reasons": [
-        "source:Risky Bulletin (+8)",
-        "watchlist:drupal (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+1.2)"
-      ],
-      "source": "Risky Bulletin",
-      "source_type": "news",
-      "summary": "The NSA urges an immediate transition to post quantum algorithms, hackers breach a New Zealand Ministry of Foreign Affairs system, the UK will ban critical infrastructure ransomware payments, and Drupal’s parent company gets hacked. Show notes Risky Bulletin: NSA urges immediate PQC transition",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "php",
-        "web"
-      ],
-      "title": "Risky Bulletin: NSA urges immediate PQC transition",
-      "url": "https://risky.biz/RBNEWS642/"
-    },
-    {
-      "appsec": true,
       "cves": [
         "CVE-2026-4747"
       ],
@@ -891,6 +864,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "62b7034e3999b8ee",
+      "kev": false,
+      "published": "2026-12-04T01:14:49Z",
+      "score": 38.1,
+      "score_reasons": [
+        "source:Risky Bulletin (+8)",
+        "watchlist:drupal (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+1.1)"
+      ],
+      "source": "Risky Bulletin",
+      "source_type": "news",
+      "summary": "The NSA urges an immediate transition to post quantum algorithms, hackers breach a New Zealand Ministry of Foreign Affairs system, the UK will ban critical infrastructure ransomware payments, and Drupal’s parent company gets hacked. Show notes Risky Bulletin: NSA urges immediate PQC transition",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "php",
+        "web"
+      ],
+      "title": "Risky Bulletin: NSA urges immediate PQC transition",
+      "url": "https://risky.biz/RBNEWS642/"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "99741bdc8b447e16",
       "kev": false,
       "published": "2026-12-03T15:30:00Z",
@@ -917,32 +917,6 @@
       ],
       "title": "[tl;dr sec] #356 - Honeypots that hack Artex back, Perplexity vs an AI attacker, Testing MCP Servers with Burp Suite",
       "url": "https://tldrsec.com/p/tldr-sec-356"
-    },
-    {
-      "appsec": true,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "95d2fbefdc7a2a19",
-      "kev": false,
-      "published": "2026-12-11T21:16:05Z",
-      "score": 37.5,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:graphql (+15)",
-        "AppSec-relevant (+14)",
-        "recency (+2.5)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette-graphql 3.2a0 Optional integration with Datasette Agent. If you install datasette-graphql alongside Datasette Agent, the agent gains tools to help compose and test GraphQL queries. #110 Demonstrated in my latest advent video. Tags: datasette, graphql",
-      "tags": [
-        "appsec",
-        "watchlist",
-        "web"
-      ],
-      "title": "datasette-graphql 3.2a0",
-      "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/"
     },
     {
       "appsec": true,
@@ -1001,26 +975,26 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "46b114c18c65e85c",
+      "id": "95d2fbefdc7a2a19",
       "kev": false,
-      "published": "2026-12-11T08:30:19Z",
+      "published": "2026-12-11T21:16:05Z",
       "score": 37.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "watchlist:pypi,python (+15)",
+        "watchlist:graphql (+15)",
         "AppSec-relevant (+14)",
         "recency (+2.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
-      "summary": "Unpatched critical vulnerabilities in orjson Trail of Bits found critical vulnerabilities in the orjson Python/C JSON parsing library, and were unable to get the maintainer to release a patched version. If you use it to handle JSON from untrusted sources (a very common use case for that library) you should act now. Removing it entirely or switching to the new meteorjson fork are two good options. You should also check that none of the software or libraries you use depend on orjson. According to gitranks it's the 155th most popular package on PyPI, with 227 million monthly downloads. Dependents include vLLM, AutoGPT, Streamlit, DSPy and many more. Tags: json, python, security",
+      "summary": "Release: datasette-graphql 3.2a0 Optional integration with Datasette Agent. If you install datasette-graphql alongside Datasette Agent, the agent gains tools to help compose and test GraphQL queries. #110 Demonstrated in my latest advent video. Tags: datasette, graphql",
       "tags": [
         "appsec",
         "watchlist",
-        "pypi"
+        "web"
       ],
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/"
+      "title": "datasette-graphql 3.2a0",
+      "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/"
     },
     {
       "appsec": true,
@@ -1050,6 +1024,32 @@
       ],
       "title": "[tl;dr sec] #355 - Cyber Chaos Monkey, Offsec Harness Index, Top 10 AWS Security Research of 2026",
       "url": "https://tldrsec.com/p/tldr-sec-355"
+    },
+    {
+      "appsec": true,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "46b114c18c65e85c",
+      "kev": false,
+      "published": "2026-12-11T08:30:19Z",
+      "score": 37.3,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:pypi,python (+15)",
+        "AppSec-relevant (+14)",
+        "recency (+2.3)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Unpatched critical vulnerabilities in orjson Trail of Bits found critical vulnerabilities in the orjson Python/C JSON parsing library, and were unable to get the maintainer to release a patched version. If you use it to handle JSON from untrusted sources (a very common use case for that library) you should act now. Removing it entirely or switching to the new meteorjson fork are two good options. You should also check that none of the software or libraries you use depend on orjson. According to gitranks it's the 155th most popular package on PyPI, with 227 million monthly downloads. Dependents include vLLM, AutoGPT, Streamlit, DSPy and many more. Tags: json, python, security",
+      "tags": [
+        "appsec",
+        "watchlist",
+        "pypi"
+      ],
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/"
     },
     {
       "appsec": true,
@@ -2232,12 +2232,12 @@
       "id": "7af17e6f83a6247a",
       "kev": false,
       "published": "2026-11-24T16:53:59Z",
-      "score": 35.5,
+      "score": 35.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:spring (+15)",
         "AppSec-relevant (+14)",
-        "recency (+0.5)"
+        "recency (+0.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2467,11 +2467,11 @@
       "id": "68fb59528f2be40a",
       "kev": false,
       "published": "2026-12-27T11:54:04Z",
-      "score": 32.7,
+      "score": 32.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python,javascript (+15)",
-        "recency (+11.7)"
+        "recency (+11.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2490,11 +2490,11 @@
       "id": "b229703c74cfc788",
       "kev": false,
       "published": "2026-12-11T11:02:56Z",
-      "score": 32.4,
+      "score": 32.3,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
         "watchlist:typescript (+15)",
-        "recency (+2.4)"
+        "recency (+2.3)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -2516,12 +2516,12 @@
       "id": "6915908be2f10b0b",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 31.7,
+      "score": 31.6,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
         "EPSS 0% (+0.1)",
         "watchlist:javascript,csrf (+15)",
-        "recency (+4.6)"
+        "recency (+4.5)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -2544,11 +2544,11 @@
       "id": "3ed586401aedb8a7",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 31.6,
+      "score": 31.5,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
         "watchlist:java (+15)",
-        "recency (+4.6)"
+        "recency (+4.5)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -2571,11 +2571,11 @@
       "id": "78892f74c6b5a50a",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 31.6,
+      "score": 31.5,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
         "watchlist:java (+15)",
-        "recency (+4.6)"
+        "recency (+4.5)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -2602,11 +2602,11 @@
       "id": "d5ab5eb9397f6f34",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 31.6,
+      "score": 31.5,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
         "watchlist:python (+15)",
-        "recency (+4.6)"
+        "recency (+4.5)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -2743,11 +2743,11 @@
       "id": "0f115f3fcf6efaa3",
       "kev": false,
       "published": "2026-12-22T23:53:09Z",
-      "score": 28.5,
+      "score": 28.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+7.5)"
+        "recency (+7.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2767,11 +2767,11 @@
       "id": "1689998aeece9edb",
       "kev": false,
       "published": "2026-12-21T23:59:32Z",
-      "score": 27.8,
+      "score": 27.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+6.8)"
+        "recency (+6.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2791,11 +2791,11 @@
       "id": "7db71258f055f45c",
       "kev": false,
       "published": "2026-12-21T23:47:39Z",
-      "score": 27.8,
+      "score": 27.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:javascript,llm (+15)",
-        "recency (+6.8)"
+        "recency (+6.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2841,11 +2841,11 @@
       "id": "1275be115e2aebaf",
       "kev": false,
       "published": "2026-12-18T07:10:13Z",
-      "score": 25.7,
+      "score": 25.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+4.7)"
+        "recency (+4.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2865,11 +2865,11 @@
       "id": "1a13af0d35924460",
       "kev": false,
       "published": "2026-12-13T22:16:51Z",
-      "score": 24.1,
+      "score": 24.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python,javascript (+15)",
-        "recency (+3.1)"
+        "recency (+3.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2888,11 +2888,11 @@
       "id": "7edce3b2ed019e99",
       "kev": false,
       "published": "2026-12-11T22:30:41Z",
-      "score": 23.5,
+      "score": 23.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+2.5)"
+        "recency (+2.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2912,11 +2912,11 @@
       "id": "563671dac0d90e13",
       "kev": false,
       "published": "2026-12-09T22:49:53Z",
-      "score": 23.1,
+      "score": 23.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:javascript,llm (+15)",
-        "recency (+2.1)"
+        "recency (+2.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -2927,29 +2927,6 @@
       ],
       "title": "datasette-llama-server 0.1a0",
       "url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "b3db4a4967aa72a0",
-      "kev": false,
-      "published": "2026-12-10T01:39:20Z",
-      "score": 23.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:python (+15)",
-        "recency (+2.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "PSF Fundraiser campaign for 2026 Our Python Software Foundation annual fundraiser page now has a tool for making your own snake! Here's mine - I decided to recreate myself as a karaoke snake: Great work by Cristián Maureira-Fredes, Georgi Ker, and Marie Nordin. You should head over there, make your own snake, and donate some money to help support Python and the Python ecosystem! Tags: python, psf",
-      "tags": [
-        "watchlist"
-      ],
-      "title": "PSF Fundraiser campaign for 2026",
-      "url": "https://simonwillison.net/2026/Dec/10/donate/"
     },
     {
       "appsec": false,
@@ -2973,6 +2950,29 @@
       ],
       "title": "Between Two Nerds: The AI crime machine",
       "url": "https://risky.biz/BTN184/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "b3db4a4967aa72a0",
+      "kev": false,
+      "published": "2026-12-10T01:39:20Z",
+      "score": 23.0,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:python (+15)",
+        "recency (+2.0)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "PSF Fundraiser campaign for 2026 Our Python Software Foundation annual fundraiser page now has a tool for making your own snake! Here's mine - I decided to recreate myself as a karaoke snake: Great work by Cristián Maureira-Fredes, Georgi Ker, and Marie Nordin. You should head over there, make your own snake, and donate some money to help support Python and the Python ecosystem! Tags: python, psf",
+      "tags": [
+        "watchlist"
+      ],
+      "title": "PSF Fundraiser campaign for 2026",
+      "url": "https://simonwillison.net/2026/Dec/10/donate/"
     },
     {
       "appsec": false,
@@ -3029,11 +3029,11 @@
       "id": "11ed8b3805c79258",
       "kev": false,
       "published": "2026-12-07T02:22:36Z",
-      "score": 22.6,
+      "score": 22.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:python (+15)",
-        "recency (+1.6)"
+        "recency (+1.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -3052,11 +3052,11 @@
       "id": "48c7b745fd27d0bd",
       "kev": false,
       "published": "2026-12-07T07:03:41Z",
-      "score": 22.6,
+      "score": 22.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "watchlist:llm (+15)",
-        "recency (+1.6)"
+        "recency (+1.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -3067,30 +3067,6 @@
       ],
       "title": "datasette-llm 0.3a0",
       "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "8b30f8cbe00afd0d",
-      "kev": false,
-      "published": "2026-12-07T05:33:18Z",
-      "score": 22.6,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:llm (+15)",
-        "recency (+1.6)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "LLM UI Smells & How to Avoid Them Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc. The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in that context as well. Taylor Finley collected a bunch of these in this handy Gist. There are plenty that I've encountered in my own experiments: Monospace \"Eyebrows\" & Tactical Furniture - those weird little ALL CAPS sub-headings that Claude loves to put at the top of a page or section. Context Leakage in Copy & Headers where the model can't resist adding \"All files processed locally in your browser\" to any tool that uses <input tye=\"file\"> without uploading to a server. \"Fingernail\" Cards & Card Inception - Claude loves those cards with a colored curved border on the top! Performative Marketing Copy, which Taylor describes as \"Every screen reads like an insecure startup landing page\". The Gist is designed to be pasted into an agent to have it run an audit pass. I tried it on one of my own projects and it spotted something I hadn't yet stamped out. Via Hacker News Tags: ai, generative-ai, llms, claude",
-      "tags": [
-        "watchlist",
-        "AI-sec"
-      ],
-      "title": "LLM UI Smells & How to Avoid Them",
-      "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
     },
     {
       "appsec": false,
@@ -3114,6 +3090,30 @@
       ],
       "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
       "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "8b30f8cbe00afd0d",
+      "kev": false,
+      "published": "2026-12-07T05:33:18Z",
+      "score": 22.5,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:llm (+15)",
+        "recency (+1.5)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "LLM UI Smells & How to Avoid Them Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc. The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in that context as well. Taylor Finley collected a bunch of these in this handy Gist. There are plenty that I've encountered in my own experiments: Monospace \"Eyebrows\" & Tactical Furniture - those weird little ALL CAPS sub-headings that Claude loves to put at the top of a page or section. Context Leakage in Copy & Headers where the model can't resist adding \"All files processed locally in your browser\" to any tool that uses <input tye=\"file\"> without uploading to a server. \"Fingernail\" Cards & Card Inception - Claude loves those cards with a colored curved border on the top! Performative Marketing Copy, which Taylor describes as \"Every screen reads like an insecure startup landing page\". The Gist is designed to be pasted into an agent to have it run an audit pass. I tried it on one of my own projects and it spotted something I hadn't yet stamped out. Via Hacker News Tags: ai, generative-ai, llms, claude",
+      "tags": [
+        "watchlist",
+        "AI-sec"
+      ],
+      "title": "LLM UI Smells & How to Avoid Them",
+      "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
     },
     {
       "appsec": false,
@@ -3144,52 +3144,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "96a154c5ec9b1295",
-      "kev": false,
-      "published": "2026-12-04T23:34:10Z",
-      "score": 22.3,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:python (+15)",
-        "recency (+1.3)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) Datasette Lite at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide. Here's a video intro to what that can do and why it's useful. Also features data from the 2019 Squirrel Census! Here are those squirrels on a map in Datasette Lite. See the Datasette Lite documentation for full coverage of the different options supported by the tool. Tags: youtube, datasette, webassembly, pyodide, datasette-lite",
-      "tags": [
-        "watchlist"
-      ],
-      "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
-      "url": "https://simonwillison.net/2026/Dec/4/datasette-lite/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "e08cb388f2cf4fe6",
-      "kev": false,
-      "published": "2026-12-04T23:54:46Z",
-      "score": 22.3,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:python (+15)",
-        "recency (+1.3)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Talk Python: Hello Python 3.15, now we can use 3.11 I'm the guest on the latest episode of the Talk Python podcast with Michael Kennedy. We talked about a bunch of different topics - Datasette Lite and Datasette Agent, my post about why Python 3.15 means I can start using Python 3.11, and plenty of other fun tangents. I got a plug in for the PSF annual fundraiser and the Call for Proposals for PyCon US 2027 (deadline is December 19th) at the end as well. Tags: python, datasette, datasette-lite, psf, podcast-appearances, datasette-agent",
-      "tags": [
-        "watchlist"
-      ],
-      "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
-      "url": "https://simonwillison.net/2026/Dec/4/talk-python/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "60dc47fc8338a3fe",
       "kev": false,
       "published": "2026-12-04T18:48:52Z",
@@ -3208,6 +3162,52 @@
       ],
       "title": "November sponsors-only newsletter",
       "url": "https://simonwillison.net/2026/Dec/4/november/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "96a154c5ec9b1295",
+      "kev": false,
+      "published": "2026-12-04T23:34:10Z",
+      "score": 22.2,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:python (+15)",
+        "recency (+1.2)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) Datasette Lite at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide. Here's a video intro to what that can do and why it's useful. Also features data from the 2019 Squirrel Census! Here are those squirrels on a map in Datasette Lite. See the Datasette Lite documentation for full coverage of the different options supported by the tool. Tags: youtube, datasette, webassembly, pyodide, datasette-lite",
+      "tags": [
+        "watchlist"
+      ],
+      "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
+      "url": "https://simonwillison.net/2026/Dec/4/datasette-lite/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "e08cb388f2cf4fe6",
+      "kev": false,
+      "published": "2026-12-04T23:54:46Z",
+      "score": 22.2,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:python (+15)",
+        "recency (+1.2)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Talk Python: Hello Python 3.15, now we can use 3.11 I'm the guest on the latest episode of the Talk Python podcast with Michael Kennedy. We talked about a bunch of different topics - Datasette Lite and Datasette Agent, my post about why Python 3.15 means I can start using Python 3.11, and plenty of other fun tangents. I got a plug in for the PSF annual fundraiser and the Call for Proposals for PyCon US 2027 (deadline is December 19th) at the end as well. Tags: python, datasette, datasette-lite, psf, podcast-appearances, datasette-agent",
+      "tags": [
+        "watchlist"
+      ],
+      "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
+      "url": "https://simonwillison.net/2026/Dec/4/talk-python/"
     },
     {
       "appsec": false,
@@ -3404,29 +3404,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "ec68b41b6d46452e",
-      "kev": false,
-      "published": "2026-11-18T15:58:27Z",
-      "score": 21.3,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "watchlist:curl (+15)",
-        "recency (+0.3)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "During the time these agents converted 185,000 lines of C code into 340,000 lines of Rust code (I counted), we merged over 300 commits in the actual curl project. We actually improved curl during these a little more than three weeks. A little over 200 bugfixes actually. 200 bugfixes that none of those rust rewrites have. We also fixed a few vulnerabilities. In another month we have done another 200 and maybe fixed a few more vulnerabilities. Will these clones keep up? — Daniel Stenberg, Actual curl rewrites in Rust Tags: daniel-stenberg, curl, rust, security, coding-agents, c, ai, llms, generative-ai, vibe-porting",
-      "tags": [
-        "watchlist"
-      ],
-      "title": "Quoting Daniel Stenberg",
-      "url": "https://simonwillison.net/2026/Nov/18/daniel-stenberg/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "f9e8b18855658f14",
       "kev": false,
       "published": "2026-11-20T03:01:57Z",
@@ -3587,6 +3564,29 @@
       ],
       "title": "llm 0.37.3",
       "url": "https://simonwillison.net/2026/Nov/16/llm/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "ec68b41b6d46452e",
+      "kev": false,
+      "published": "2026-11-18T15:58:27Z",
+      "score": 21.2,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "watchlist:curl (+15)",
+        "recency (+0.2)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "During the time these agents converted 185,000 lines of C code into 340,000 lines of Rust code (I counted), we merged over 300 commits in the actual curl project. We actually improved curl during these a little more than three weeks. A little over 200 bugfixes actually. 200 bugfixes that none of those rust rewrites have. We also fixed a few vulnerabilities. In another month we have done another 200 and maybe fixed a few more vulnerabilities. Will these clones keep up? — Daniel Stenberg, Actual curl rewrites in Rust Tags: daniel-stenberg, curl, rust, security, coding-agents, c, ai, llms, generative-ai, vibe-porting",
+      "tags": [
+        "watchlist"
+      ],
+      "title": "Quoting Daniel Stenberg",
+      "url": "https://simonwillison.net/2026/Nov/18/daniel-stenberg/"
     },
     {
       "appsec": false,
@@ -4357,13 +4357,53 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "f437fd7fc091c2c0",
+      "kev": false,
+      "published": "2026-12-30T01:28:11Z",
+      "score": 20.7,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+14.7)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer, is the most Tony Stark Jarvis experience I've ever had. Tags: generative-ai, openai, 3d-printing, ai, llms",
+      "tags": [],
+      "title": "Jarvis",
+      "url": "https://simonwillison.net/2026/Dec/30/jarvis/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "d87ce2fcac0bf437",
+      "kev": false,
+      "published": "2026-12-30T01:19:23Z",
+      "score": 20.7,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+14.7)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re entitled to your own deeply held convictions no matter your age. For me, it feels like I’ve graduated to a new level of agency. I never wanted to be a software engineer, or an artisanal coder. As a kid? I wanted to be an inventor. — Amos Wenger Tags: ai-assisted-programming, llms, ai, generative-ai",
+      "tags": [],
+      "title": "Quoting Amos Wenger",
+      "url": "https://simonwillison.net/2026/Dec/30/amos-wenger/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "0be4ec3e066a8ca8",
       "kev": false,
       "published": "2026-12-17T13:56:31Z",
-      "score": 19.4,
+      "score": 19.3,
       "score_reasons": [
         "source:PortSwigger Research (+15)",
-        "recency (+4.4)"
+        "recency (+4.3)"
       ],
       "source": "PortSwigger Research",
       "source_type": "research",
@@ -4401,26 +4441,6 @@
     },
     {
       "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "470c386d4c6097d4",
-      "kev": false,
-      "published": "2026-12-27T12:25:25Z",
-      "score": 17.8,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+11.8)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \"dumb protocol\", which supports serving a read-only copy of a repository using static file served over HTTP. Via Lobste.rs Tags: git, open-source",
-      "tags": [],
-      "title": "Publishing Git repos with a static site generator",
-      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/"
-    },
-    {
-      "appsec": false,
       "cves": [
         "CVE-2026-50343",
         "CVE-2026-66804"
@@ -4450,13 +4470,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "470c386d4c6097d4",
+      "kev": false,
+      "published": "2026-12-27T12:25:25Z",
+      "score": 17.5,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+11.5)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \"dumb protocol\", which supports serving a read-only copy of a repository using static file served over HTTP. Via Lobste.rs Tags: git, open-source",
+      "tags": [],
+      "title": "Publishing Git repos with a static site generator",
+      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "7ee3067919ca24ec",
       "kev": false,
       "published": "2026-12-27T10:05:56Z",
-      "score": 17.6,
+      "score": 17.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+11.6)"
+        "recency (+11.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4497,10 +4537,10 @@
       "id": "6b85ddf28d0a2477",
       "kev": false,
       "published": "2026-12-18T00:00:00Z",
-      "score": 16.6,
+      "score": 16.5,
       "score_reasons": [
         "source:GitHub Security Lab (+12)",
-        "recency (+4.6)"
+        "recency (+4.5)"
       ],
       "source": "GitHub Security Lab",
       "source_type": "research",
@@ -4520,10 +4560,10 @@
       "id": "3e188ffb2c803629",
       "kev": false,
       "published": "2026-12-26T05:10:47Z",
-      "score": 16.3,
+      "score": 16.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+10.3)"
+        "recency (+10.1)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -4553,26 +4593,6 @@
       ],
       "title": "HyperText Mischief Language",
       "url": "https://portswigger.net/research/hypertext-mischief-language"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "2127e5bf16a6f74c",
-      "kev": false,
-      "published": "2026-12-25T15:45:33Z",
-      "score": 15.8,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+9.8)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude",
-      "tags": [],
-      "title": "Pelican brass band Christmas carols",
-      "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/"
     },
     {
       "appsec": false,
@@ -4628,9 +4648,9 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "2938acbfda98cf0a",
+      "id": "2127e5bf16a6f74c",
       "kev": false,
-      "published": "2026-12-25T08:57:27Z",
+      "published": "2026-12-25T15:45:33Z",
       "score": 15.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
@@ -4638,10 +4658,10 @@
       ],
       "source": "Simon Willison",
       "source_type": "news",
-      "summary": "Release: datasette-sparklines 0.1 The plugin I built while recording this video. Tags: datasette",
+      "summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude",
       "tags": [],
-      "title": "datasette-sparklines 0.1",
-      "url": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/"
+      "title": "Pelican brass band Christmas carols",
+      "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/"
     },
     {
       "appsec": false,
@@ -4667,6 +4687,26 @@
       ],
       "title": "A 0-click exploit chain for the Pixel 10: When a Door Closes, a Window Opens",
       "url": "https://projectzero.google/2026/05/pixel-10-exploit.html"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "2938acbfda98cf0a",
+      "kev": false,
+      "published": "2026-12-25T08:57:27Z",
+      "score": 15.3,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+9.3)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-sparklines 0.1 The plugin I built while recording this video. Tags: datasette",
+      "tags": [],
+      "title": "datasette-sparklines 0.1",
+      "url": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/"
     },
     {
       "appsec": false,
@@ -4711,26 +4751,6 @@
       ],
       "title": "Making HTTP header injection critical with one prompt",
       "url": "https://portswigger.net/research/making-http-header-injection-critical-with-one-prompt"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "ab0997fd6b9747aa",
-      "kev": false,
-      "published": "2026-12-24T22:58:15Z",
-      "score": 15.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+9.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasette Advent video Alex shows how it works, its integration with Datasette Lite, and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service. Tags: sqlite, youtube, datasette, datasette-lite, alex-garcia, bluesky",
-      "tags": [],
-      "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
-      "url": "https://simonwillison.net/2026/Dec/24/dbshare-town/"
     },
     {
       "appsec": false,
@@ -5498,13 +5518,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "ab0997fd6b9747aa",
+      "kev": false,
+      "published": "2026-12-24T22:58:15Z",
+      "score": 14.9,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+8.9)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasette Advent video Alex shows how it works, its integration with Datasette Lite, and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service. Tags: sqlite, youtube, datasette, datasette-lite, alex-garcia, bluesky",
+      "tags": [],
+      "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+      "url": "https://simonwillison.net/2026/Dec/24/dbshare-town/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "f34451fd1a49ac5a",
       "kev": false,
       "published": "2026-12-23T23:55:15Z",
-      "score": 14.3,
+      "score": 14.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+8.3)"
+        "recency (+8.1)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5521,10 +5561,10 @@
       "id": "55844b63481fc470",
       "kev": false,
       "published": "2026-12-23T10:29:47Z",
-      "score": 13.9,
+      "score": 13.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+7.9)"
+        "recency (+7.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5541,10 +5581,10 @@
       "id": "b8dad84ad0a0fce2",
       "kev": false,
       "published": "2026-12-22T23:57:20Z",
-      "score": 13.5,
+      "score": 13.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+7.5)"
+        "recency (+7.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5561,10 +5601,10 @@
       "id": "d25c5fbc9cd9735e",
       "kev": false,
       "published": "2026-12-22T23:58:27Z",
-      "score": 13.5,
+      "score": 13.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+7.5)"
+        "recency (+7.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5581,10 +5621,10 @@
       "id": "efc09bfb5ed8ad9e",
       "kev": false,
       "published": "2026-12-22T23:49:26Z",
-      "score": 13.5,
+      "score": 13.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+7.5)"
+        "recency (+7.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5601,10 +5641,10 @@
       "id": "01e6f5cdfe225522",
       "kev": false,
       "published": "2026-12-21T20:27:51Z",
-      "score": 12.7,
+      "score": 12.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+6.7)"
+        "recency (+6.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5621,10 +5661,10 @@
       "id": "8e30afdbfa817cc8",
       "kev": false,
       "published": "2026-12-18T04:02:10Z",
-      "score": 12.7,
+      "score": 12.5,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+4.7)"
+        "recency (+4.5)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5641,10 +5681,10 @@
       "id": "297c20dababf550d",
       "kev": false,
       "published": "2026-12-17T01:57:02Z",
-      "score": 12.2,
+      "score": 12.1,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+4.2)"
+        "recency (+4.1)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5703,10 +5743,10 @@
       "id": "feed24835a435179",
       "kev": false,
       "published": "2026-12-16T05:11:27Z",
-      "score": 11.8,
+      "score": 11.7,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+3.8)"
+        "recency (+3.7)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5720,33 +5760,13 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "c7beeed139019805",
-      "kev": false,
-      "published": "2026-12-19T23:56:01Z",
-      "score": 11.6,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+5.6)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19) A behind-the-scenes look at how datasette.io runs on top of Datasette, how the new Advent calendar works, and how the video transcript pages are constructed using MacWhisper and Claude Code. See also The Baked Data architectural pattern and the simonw/datasette.io repository on GitHub. Tags: youtube, datasette, baked-data",
-      "tags": [],
-      "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
-      "url": "https://simonwillison.net/2026/Dec/19/datasette-io/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "0dfd25f548343ace",
       "kev": false,
       "published": "2026-12-19T21:53:24Z",
-      "score": 11.5,
+      "score": 11.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+5.5)"
+        "recency (+5.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5754,6 +5774,26 @@
       "tags": [],
       "title": "Quoting Maciej Cegłowski",
       "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "c7beeed139019805",
+      "kev": false,
+      "published": "2026-12-19T23:56:01Z",
+      "score": 11.4,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+5.4)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19) A behind-the-scenes look at how datasette.io runs on top of Datasette, how the new Advent calendar works, and how the video transcript pages are constructed using MacWhisper and Claude Code. See also The Baked Data architectural pattern and the simonw/datasette.io repository on GitHub. Tags: youtube, datasette, baked-data",
+      "tags": [],
+      "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+      "url": "https://simonwillison.net/2026/Dec/19/datasette-io/"
     },
     {
       "appsec": false,
@@ -5783,10 +5823,10 @@
       "id": "136c6760a49238dd",
       "kev": false,
       "published": "2026-12-14T00:19:52Z",
-      "score": 11.1,
+      "score": 11.0,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+3.1)"
+        "recency (+3.0)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -5803,10 +5843,10 @@
       "id": "91228a805425e99c",
       "kev": false,
       "published": "2026-12-18T21:31:00Z",
-      "score": 11.0,
+      "score": 10.9,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+5.0)"
+        "recency (+4.9)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5823,10 +5863,10 @@
       "id": "c08c3baadaeec02e",
       "kev": false,
       "published": "2026-12-18T19:54:46Z",
-      "score": 11.0,
+      "score": 10.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+5.0)"
+        "recency (+4.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5840,33 +5880,13 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "f506d4876bec2bb9",
-      "kev": false,
-      "published": "2026-12-18T19:58:31Z",
-      "score": 11.0,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+5.0)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette-import-from-url 0.1a1 The other of the two new plugins demonstrated in today's advent video. Tags: datasette",
-      "tags": [],
-      "title": "datasette-import-from-url 0.1a1",
-      "url": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "d59d2c20300e22f5",
       "kev": false,
       "published": "2026-12-18T15:33:37Z",
-      "score": 10.9,
+      "score": 10.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.9)"
+        "recency (+4.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5880,13 +5900,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "f506d4876bec2bb9",
+      "kev": false,
+      "published": "2026-12-18T19:58:31Z",
+      "score": 10.8,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+4.8)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-import-from-url 0.1a1 The other of the two new plugins demonstrated in today's advent video. Tags: datasette",
+      "tags": [],
+      "title": "datasette-import-from-url 0.1a1",
+      "url": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "33aa2d1e03866851",
       "kev": false,
       "published": "2026-12-18T08:03:51Z",
-      "score": 10.7,
+      "score": 10.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.7)"
+        "recency (+4.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5903,10 +5943,10 @@
       "id": "8263b889fd6eab4c",
       "kev": false,
       "published": "2026-12-18T00:27:27Z",
-      "score": 10.6,
+      "score": 10.5,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.6)"
+        "recency (+4.5)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5920,33 +5960,13 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "b70ce20aebeeeef0",
-      "kev": false,
-      "published": "2026-12-17T22:32:19Z",
-      "score": 10.6,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+4.6)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Tool: UK mountains in the Grand Canyon When I visited the Grand Canyon in Arizona a few years ago and looked down into the South Rim one of my first thoughts was to ponder if the Brecon Beacons in Wales - the largest mountain range near where I grew up in Gloucestershire - would fit into the hole. Thanks to GPT-6.3 Astra and a whole lot of prompting I now have an answer! It does... if you flip it upside down first. Download the video (MP4) Tags: gpt, vibe-coding, tools, geospatial, ai, llms, generative-ai",
-      "tags": [],
-      "title": "UK mountains in the Grand Canyon",
-      "url": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "9146d4733ffe6c39",
       "kev": false,
       "published": "2026-12-17T21:14:21Z",
-      "score": 10.5,
+      "score": 10.4,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.5)"
+        "recency (+4.4)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -5954,6 +5974,26 @@
       "tags": [],
       "title": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)",
       "url": "https://simonwillison.net/2026/Dec/17/datasette-paper/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "b70ce20aebeeeef0",
+      "kev": false,
+      "published": "2026-12-17T22:32:19Z",
+      "score": 10.4,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+4.4)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Tool: UK mountains in the Grand Canyon When I visited the Grand Canyon in Arizona a few years ago and looked down into the South Rim one of my first thoughts was to ponder if the Brecon Beacons in Wales - the largest mountain range near where I grew up in Gloucestershire - would fit into the hole. Thanks to GPT-6.3 Astra and a whole lot of prompting I now have an answer! It does... if you flip it upside down first. Download the video (MP4) Tags: gpt, vibe-coding, tools, geospatial, ai, llms, generative-ai",
+      "tags": [],
+      "title": "UK mountains in the Grand Canyon",
+      "url": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/"
     },
     {
       "appsec": false,
@@ -5983,10 +6023,10 @@
       "id": "ad9ded153487f8d9",
       "kev": false,
       "published": "2026-12-17T01:02:01Z",
-      "score": 10.2,
+      "score": 10.1,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.2)"
+        "recency (+4.1)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6003,10 +6043,10 @@
       "id": "349f53593d678531",
       "kev": false,
       "published": "2026-12-10T02:37:44Z",
-      "score": 10.1,
+      "score": 10.0,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+2.1)"
+        "recency (+2.0)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6023,10 +6063,10 @@
       "id": "87600ee8107276de",
       "kev": false,
       "published": "2026-12-16T23:54:15Z",
-      "score": 10.1,
+      "score": 10.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.1)"
+        "recency (+4.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6043,10 +6083,10 @@
       "id": "ae5960e14690cf1c",
       "kev": false,
       "published": "2026-12-16T22:17:40Z",
-      "score": 10.1,
+      "score": 10.0,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.1)"
+        "recency (+4.0)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6063,10 +6103,10 @@
       "id": "65096a0d5fd512a0",
       "kev": false,
       "published": "2026-12-16T16:35:00Z",
-      "score": 10.0,
+      "score": 9.9,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+4.0)"
+        "recency (+3.9)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6103,10 +6143,10 @@
       "id": "aaf83ddf36f713b2",
       "kev": false,
       "published": "2026-12-15T23:54:07Z",
-      "score": 9.8,
+      "score": 9.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.8)"
+        "recency (+3.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6123,10 +6163,10 @@
       "id": "bfdad8405ab65e40",
       "kev": false,
       "published": "2026-12-16T05:30:37Z",
-      "score": 9.8,
+      "score": 9.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.8)"
+        "recency (+3.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6143,10 +6183,10 @@
       "id": "146b83b8076acffd",
       "kev": false,
       "published": "2026-12-15T22:27:05Z",
-      "score": 9.7,
+      "score": 9.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.7)"
+        "recency (+3.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6163,10 +6203,10 @@
       "id": "1ac6620f5ce8a053",
       "kev": false,
       "published": "2026-12-15T22:58:14Z",
-      "score": 9.7,
+      "score": 9.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.7)"
+        "recency (+3.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6183,10 +6223,10 @@
       "id": "5ec632769e78f990",
       "kev": false,
       "published": "2026-12-07T18:31:30Z",
-      "score": 9.7,
+      "score": 9.6,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+1.7)"
+        "recency (+1.6)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6203,26 +6243,6 @@
       "id": "d862c80a5e06d1d6",
       "kev": false,
       "published": "2026-12-15T22:50:58Z",
-      "score": 9.7,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+3.7)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites. Tags: datasette-agent, sandboxing, datasette",
-      "tags": [],
-      "title": "datasette-agent-sandbox 0.1a0",
-      "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "9bc3daf048700b87",
-      "kev": false,
-      "published": "2026-12-15T15:58:40Z",
       "score": 9.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
@@ -6230,10 +6250,10 @@
       ],
       "source": "Simon Willison",
       "source_type": "news",
-      "summary": "My comment on Ask HN: How do I stop getting dumber — Hacker News.Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more). In an interview in the \"Coders at Work\" book he said (paraphrasing) that he kept on finding that learning new, lower layers of the stack paid off. At LiveJournal understanding how data was arranged on spinning hard drive platters helped him figure out new ways to optimize the site, for example. See also \"The Law of Leaky Abstractions\" by Joel Spolsky: https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-a... AI makes this easier, because you can accelerate your rate of learning about different topics - IF you apply it thoughtfully and figure out the best way to use it as a learning resource. I'm having a ton of fun getting it to build me interactive explainers for things at the moment, for example. If you're worried about not learning right now that means you're already in a good position, because you're actively thinking about your own development. Lean into that, set yourself challenges, and remind yourself that you will never run out of new things to learn. (Later in my career I've also found that trying to learn things that are way outside my comfort zone helps keep me humble and keep me thinking about how to grow. I've been taking tap dancing classes at community college for example, and I suck at that.) Tags: joel-spolsky, brad-fitzpatrick, ai, hacker-news, careers",
+      "summary": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites. Tags: datasette-agent, sandboxing, datasette",
       "tags": [],
-      "title": "Ask HN: How do I stop getting dumber",
-      "url": "https://simonwillison.net/2026/Dec/15/hn-50906511/"
+      "title": "datasette-agent-sandbox 0.1a0",
+      "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/"
     },
     {
       "appsec": false,
@@ -6260,13 +6280,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "9bc3daf048700b87",
+      "kev": false,
+      "published": "2026-12-15T15:58:40Z",
+      "score": 9.5,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+3.5)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "My comment on Ask HN: How do I stop getting dumber — Hacker News.Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more). In an interview in the \"Coders at Work\" book he said (paraphrasing) that he kept on finding that learning new, lower layers of the stack paid off. At LiveJournal understanding how data was arranged on spinning hard drive platters helped him figure out new ways to optimize the site, for example. See also \"The Law of Leaky Abstractions\" by Joel Spolsky: https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-a... AI makes this easier, because you can accelerate your rate of learning about different topics - IF you apply it thoughtfully and figure out the best way to use it as a learning resource. I'm having a ton of fun getting it to build me interactive explainers for things at the moment, for example. If you're worried about not learning right now that means you're already in a good position, because you're actively thinking about your own development. Lean into that, set yourself challenges, and remind yourself that you will never run out of new things to learn. (Later in my career I've also found that trying to learn things that are way outside my comfort zone helps keep me humble and keep me thinking about how to grow. I've been taking tap dancing classes at community college for example, and I suck at that.) Tags: joel-spolsky, brad-fitzpatrick, ai, hacker-news, careers",
+      "tags": [],
+      "title": "Ask HN: How do I stop getting dumber",
+      "url": "https://simonwillison.net/2026/Dec/15/hn-50906511/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "2fe95d8d3f84037e",
       "kev": false,
       "published": "2026-12-14T22:41:58Z",
-      "score": 9.4,
+      "score": 9.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.4)"
+        "recency (+3.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6283,10 +6323,10 @@
       "id": "777ec67b52a0410d",
       "kev": false,
       "published": "2026-12-14T23:01:10Z",
-      "score": 9.4,
+      "score": 9.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.4)"
+        "recency (+3.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6303,10 +6343,10 @@
       "id": "f051e2e995eaaf04",
       "kev": false,
       "published": "2026-12-14T23:52:55Z",
-      "score": 9.4,
+      "score": 9.3,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+3.4)"
+        "recency (+3.3)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6314,26 +6354,6 @@
       "tags": [],
       "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
       "url": "https://simonwillison.net/2026/Dec/14/refactoring-tables/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "c7a5d204b4a10a34",
-      "kev": false,
-      "published": "2026-12-13T23:45:15Z",
-      "score": 9.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+3.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13) Earlier this year I added the shot-scraper video command to my shot-scraper CLI tool for taking screenshots and interacting with web pages from the terminal. shot-scraper video uses a YAML format to describe a sequence of actions to be taken against a website while recording a video. The format is designed to be easy for agents to write, after first reading the shot-scraper video --help output to learn the syntax. Tags: youtube, shot-scraper, coding-agents",
-      "tags": [],
-      "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
-      "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/"
     },
     {
       "appsec": false,
@@ -6360,13 +6380,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "c7a5d204b4a10a34",
+      "kev": false,
+      "published": "2026-12-13T23:45:15Z",
+      "score": 9.0,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+3.0)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13) Earlier this year I added the shot-scraper video command to my shot-scraper CLI tool for taking screenshots and interacting with web pages from the terminal. shot-scraper video uses a YAML format to describe a sequence of actions to be taken against a website while recording a video. The format is designed to be easy for agents to write, after first reading the shot-scraper video --help output to learn the syntax. Tags: youtube, shot-scraper, coding-agents",
+      "tags": [],
+      "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+      "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "8ebc91ab94a1a837",
       "kev": false,
       "published": "2026-12-02T02:55:31Z",
-      "score": 9.0,
+      "score": 8.9,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+1.0)"
+        "recency (+0.9)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6400,26 +6440,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "1e73f69b770d405a",
-      "kev": false,
-      "published": "2026-12-12T23:54:53Z",
-      "score": 8.8,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+2.8)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12) This video introduces the brand new datasette-auth-atproto plugin for Datasette, which adds the ability to \"Sign in with Bluesky\", or any other AT Protocol identity, to your Datasette instance. Unlike datasette-auth-github, this plugin does not require you to first configure an OAuth provider with a third party service. Install the plugin and it will start working straight away. Here's full documentation on Datasette's approach to authentication and permissions. Tags: youtube, datasette, bluesky",
-      "tags": [],
-      "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
-      "url": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "32f4d095394adbc2",
       "kev": false,
       "published": "2026-11-30T00:01:30Z",
@@ -6440,13 +6460,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "1e73f69b770d405a",
+      "kev": false,
+      "published": "2026-12-12T23:54:53Z",
+      "score": 8.7,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+2.7)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12) This video introduces the brand new datasette-auth-atproto plugin for Datasette, which adds the ability to \"Sign in with Bluesky\", or any other AT Protocol identity, to your Datasette instance. Unlike datasette-auth-github, this plugin does not require you to first configure an OAuth provider with a third party service. Install the plugin and it will start working straight away. Here's full documentation on Datasette's approach to authentication and permissions. Tags: youtube, datasette, bluesky",
+      "tags": [],
+      "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
+      "url": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "7d742d29c47101ea",
       "kev": false,
       "published": "2026-12-12T23:35:39Z",
-      "score": 8.8,
+      "score": 8.7,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+2.8)"
+        "recency (+2.7)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -6463,10 +6503,10 @@
       "id": "e6bdf042ef84cf6f",
       "kev": false,
       "published": "2026-11-29T19:23:48Z",
-      "score": 8.8,
+      "score": 8.7,
       "score_reasons": [
         "source:Risky Bulletin (+8)",
-        "recency (+0.8)"
+        "recency (+0.7)"
       ],
       "source": "Risky Bulletin",
       "source_type": "news",
@@ -6580,26 +6620,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "1a14ee0669d91a6b",
-      "kev": false,
-      "published": "2026-12-10T23:29:13Z",
-      "score": 8.3,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+2.3)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10) I added database migrations to sqlite-utils in version 4 in July, then today I extended them to add CLI commands for creating new migrations in version 4.3. Today's video shows how you can use the CLI tool to create and modify tables, recording those changes in a migrations.py file that can then be applied to other copies of the same database. Here's the relevant documentation. Tags: schema-migrations, sqlite, sqlite-utils",
-      "tags": [],
-      "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
-      "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "64a38498625128f7",
       "kev": false,
       "published": "2026-11-20T01:21:54Z",
@@ -6620,26 +6640,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "9427c217acb70e9e",
-      "kev": false,
-      "published": "2026-12-10T23:17:18Z",
-      "score": 8.3,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+2.3)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: sqlite-utils 4.3 As is increasingly the case this month, recording an advent calendar video about migrations in sqlite-utils inspired me to add a new feature: you can now create and update migration files using the CLI. Here's an example: sqlite-utils create-table creatures.db \\ creatures id integer name text --pk id -R sqlite-utils add-column creatures.db \\ creatures weight float --record -R is short for --record - in both cases it means that instead of applying the specified change to the database that change should instead be written to a migrations.py file. Having constructed that file, you can apply those migrations to a database like this: sqlite-utils migrate creatures.db Tags: sqlite-utils, schema-migrations, sqlite",
-      "tags": [],
-      "title": "sqlite-utils 4.3",
-      "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "c57b91f992129bf4",
       "kev": false,
       "published": "2026-11-19T03:29:58Z",
@@ -6654,6 +6654,26 @@
       "tags": [],
       "title": "Srsly Risky Biz: Regulatory relief for AI hacks is a good first step",
       "url": "https://risky.biz/SRB191/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "1a14ee0669d91a6b",
+      "kev": false,
+      "published": "2026-12-10T23:29:13Z",
+      "score": 8.2,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+2.2)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10) I added database migrations to sqlite-utils in version 4 in July, then today I extended them to add CLI commands for creating new migrations in version 4.3. Today's video shows how you can use the CLI tool to create and modify tables, recording those changes in a migrations.py file that can then be applied to other copies of the same database. Here's the relevant documentation. Tags: schema-migrations, sqlite, sqlite-utils",
+      "tags": [],
+      "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+      "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/"
     },
     {
       "appsec": false,
@@ -6700,6 +6720,26 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "9427c217acb70e9e",
+      "kev": false,
+      "published": "2026-12-10T23:17:18Z",
+      "score": 8.2,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+2.2)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: sqlite-utils 4.3 As is increasingly the case this month, recording an advent calendar video about migrations in sqlite-utils inspired me to add a new feature: you can now create and update migration files using the CLI. Here's an example: sqlite-utils create-table creatures.db \\ creatures id integer name text --pk id -R sqlite-utils add-column creatures.db \\ creatures weight float --record -R is short for --record - in both cases it means that instead of applying the specified change to the database that change should instead be written to a migrations.py file. Having constructed that file, you can apply those migrations to a database like this: sqlite-utils migrate creatures.db Tags: sqlite-utils, schema-migrations, sqlite",
+      "tags": [],
+      "title": "sqlite-utils 4.3",
+      "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "c29c5645291af4ed",
       "kev": false,
       "published": "2026-11-15T19:22:09Z",
@@ -6714,26 +6754,6 @@
       "tags": [],
       "title": "Thinkst on the defensive AI cyber space",
       "url": "https://risky.biz/RBNEWSSI151/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "1f34aaac678d252b",
-      "kev": false,
-      "published": "2026-12-09T22:58:54Z",
-      "score": 8.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+2.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette-llama-server-mac 1.1.1a0 A cheeky little plugin that bundles the latest complied macOS binary of llama-server from llama.cpp - I built this so I could include this uvx one-liner in my demo video and have it start a working Datasette + Datasette Agent + llama-server combination with a single command: uvx --with datasette-llama-server-mac \\ --with datasette-apps --with datasette-agent \\ datasette --root --internal internal.db Running that command on a Mac should bring up a Datasette server that runs the bundled llama-server binary and provides a UI for installing and running local models. Tags: llama-cpp, datasette, uv",
-      "tags": [],
-      "title": "datasette-llama-server-mac 1.1.1a0",
-      "url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/"
     },
     {
       "appsec": false,
@@ -6834,26 +6854,6 @@
       "tags": [],
       "title": "Quoting Claude Model 4",
       "url": "https://simonwillison.net/2026/Dec/10/claude-model-4/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "bb589854c8987f56",
-      "kev": false,
-      "published": "2026-12-09T23:56:27Z",
-      "score": 8.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+2.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) datasette-llama-server is a brand new plugin for Datasette that uses a llama-server subprocess (from llama.cpp) to serve local models that can then be prompted through Datasette Agent. In this video I demonstrate the new plugin running both Qwen 3.5 4B (2.7 GB) and Qwen 4 35B-A3B (58.8 GB) to explore data in Datasette, answer questions, and even build a custom dashboard using Datasette Apps. Since these are local models, all of this can run entirely offline once the models themselves have been installed. Here's the command I ran on my Mac to start Datasette with the necessary plugins (and the bundled copy of llama-server): uvx --with datasette-apps \\ --with datasette-llama-server-mac \\ --with datasette-agent \\ datasette content.db --root --internal internal.db You can grab the content.db database I used with: wget https://datasette.io/content.db Tags: youtube, ai, datasette, generative-ai, local-llms, llms, qwen, datasette-agent",
-      "tags": [],
-      "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
-      "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/"
     },
     {
       "appsec": false,
@@ -7103,6 +7103,26 @@
       "tags": [],
       "title": "Sponsored: Why Sublime doesn’t toss AI at every email",
       "url": "https://risky.biz/RBNEWSSI135/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "1f34aaac678d252b",
+      "kev": false,
+      "published": "2026-12-09T22:58:54Z",
+      "score": 8.0,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+2.0)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette-llama-server-mac 1.1.1a0 A cheeky little plugin that bundles the latest complied macOS binary of llama-server from llama.cpp - I built this so I could include this uvx one-liner in my demo video and have it start a working Datasette + Datasette Agent + llama-server combination with a single command: uvx --with datasette-llama-server-mac \\ --with datasette-apps --with datasette-agent \\ datasette --root --internal internal.db Running that command on a Mac should bring up a Datasette server that runs the bundled llama-server binary and provides a UI for installing and running local models. Tags: llama-cpp, datasette, uv",
+      "tags": [],
+      "title": "datasette-llama-server-mac 1.1.1a0",
+      "url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/"
     },
     {
       "appsec": false,
@@ -8211,6 +8231,26 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "bb589854c8987f56",
+      "kev": false,
+      "published": "2026-12-09T23:56:27Z",
+      "score": 8.0,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+2.0)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) datasette-llama-server is a brand new plugin for Datasette that uses a llama-server subprocess (from llama.cpp) to serve local models that can then be prompted through Datasette Agent. In this video I demonstrate the new plugin running both Qwen 3.5 4B (2.7 GB) and Qwen 4 35B-A3B (58.8 GB) to explore data in Datasette, answer questions, and even build a custom dashboard using Datasette Apps. Since these are local models, all of this can run entirely offline once the models themselves have been installed. Here's the command I ran on my Mac to start Datasette with the necessary plugins (and the bundled copy of llama-server): uvx --with datasette-apps \\ --with datasette-llama-server-mac \\ --with datasette-agent \\ datasette content.db --root --internal internal.db You can grab the content.db database I used with: wget https://datasette.io/content.db Tags: youtube, ai, datasette, generative-ai, local-llms, llms, qwen, datasette-agent",
+      "tags": [],
+      "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
+      "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "bcaf9e5f1a1dcbe6",
       "kev": false,
       "published": "2026-08-27T04:53:24Z",
@@ -8591,13 +8631,33 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "0eafdb238a702eea",
+      "id": "6a534bddabf68a0c",
       "kev": false,
-      "published": "2026-12-08T23:58:28Z",
+      "published": "2026-12-09T05:52:48Z",
       "score": 7.9,
       "score_reasons": [
         "source:Simon Willison (+6)",
         "recency (+1.9)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Release: datasette 1.0a48 Another substantial feature release for the Datasette alpha series: A new table filter form, which now includes autocomplete search against foreign keys and common values. There's a video demo in the PR. A much improved UI for creating restricted API tokens. I demonstrated that one in yesterday's advent calendar video. Users with the trust-query permission can now created trusted stored queries through the web UI. Previously these could only be created in a static configuration file. Trusted queries are queries that anyone can execute even if they don't have permission to interact with the underlying tables. Users can now drag and drop one or more CSV/TSV/JSON files directly onto the database page to kick off a data import, or drop a single file onto a table in order to insert more data. Video in PR. You can now configure Datasette to allow CORS requests from a specific list of domains. Tags: cors, datasette, annotated-release-notes",
+      "tags": [],
+      "title": "datasette 1.0a48",
+      "url": "https://simonwillison.net/2026/Dec/9/datasette/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "0eafdb238a702eea",
+      "kev": false,
+      "published": "2026-12-08T23:58:28Z",
+      "score": 7.8,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+1.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -8614,10 +8674,10 @@
       "id": "4cbf49594b4eea9b",
       "kev": false,
       "published": "2026-12-08T22:38:00Z",
-      "score": 7.9,
+      "score": 7.8,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+1.9)"
+        "recency (+1.8)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -8625,26 +8685,6 @@
       "tags": [],
       "title": "Earshot: speech to text that stays on your device",
       "url": "https://simonwillison.net/2026/Dec/8/earshot/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "6a534bddabf68a0c",
-      "kev": false,
-      "published": "2026-12-09T05:52:48Z",
-      "score": 7.9,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+1.9)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette 1.0a48 Another substantial feature release for the Datasette alpha series: A new table filter form, which now includes autocomplete search against foreign keys and common values. There's a video demo in the PR. A much improved UI for creating restricted API tokens. I demonstrated that one in yesterday's advent calendar video. Users with the trust-query permission can now created trusted stored queries through the web UI. Previously these could only be created in a static configuration file. Trusted queries are queries that anyone can execute even if they don't have permission to interact with the underlying tables. Users can now drag and drop one or more CSV/TSV/JSON files directly onto the database page to kick off a data import, or drop a single file onto a table in order to insert more data. Video in PR. You can now configure Datasette to allow CORS requests from a specific list of domains. Tags: cors, datasette, annotated-release-notes",
-      "tags": [],
-      "title": "datasette 1.0a48",
-      "url": "https://simonwillison.net/2026/Dec/9/datasette/"
     },
     {
       "appsec": false,
@@ -8694,10 +8734,10 @@
       "id": "cc21a1df980cd981",
       "kev": false,
       "published": "2026-12-07T21:46:56Z",
-      "score": 7.7,
+      "score": 7.6,
       "score_reasons": [
         "source:Simon Willison (+6)",
-        "recency (+1.7)"
+        "recency (+1.6)"
       ],
       "source": "Simon Willison",
       "source_type": "news",
@@ -8705,26 +8745,6 @@
       "tags": [],
       "title": "A web app for running live transcription through Cohere Transcribe 2",
       "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "4ae892fa32bee78f",
-      "kev": false,
-      "published": "2026-12-05T18:13:53Z",
-      "score": 7.4,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+1.4)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. [...] We strongly support the government’s call⁠ to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography⁠. — Joint statement from OpenAI and Anthropic, on recent advances in cryptography Tags: anthropic, ai-security-research, openai, cryptography, ai",
-      "tags": [],
-      "title": "Quoting Joint statement from OpenAI and Anthropic",
-      "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/"
     },
     {
       "appsec": false,
@@ -8751,6 +8771,26 @@
       "cves": [],
       "epss": null,
       "feed": "news",
+      "id": "4ae892fa32bee78f",
+      "kev": false,
+      "published": "2026-12-05T18:13:53Z",
+      "score": 7.3,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+1.3)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. [...] We strongly support the government’s call⁠ to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography⁠. — Joint statement from OpenAI and Anthropic, on recent advances in cryptography Tags: anthropic, ai-security-research, openai, cryptography, ai",
+      "tags": [],
+      "title": "Quoting Joint statement from OpenAI and Anthropic",
+      "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
       "id": "c059bda6ebb8696e",
       "kev": false,
       "published": "2026-12-05T06:14:18Z",
@@ -8771,26 +8811,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "62f80f5f6e28d09b",
-      "kev": false,
-      "published": "2026-12-03T05:06:41Z",
-      "score": 7.1,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+1.1)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards. — Matthew Prince, Cloudflare CEO, on the Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography Tags: apple, anthropic, encryption, openai, oracle, microsoft, security, google, ai-security-research, amazon, cloudflare",
-      "tags": [],
-      "title": "Quoting Matthew Prince",
-      "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "f006dab243399f8d",
       "kev": false,
       "published": "2026-12-03T23:59:21Z",
@@ -8805,6 +8825,26 @@
       "tags": [],
       "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
       "url": "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/"
+    },
+    {
+      "appsec": false,
+      "cves": [],
+      "epss": null,
+      "feed": "news",
+      "id": "62f80f5f6e28d09b",
+      "kev": false,
+      "published": "2026-12-03T05:06:41Z",
+      "score": 7.0,
+      "score_reasons": [
+        "source:Simon Willison (+6)",
+        "recency (+1.0)"
+      ],
+      "source": "Simon Willison",
+      "source_type": "news",
+      "summary": "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards. — Matthew Prince, Cloudflare CEO, on the Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography Tags: apple, anthropic, encryption, openai, oracle, microsoft, security, google, ai-security-research, amazon, cloudflare",
+      "tags": [],
+      "title": "Quoting Matthew Prince",
+      "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/"
     },
     {
       "appsec": false,
@@ -8911,26 +8951,6 @@
       "cves": [],
       "epss": null,
       "feed": "news",
-      "id": "d13bcbaa4f2f9901",
-      "kev": false,
-      "published": "2026-12-01T00:04:32Z",
-      "score": 6.9,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+0.9)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: datasette 1.0a45 This alpha introduces a major new feature: many-to-many relationship display and editing across both tables and row pages. The documentation has details and screenshots, or you can watch a demo video in the PR for the new feature. Here's what it looks like on a table: Tags: datasette",
-      "tags": [],
-      "title": "datasette 1.0a45",
-      "url": "https://simonwillison.net/2026/Dec/1/datasette/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
       "id": "dc58e283a2c8a078",
       "kev": false,
       "published": "2026-12-01T16:10:18Z",
@@ -8945,42 +8965,22 @@
       "tags": [],
       "title": "Quoting Josh Dunsterville",
       "url": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/"
-    },
-    {
-      "appsec": false,
-      "cves": [],
-      "epss": null,
-      "feed": "news",
-      "id": "32ecfdf0480f15d3",
-      "kev": false,
-      "published": "2026-11-29T22:28:22Z",
-      "score": 6.8,
-      "score_reasons": [
-        "source:Simon Willison (+6)",
-        "recency (+0.8)"
-      ],
-      "source": "Simon Willison",
-      "source_type": "news",
-      "summary": "Release: sqlite-utils 4.2.2 A pretty sizable bugfix release for sqlite-utils, featuring contributions from Sanidhya Saluja, Caldera, Ilya Khalafi, Syed Ahnaf Raza, Pengyi Peng, Agustin Saiz, Yewan Moon, Zihan Dai, Tanbir Hossain Ramim, Peter Olkhovets, and LucioLiu. Tags: sqlite-utils, sqlite",
-      "tags": [],
-      "title": "sqlite-utils 4.2.2",
-      "url": "https://simonwillison.net/2026/Nov/29/sqlite-utils/"
     }
   ],
-  "last_run": "2026-12-29T23:23:46Z",
+  "last_run": "2026-12-30T05:41:49Z",
   "repo": "builtbybrayden/threat-feed",
   "stats": {
-    "actively_exploited_appsec": 1373,
-    "appsec_cves": 1985,
+    "actively_exploited_appsec": 1374,
+    "appsec_cves": 1997,
     "kev_coverage_pct": 33.3,
     "kev_tracked": 1876,
     "kev_with_coverage": 625,
-    "newly_exploited": 24,
+    "newly_exploited": 23,
     "newly_exploited_days": 30,
-    "open_gaps": 1092,
-    "public_poc": 762,
-    "total_cves": 2912,
-    "total_items": 459
+    "open_gaps": 1097,
+    "public_poc": 763,
+    "total_cves": 2931,
+    "total_items": 461
   },
   "threats": [
     {
@@ -13969,6 +13969,36 @@
       ]
     },
     {
+      "advisory_url": "https://github.com/advisories/GHSA-q7pr-3hx6-cgc4",
+      "appsec": true,
+      "brief": null,
+      "coverage": "gap",
+      "cve_id": "CVE-2026-161201",
+      "cvss_score": 8.6,
+      "cwe": [
+        "CWE-415",
+        "CWE-416"
+      ],
+      "description": "SmallVec: Safe Cow::Owned conversion leaves SmallVec owning freed memory",
+      "ecosystems": [
+        "rust"
+      ],
+      "epss": 0.00448,
+      "ghsa_id": "GHSA-q7pr-3hx6-cgc4",
+      "has_poc": false,
+      "is_candidate": false,
+      "issue_number": null,
+      "kev": false,
+      "kev_added": null,
+      "modified": "2026-12-29T17:57:02Z",
+      "product": "smallvec",
+      "published": "2026-12-29T17:56:59Z",
+      "score": 22.7,
+      "sources": [],
+      "vendor": null,
+      "vuln_classes": []
+    },
+    {
       "advisory_url": "https://github.com/advisories/GHSA-ff87-73jp-f3v4",
       "appsec": true,
       "brief": "briefs/CVE-2026-69158.md",
@@ -13998,36 +14028,6 @@
       "vuln_classes": [
         "ssrf"
       ]
-    },
-    {
-      "advisory_url": "https://github.com/advisories/GHSA-q7pr-3hx6-cgc4",
-      "appsec": true,
-      "brief": null,
-      "coverage": "gap",
-      "cve_id": "CVE-2026-161201",
-      "cvss_score": 8.6,
-      "cwe": [
-        "CWE-415",
-        "CWE-416"
-      ],
-      "description": "SmallVec: Safe Cow::Owned conversion leaves SmallVec owning freed memory",
-      "ecosystems": [
-        "rust"
-      ],
-      "epss": 0.00448,
-      "ghsa_id": "GHSA-q7pr-3hx6-cgc4",
-      "has_poc": false,
-      "is_candidate": false,
-      "issue_number": null,
-      "kev": false,
-      "kev_added": null,
-      "modified": "2026-12-29T17:57:02Z",
-      "product": "smallvec",
-      "published": "2026-12-29T17:56:59Z",
-      "score": 22.7,
-      "sources": [],
-      "vendor": null,
-      "vuln_classes": []
     },
     {
       "advisory_url": "https://github.com/advisories/GHSA-pxh3-4qqv-58mg",
