@@ -2054,7 +2054,7 @@
         "suggested_template_type": "behavioral"
       },
       "ecosystems": [],
-      "epss": 0.88528,
+      "epss": 0.8876,
       "issue_number": null,
       "kev": true,
       "kev_added": "2026-06-25",
@@ -8619,42 +8619,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2020-17144.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "EPSS 37% >= 30%",
-        "watchlist product",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2020-17144",
-      "cvss_score": 8.4,
-      "cwe": [
-        "CWE-502"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.36764,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2021-11-03",
-      "modified": "2021-11-03",
-      "nuclei_template": null,
-      "product": "exchange_server",
-      "published": "2021-11-03",
-      "score": 83.4,
-      "vendor": "microsoft",
-      "vuln_classes": [
-        "rce"
-      ]
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2013-2423.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -9339,6 +9303,42 @@
       "published": "2022-01-18",
       "score": 82.5,
       "vendor": "f5",
+      "vuln_classes": [
+        "rce"
+      ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2020-17144.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "EPSS 34% >= 30%",
+        "watchlist product",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2020-17144",
+      "cvss_score": 8.4,
+      "cwe": [
+        "CWE-502"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.33664,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2021-11-03",
+      "modified": "2021-11-03",
+      "nuclei_template": null,
+      "product": "exchange_server",
+      "published": "2021-11-03",
+      "score": 82.5,
+      "vendor": "microsoft",
       "vuln_classes": [
         "rce"
       ]
@@ -10223,38 +10223,6 @@
     },
     {
       "appsec": true,
-      "brief": "briefs/CVE-2016-7855.md",
-      "candidate_reasons": [
-        "HTTP-detectable (web CWE/CPE)",
-        "in CISA KEV",
-        "no existing Nuclei template"
-      ],
-      "cve_id": "CVE-2016-7855",
-      "cvss_score": 8.8,
-      "cwe": [
-        "CWE-416"
-      ],
-      "detectability": {
-        "has_poc": true,
-        "likely_http": true,
-        "remote_network": true,
-        "suggested_template_type": "behavioral"
-      },
-      "ecosystems": [],
-      "epss": 0.25198,
-      "issue_number": null,
-      "kev": true,
-      "kev_added": "2022-03-03",
-      "modified": "2022-03-03",
-      "nuclei_template": null,
-      "product": "flash_player",
-      "published": "2022-03-03",
-      "score": 80.4,
-      "vendor": "adobe",
-      "vuln_classes": []
-    },
-    {
-      "appsec": true,
       "brief": "briefs/CVE-2023-35081.md",
       "candidate_reasons": [
         "HTTP-detectable (web CWE/CPE)",
@@ -10288,6 +10256,38 @@
       "vuln_classes": [
         "path-traversal"
       ]
+    },
+    {
+      "appsec": true,
+      "brief": "briefs/CVE-2016-7855.md",
+      "candidate_reasons": [
+        "HTTP-detectable (web CWE/CPE)",
+        "in CISA KEV",
+        "no existing Nuclei template"
+      ],
+      "cve_id": "CVE-2016-7855",
+      "cvss_score": 8.8,
+      "cwe": [
+        "CWE-416"
+      ],
+      "detectability": {
+        "has_poc": true,
+        "likely_http": true,
+        "remote_network": true,
+        "suggested_template_type": "behavioral"
+      },
+      "ecosystems": [],
+      "epss": 0.24957,
+      "issue_number": null,
+      "kev": true,
+      "kev_added": "2022-03-03",
+      "modified": "2022-03-03",
+      "nuclei_template": null,
+      "product": "flash_player",
+      "published": "2022-03-03",
+      "score": 80.3,
+      "vendor": "adobe",
+      "vuln_classes": []
     },
     {
       "appsec": true,
@@ -13449,7 +13449,7 @@
         "suggested_template_type": "behavioral"
       },
       "ecosystems": [],
-      "epss": 0.10674,
+      "epss": 0.10605,
       "issue_number": null,
       "kev": true,
       "kev_added": "2025-03-27",
@@ -37704,18 +37704,18 @@
       "vuln_classes": []
     }
   ],
-  "generated": "2026-12-31T14:12:41Z",
+  "generated": "2026-12-31T23:26:29Z",
   "stats": {
     "actively_exploited_appsec": 1374,
     "appsec_cves": 2012,
     "kev_coverage_pct": 33.2,
-    "kev_tracked": 1884,
+    "kev_tracked": 1885,
     "kev_with_coverage": 625,
     "newly_exploited": 23,
     "newly_exploited_days": 30,
     "open_gaps": 1100,
     "public_poc": 763,
-    "total_cves": 2954,
+    "total_cves": 2955,
     "total_items": 462
   }
 }
